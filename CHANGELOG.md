@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.3.4] - 2026-12-04
+
+### Changed
+
+- **An unreachable controller is no longer logged as an error.** The coordinators now raise `UpdateFailedUnreachable`, which Home Assistant 2026.12 logs as one info line (`<entry> <group> is unavailable`) instead of an error with a traceback, so a controller that is switched off for the summer does not fill the log. Entities go unavailable exactly as before and recover on the next successful poll. On 2026.11, which has no such class, the import falls back to `UpdateFailed`, so the minimum Home Assistant version stays at 2026.11.0.
+
+### Added
+
+- **Marketplace metadata.** `manifest.json` now declares `connectivity: ["modbus"]` (the value the core modbus integration uses), so the connectivity filter of the Home Assistant Marketplace can find the integration. The installation section of the README is wrapped in `ha-marketplace:exclude-start` / `ha-marketplace:exclude-end` so the Marketplace page, which has its own install button, does not repeat the GitHub steps.
+
 ## [1.3.3] - 2026-12-04
 
 ### Fixed

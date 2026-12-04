@@ -1,8 +1,10 @@
 # Danfoss ECL 310 for Home Assistant
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
+<!-- ha-marketplace:exclude-start -->
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=acdcnow&repository=Danfoss-ECL-310-for-Home-Assistant&category=integration)
 [![Maintainer](https://img.shields.io/badge/maintainer-acdcnow-blue)](https://github.com/acdcnow)
-[![Version](https://img.shields.io/badge/version-1.3.3-green)]()
+[![Version](https://img.shields.io/badge/version-1.3.4-green)]()
+<!-- ha-marketplace:exclude-end -->
 
 ![Danfoss ECL 310](custom_components/danfoss_ecl310/brand/logo.png)
 
@@ -12,7 +14,7 @@ heating controller over Modbus TCP. Two applications are supported, **A247.1** (
 
 ## Requirements
 
-- Home Assistant 2026.11.0 or newer.
+- Home Assistant 2026.11.0 or newer, including 2026.12.
 - The built-in **Modbus** integration. It is installed automatically as a dependency and needs no
   YAML configuration of its own.
 - Network access to the controller, on port 502 by default.
@@ -109,9 +111,11 @@ The intervals can be changed at runtime through the `Interval: Status`, `Interva
 `Interval: Settings` number entities.
 
 A block that fails only blanks its own registers. If nothing answers, the entities become unavailable
-and are retried automatically on the next poll; the entry does not need to be reloaded. A register
-reference can span two consecutive registers, high word first, which is used for the P330.7 meters
-and serial number.
+and are retried automatically on the next poll; the entry does not need to be reloaded. Since Home
+Assistant 2026.12 that is logged as a single info line per poll instead of an error with a traceback,
+so a controller that is switched off for the summer does not fill the log. A register reference can
+span two consecutive registers, high word first, which is used for the P330.7 meters and serial
+number.
 
 Both profiles follow the Danfoss addressing rule that a parameter ID *n* is served at the zero-based
 register *n - 1*.
@@ -142,19 +146,25 @@ device name for entities that use it.
 
 ## Installation
 
-### HACS (recommended)
+<!-- ha-marketplace:exclude-start -->
 
-1. Open HACS in Home Assistant.
-2. Go to **Integrations**, open the menu and choose **Custom repositories**.
-3. Enter the URL of this repository and select the category **Integration**.
-4. Add the repository and install **Danfoss ECL310**.
-5. Restart Home Assistant.
+### Marketplace
+
+1. Open the Marketplace in Home Assistant.
+2. Search for **Danfoss ECL 310**. While the repository is not in the catalog yet, use the badge above
+   to open it in the Marketplace and add it as a custom repository.
+3. Install the integration and restart Home Assistant when asked.
+
+The Marketplace is built into Home Assistant since 2026.11. Before that, the same repository was
+installed through HACS.
 
 ### Manual
 
 1. Download the `custom_components/danfoss_ecl310` folder from this repository.
 2. Copy it into your Home Assistant `config/custom_components/` directory.
 3. Restart Home Assistant.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
@@ -171,7 +181,7 @@ use **Reconfigure** on the integration's menu.
 ## Dashboards
 
 Two ready-made Lovelace dashboards ship with the repository. Both use built-in cards only; the only
-HACS requirement is [plotly-graph-card](https://github.com/dbuezas/lovelace-plotly-graph-card) for the
+additional card is [plotly-graph-card](https://github.com/dbuezas/lovelace-plotly-graph-card) for the
 heating-curve graphs.
 
 | Dashboard | For | Files |
@@ -272,13 +282,22 @@ follows the Home Assistant user profile.
 
 ## Release history
 
-### 1.3.3 (2026-12-04)
+### 1.3.4 (2026-12-04)
+
+- Compatible with Home Assistant 2026.12. An unreachable controller is now reported through
+  `UpdateFailedUnreachable` and logged as one info line instead of an error with a traceback; on
+  2026.11 the import falls back to `UpdateFailed`, so the minimum version is unchanged.
+- The manifest declares `connectivity: ["modbus"]` for the Marketplace connectivity filter, and the
+  badges and installation steps are marked to stay out of the Marketplace page.
+- No entity, unique ID or register change.
+
+<details>
+<summary>Older releases (1.2.0 - 1.3.3)</summary>
+
+#### 1.3.3 (2026-12-04)
 
 - A247.1: corrected the sensor labels of S2 (DHW return), S4 (DHW flow), S5 (heating return) and S6
   (upper DHW storage). Names only; keys, unique IDs, addresses and scaling are unchanged.
-
-<details>
-<summary>Older releases (1.2.0 - 1.3.2)</summary>
 
 #### 1.3.2 (2026-11-24)
 

@@ -24,6 +24,11 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
+try:  # Home Assistant 2026.12 and newer
+    from homeassistant.helpers.update_coordinator import UpdateFailedUnreachable
+except ImportError:  # Home Assistant 2026.11 has no unreachable variant
+    UpdateFailedUnreachable = UpdateFailed
+
 from .applications import APPLICATIONS, Application
 from .const import (
     CONF_APPLICATION,
@@ -90,14 +95,16 @@ class DanfossCoordinator(DataUpdateCoordinator[dict[str, int | None]]):
         """Read every register in this group.
 
         A ``ModbusError`` here means the link is down or the controller did not
-        answer at all; raising :class:`UpdateFailed` marks the entities
-        unavailable until the next successful poll. Reconnecting is automatic,
-        so the entry must not be reloaded.
+        answer at all; raising :class:`UpdateFailedUnreachable` (or
+        :class:`UpdateFailed` before 2026.12) marks the entities unavailable
+        until the next successful poll and logs the failure at info level, so a
+        controller that is simply switched off does not fill the log. Reconnecting
+        is automatic, so the entry must not be reloaded.
         """
         try:
             return await self.device.async_read_group(self._refs)
         except ModbusError as err:
-            raise UpdateFailed(
+            raise UpdateFailedUnreachable(
                 translation_domain=DOMAIN,
                 translation_key="modbus_error",
             ) from err
