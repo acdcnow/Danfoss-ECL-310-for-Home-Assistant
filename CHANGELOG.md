@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.3.3] - 2026-12-04
+
+### Fixed
+
+- **A247.1 sensor labels of S2, S4, S5 and S6.** According to the A247 application diagram (issue #5), S2 (`10201`) is the DHW return, S4 (`10203`) the DHW flow, S5 (`10204`) the heating return and S6 (`10205`) the upper DHW storage temperature. The entities were labelled `Temp: Room (S2)`, `Temp: DHW (S4)`, `Temp: S5` and `Temp: S6`. Only the names change: keys, unique ids, register addresses and scaling stay, so existing installs keep their entities, and the setup is untouched. Registers `11181`/`11182` and the writable range of `11179`/`11180` are left alone for now: issue #5 reads them as room-influence factors and room setpoints, issue #4 as return limits and flow setpoints.
+
 ## [1.3.2] - 2026-11-24
 
 ### Added

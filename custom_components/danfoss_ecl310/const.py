@@ -182,13 +182,17 @@ SENSORS_STATUS: Final[list[dict[str, Any]]] = [
 
 # --- Temperatures and limits ----------------------------------------------------
 # Temperatures are signed: outdoor and flow readings go below zero.
+# The sensor labels follow the A247 application diagram: S2 is the DHW return,
+# S4 the DHW flow, S5 the heating return and S6 the upper DHW storage. The keys
+# keep their original names - they are part of the unique ids of existing
+# installs, and an existing entity keeps the entity id it was created with.
 SENSORS_TEMPERATURE: Final[list[dict[str, Any]]] = [
     {"key": "temp_s1_outdoor", "name": "Temp: Outdoor (S1)", "addr": 10200, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "precision": 1},
-    {"key": "temp_s2_room", "name": "Temp: Room (S2)", "addr": 10201, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "precision": 1},
+    {"key": "temp_s2_room", "name": "Temp: DHW Return (S2)", "addr": 10201, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "precision": 1},
     {"key": "temp_s3_flow", "name": "Temp: Flow (S3)", "addr": 10202, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "precision": 1},
-    {"key": "temp_s4_dhw", "name": "Temp: DHW (S4)", "addr": 10203, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "precision": 1},
-    {"key": "temp_s5", "name": "Temp: S5", "addr": 10204, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "precision": 1},
-    {"key": "temp_s6", "name": "Temp: S6", "addr": 10205, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "precision": 1},
+    {"key": "temp_s4_dhw", "name": "Temp: DHW Flow (S4)", "addr": 10203, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "precision": 1},
+    {"key": "temp_s5", "name": "Temp: Heating Return (S5)", "addr": 10204, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "precision": 1},
+    {"key": "temp_s6", "name": "Temp: DHW Storage Upper (S6)", "addr": 10205, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "precision": 1},
 
     {"key": "flow_target_calc", "name": "Temp: Flow Target (Calc)", "addr": 11252, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "icon": "mdi:thermostat-auto", "precision": 2},
 

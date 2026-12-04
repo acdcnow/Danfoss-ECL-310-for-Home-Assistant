@@ -35,8 +35,8 @@
     "sensor.ecl310_temp_room_s2": ["47.9", { n: "Nutzwasser (S2)", u: "°C", p: 1, dc: "temperature", icon: "thermometer", lc: 2 }],
     "sensor.ecl310_temp_flow_s3": ["38.7", { n: "Vorlauf (S3)", u: "°C", p: 1, dc: "temperature", icon: "thermometer", lc: 1 }],
     "sensor.ecl310_temp_dhw_s4": ["51.6", { n: "Warmwasser (S4)", u: "°C", p: 1, dc: "temperature", icon: "thermometer", lc: 4 }],
-    "sensor.ecl310_temp_s5": ["33.9", { n: "Temp: S5", u: "°C", p: 1, dc: "temperature", icon: "thermometer", lc: 3 }],
-    "sensor.ecl310_temp_s6": ["29.4", { n: "Temp: S6", u: "°C", p: 1, dc: "temperature", icon: "thermometer", lc: 3 }],
+    "sensor.ecl310_temp_s5": ["33.9", { n: "Rücklauf Heizung (S5)", u: "°C", p: 1, dc: "temperature", icon: "thermometer", lc: 3 }],
+    "sensor.ecl310_temp_s6": ["29.4", { n: "Speicher oben (S6)", u: "°C", p: 1, dc: "temperature", icon: "thermometer", lc: 3 }],
     "sensor.ecl310_temp_flow_target_calc": ["40.5", { n: "Vorlauf Soll (berechnet)", u: "°C", p: 1, dc: "temperature", icon: "thermometer-auto", lc: 1 }],
 
     /* --- Grenzwerte --- */
