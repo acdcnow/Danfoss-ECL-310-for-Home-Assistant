@@ -7,18 +7,18 @@
 ![Danfoss ECL 310](custom_components/danfoss_ecl310/brand/logo.png)
 
 This is a custom integration for **Home Assistant** to monitor and control **Danfoss ECL310** district heating controllers via **Modbus TCP**.
-Supported applications: **A247.1 (V01)** and **P330.7** (selected during setup, see [Applications](#-applications)).
+Supported applications: **A247.1 (V01)** and **P330.7** (selected during setup, see [Applications](#applications)).
 
 It supports reading temperatures, pump/valve statuses, and operating modes, as well as writing target temperatures and the heat curve back to the controller.
 
-## ⚠️ Requirements
+## Requirements
 
 * Home Assistant **2026.11.0** or newer.
 * The built-in **Modbus** integration (installed automatically as a dependency). It does not need any YAML configuration of its own.
 
 The controller is always addressed on Modbus unit **254**, which is fixed by Danfoss for the ECL 310 and therefore is not asked for during setup.
 
-## 🧭 Applications
+## Applications
 
 The ECL 310 runs one *application key* at a time, and which registers exist depends on it. The application is chosen when the entry is created:
 
@@ -44,7 +44,7 @@ During setup the controller's application key (register 2060) and subtype (regis
 * The heat curve registers (11399-11404) hold the raw curve points. The controller's interface draws them clipped to the maximum flow temperature, so `-30°C` reads 90 while the interface shows 70. The heat curve slope (register 11174 / 12174, in tenths) is read as well; both match the interface (1.1 and 1.2). Circuit 2's curve starts at register 12399; its six points (85, 67, 55, 49, 43, 31) match the interface (parameters 12400-12405).
 * Other P330 subtypes are not covered. Adding one means adding a profile in `applications.py`.
 
-## 🚀 Version 1.3.3
+## Version 1.3.3
 
 1.3.3 corrects four sensor labels of the A247.1 profile. The register map, the setup and the P330.7 profile are unchanged. The full list is in [CHANGELOG.md](CHANGELOG.md).
 
@@ -52,7 +52,7 @@ During setup the controller's application key (register 2060) and subtype (regis
 
 * **Sensor labels S2, S4, S5 and S6.** `Temp: Room (S2)` is the DHW return, `Temp: DHW (S4)` the DHW flow, `Temp: S5` the heating return and `Temp: S6` the upper DHW storage temperature. Only the names change: keys, unique ids, addresses and scaling stay, so existing entities keep their ids and history. Registers `11181`/`11182` and the range of `11179`/`11180` stay as they are until the conflicting reports in [#4](https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant/issues/4) and [#5](https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant/issues/5) are checked on a controller.
 
-## 🚀 Version 1.3.2
+## Version 1.3.2
 
 1.3.2 adds a ready-made dashboard for the **P330.7** application. The integration itself is unchanged. The full
 list is in [CHANGELOG.md](CHANGELOG.md).
@@ -65,7 +65,7 @@ list is in [CHANGELOG.md](CHANGELOG.md).
   the Plotly Graph Card (HACS) and the helpers in `ecl310-p330-7-helpers.yaml`. The entity ids assume the
   device name `ECL 1`.
 
-## 🚀 Version 1.3.1
+## Version 1.3.1
 
 1.3.1 gives the measured temperatures of the P330.7 profile long-term statistics. The full list is in
 [CHANGELOG.md](CHANGELOG.md).
@@ -78,7 +78,7 @@ list is in [CHANGELOG.md](CHANGELOG.md).
   statistics start when the update is installed. The read-back settings (limits, set values, curves) are
   not measurements and stay without. `A247.1` is unchanged.
 
-## 🚀 Version 1.3.0
+## Version 1.3.0
 
 1.3.0 adds a second application, **P330.7**, and a selector for the application in the setup form.
 Existing installs keep working unchanged: an entry without an application is A247.1. The full list is in
@@ -100,7 +100,7 @@ Existing installs keep working unchanged: an entry without an application is A24
 
 * **The integration icon showed a clipped "D"** - it is now the complete letter.
 
-## 🚀 Version 1.2.4
+## Version 1.2.4
 
 1.2.4 puts `Limit: Summer Cutout` back on the register that actually holds it. The full list is in
 [CHANGELOG.md](CHANGELOG.md).
@@ -113,7 +113,7 @@ Existing installs keep working unchanged: an entry without an application is A24
   parameter *n* is served at the zero-based register *n - 1* on this controller, so the sensor reads
   **`11178`** again - still in whole degrees, `0` = OFF.
 
-## 🚀 Version 1.2.3
+## Version 1.2.3
 
 1.2.3 fixes the scaling of one register and raises the minimum Home Assistant version to
 **2026.11.0**. The full list is in [CHANGELOG.md](CHANGELOG.md).
@@ -132,7 +132,7 @@ Existing installs keep working unchanged: an entry without an application is A24
   `async_get_or_create_from_info`, and unloading uses `async_unload_platforms_or_raise`.
 * The integration now declares the manifest category **`climate.thermostats_heating`**.
 
-## 🚀 Version 1.2.2
+## Version 1.2.2
 
 1.2.2 corrects two register addresses and adds the remaining application 247.1 values. The full list
 is in [CHANGELOG.md](CHANGELOG.md) and in the [release notes](https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant/releases/tag/v1.2.2).
@@ -169,26 +169,26 @@ Both corrected sensors keep their entity IDs - only the register behind them cha
 to be re-mapped after upgrading. The three temperatures above are hundredths-of-a-degree registers,
 so they use `scale: 0.01` and are shown with two decimals.
 
-## 🚀 Version 1.2.0
+## Version 1.2.0
 
 1.2.0 replaces the integration's own Modbus socket with Home Assistant's built-in **Modbus**
 integration. That is what makes it work on 2026.9+, lets other Modbus clients share the
 controller, and removes the pymodbus version juggling of 1.1.x. The full list is in
 [CHANGELOG.md](CHANGELOG.md) and in the [release notes](https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant/releases/tag/v1.2.0).
 
-> **⚠️ Home Assistant 2026.9 or newer is required.** On an older Home Assistant the integration will not load at all.
+> **Home Assistant 2026.9 or newer is required.** On an older Home Assistant the integration will not load at all.
 
 **What changed since 1.1.9**
 
 | | |
 | --- | --- |
 | **Shared connection** | The controller is read through the Modbus integration (`async_get_unit`), so a second Modbus client on the same controller no longer competes for the one available session. |
-| **Five devices** | Entities are grouped onto **Controls**, **Sensors**, **Pumps**, **Configuration** and **Diagnostics** ([see below](#-devices)) instead of piling up on one page. |
+| **Five devices** | Entities are grouped onto **Controls**, **Sensors**, **Pumps**, **Configuration** and **Diagnostics** ([see below](#devices)) instead of piling up on one page. |
 | **Batched polling** | Neighbouring registers are read as one Modbus block per group; the three intervals (status 30 s, temperature 60 s, settings 600 s) are adjustable at runtime. |
 | **Identity on the device page** | Serial number, firmware and hardware revision now reach the device registry - in 1.1.x the sensors holding them were registered as disabled and never ran. |
 | **Honest errors** | A rejected write raises a visible error instead of failing silently, and a controller that stops answering marks its entities unavailable. |
 | **Reconfigure** | The IP address can be changed from the integration's ⋮ menu without deleting and re-adding the entry. |
-| **Dashboard included** | A ready-to-use Lovelace dashboard ships in [`dashboards/`](dashboards) ([see below](#-dashboard)). |
+| **Dashboard included** | A ready-to-use Lovelace dashboard ships in [`dashboards/`](dashboards) ([see below](#dashboard)). |
 
 **Upgrading from 1.1.x is safe.** Entity IDs and unique IDs are stored the first time an entity is
 registered, so an existing install keeps exactly the IDs it has - only the device page an entity is
@@ -204,9 +204,9 @@ folder back) and restart Home Assistant.
 * If you run another Modbus integration against the same controller, both should keep working — they now share a single connection instead of competing for it.
 * **Reconfigure** on the integration's ⋮ menu lets you change the controller's IP without deleting and re-adding the entry.
 
-Please report anything that looks wrong on the [issue tracker](https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant/issues), with debug logging enabled (see [Troubleshooting](#-troubleshooting)).
+Please report anything that looks wrong on the [issue tracker](https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant/issues), with debug logging enabled (see [Troubleshooting](#troubleshooting)).
 
-## ✨ Features
+## Features
 
 * **Shared Modbus connection:** The integration asks Home Assistant's Modbus integration for a unit on your controller instead of opening its own socket, so it never competes with other Modbus integrations for the device.
 * **Multi-Device Support:** Add multiple ECL310 controllers by IP address; they will appear as separate devices in Home Assistant.
@@ -215,7 +215,7 @@ Please report anything that looks wrong on the [issue tracker](https://github.co
 * **Robust Connection:** Dropped links are re-established automatically, and a controller that stops answering marks its entities unavailable instead of silently reporting no value.
 * **Grouped Entities:** Sensors are logically named and grouped (e.g., "Mode: Pump P1", "Temp: Outdoor (S1)") for easy sorting.
 
-## ⚙️ How it Works
+## How it works
 
 The integration reads the controller through the Home Assistant **Modbus** integration, which owns the TCP connection. Three data coordinators poll the device at different intervals, and each poll batches neighbouring registers into a single Modbus request to keep the traffic on the bus low:
 
@@ -227,7 +227,7 @@ Every interval is adjustable at runtime through the *Interval:* number entities.
 
 **Note:** Setpoints are polled on the fastest interval. When you change a value in Home Assistant it is written to the Modbus register immediately and shown right away; the next poll confirms what the controller accepted.
 
-## 🧩 Devices
+## Devices
 
 The integration creates a device for the controller itself and a **child device per group**, so related entities are not all jumbled onto one page:
 
@@ -248,7 +248,7 @@ The grouping itself lives in `const.py`: `device_group_for_sensor()` decides bet
 
 ---
 
-## 📥 Installation
+## Installation
 
 ### Option 1: HACS (Recommended)
 
@@ -268,7 +268,7 @@ The grouping itself lives in `const.py`: `device_group_for_sensor()` decides bet
 
 ---
 
-## 🚀 Configuration
+## Configuration
 
 1. Go to **Settings** -> **Devices & Services**.
 2. Click **Add Integration** in the bottom right.
@@ -284,7 +284,7 @@ The connection is verified before the entry is created, so a wrong IP is reporte
 
 ---
 
-## 📊 Dashboard
+## Dashboard
 
 A ready-to-use Lovelace dashboard is included, built for the **sections** view:
 
@@ -314,17 +314,17 @@ Two files are involved:
 
 For **application P330.7** there is a separate dashboard with heating-curve graphs and a live hydraulic diagram: [`dashboards/p330-7/`](dashboards/p330-7/README.md).
 
-**[→ Dashboard install guide](dashboards/README.md)** (3 steps: match the entity ids, install `dashboards/ecl310-helpers.yaml` as a package, paste `dashboards/ecl310-dashboard.yaml` into a dashboard).
+**[Dashboard install guide](dashboards/README.md)** (3 steps: match the entity ids, install `dashboards/ecl310-helpers.yaml` as a package, paste `dashboards/ecl310-dashboard.yaml` into a dashboard).
 
 Want to look first? Open [`dashboards/preview/index.html`](dashboards/preview/index.html) in a browser - an offline preview with sample data, a working Standard/Expert switch and scenarios for the conditional warning cards.
 
 ---
 
-## 🛠️ Advanced: Adjusting Sensors (`const.py`)
+## Advanced: Adjusting Sensors (`const.py`)
 
 This integration is designed to be easily extensible. The A247.1 register mappings are defined in `const.py`, and the P330.7 profile in `applications.py`, which also collects the profiles. You do not need to touch the complex logic code to add a new sensor. The steps below describe A247.1.
 
-### How to add or modify a sensor:
+### How to add or modify a sensor
 
 1. Open `custom_components/danfoss_ecl310/const.py`.
 2. Locate the appropriate list based on how often you want the data to update:
@@ -377,7 +377,7 @@ If you are reading a status register (0/1), you can use these keys in `trans_key
 
 ---
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 If values are not appearing or the connection fails, enable debug logging to see exactly what is happening on the Modbus connection.
 
@@ -402,21 +402,21 @@ logger:
 
 ---
 
-## 🌍 Translations
+## Translations
 
 The integration is currently translated into:
 
-* us English (Default)
-* 🇩🇪 German
-* 🇫🇷 French
-* 🇮🇹 Italian
-* 🇪🇸 Spanish
+* English (default)
+* German
+* French
+* Italian
+* Spanish
 
 The language is automatically selected based on your Home Assistant user profile settings.
 
 ---
 
-## 🧩 Project layout
+## Project layout
 
 | File | Responsibility |
 | --- | --- |
