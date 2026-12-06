@@ -1,32 +1,49 @@
 # Danfoss ECL 310 for Home Assistant
 
 <!-- ha-marketplace:exclude-start -->
-[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=acdcnow&repository=Danfoss-ECL-310-for-Home-Assistant&category=integration)
+[![Open this repository in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=acdcnow&repository=Danfoss-ECL-310-for-Home-Assistant&category=integration)
 [![Maintainer](https://img.shields.io/badge/maintainer-acdcnow-blue)](https://github.com/acdcnow)
-[![Version](https://img.shields.io/badge/version-1.3.4-green)]()
+[![Version](https://img.shields.io/badge/version-1.4.0--beta.1-orange)]()
 <!-- ha-marketplace:exclude-end -->
 
 ![Danfoss ECL 310](custom_components/danfoss_ecl310/brand/logo.png)
 
-Custom integration for Home Assistant that monitors and controls a Danfoss ECL Comfort 310 district
-heating controller over Modbus TCP. Two applications are supported, **A247.1** (default) and
-**P330.7**, selected when the integration is added.
+A custom integration for Home Assistant that monitors and controls a Danfoss ECL Comfort 310
+district heating controller over Modbus TCP. Two applications are supported, **A247.1** (default)
+and **P330.7**, selected when the integration is added.
+
+## Features
+
+- **Shared Modbus connection.** The integration uses Home Assistant's own Modbus integration instead
+  of opening a socket of its own, so other Modbus clients can share the controller's single session.
+- **Batched polling.** Contiguous registers are read as one block, keeping traffic on the bus low.
+- **Independent polling groups.** Status, temperature and settings data are polled at separate,
+  adjustable intervals.
+- **Entities grouped by function.** The controller carries the identity; Controls, Sensors, Pumps,
+  Configuration and Diagnostics each hold their own entities. P330.7 adds a device per circuit and
+  one for the M-Bus meters.
+- **Bidirectional.** Temperatures, operating modes, pump and valve states, limits and system
+  information are read; setpoints, the heat curve and, on P330.7, the operating mode are written
+  back to the controller.
+- **Clear error handling.** A rejected write raises a visible error, and an unreachable controller
+  marks its entities unavailable without flooding the log.
+- **Localized.** English, German, Spanish, French and Italian.
 
 ## Requirements
 
-- Home Assistant 2026.11.0 or newer, including 2026.12.
-- The built-in **Modbus** integration. It is installed automatically as a dependency and needs no
-  YAML configuration of its own.
-- Network access to the controller, on port 502 by default.
+- Home Assistant **2026.11.0 or newer**, including 2026.12.
+- The built-in **Modbus** integration, installed automatically as a dependency. It needs no YAML
+  configuration of its own.
+- Network access to the controller, port 502 by default.
 
 The controller is always addressed on Modbus unit 254, which Danfoss fixes for the ECL 310, so the
 unit is not part of the setup form.
 
-## Applications
+## Supported applications
 
 | Application | Circuits | Entities |
 | --- | --- | --- |
-| **A247.1** | One heating circuit and one DHW circuit | 46 sensors, 3 valve movement sensors, 12 number entities, 3 polling interval entities |
+| **A247.1** | One heating circuit and one DHW circuit | 47 sensors, 3 valve movement sensors, 13 number entities, 3 polling interval entities |
 | **P330.7** | A master circuit with two heating circuits, no DHW | 91 sensors, 3 valve movement sensors, 4 number entities, 2 select entities, 3 polling interval entities |
 
 A247.1 is the default. An entry created before the application became selectable carries no
@@ -47,11 +64,51 @@ Application notes:
 - Valve movement is reported by the controller as pulses of about a second, so at the default polling
   interval the movement sensors mostly read `stop`. This applies to both applications.
 - On A247.1 the meaning of registers `11181`/`11182` and the writable range of `11179`/`11180` are
-  still open; see issues #4 and #5.
+  still open; see issues #4 and #5. Issue #4 also questions the scaling and permitted range of
+  `Set: Pump Frost Protection`; that value has not been confirmed on a second controller.
+- The A247.1 demand offset (register `12016`, Danfoss parameter `12017`) is unconfirmed as well. The
+  address follows the documented ECL rule that parameter *n* sits at register *n - 1*, and the value
+  is read as whole kelvin, which is how the other offsets of the DHW circuit are stored. If
+  `Set: Demand Offset (Read)` shows ten times what the controller's own display shows, the register
+  counts tenths and the scale has to become 0.1. The upper bound of 30 K is a guess as well.
 
-## Functions
+## Installation
 
-### Readings
+<!-- ha-marketplace:exclude-start -->
+
+### Marketplace
+
+The Marketplace is part of Home Assistant 2026.11 and newer.
+
+1. Open the Marketplace in Home Assistant.
+2. Search for **Danfoss ECL 310**. If the repository is not in the catalog yet, open the link in the
+   badge above and add it as a custom repository.
+3. Install the integration and restart Home Assistant when asked.
+
+### Manual
+
+1. Download the `custom_components/danfoss_ecl310` folder from this repository.
+2. Copy it into your Home Assistant `config/custom_components/` directory.
+3. Restart Home Assistant.
+
+<!-- ha-marketplace:exclude-end -->
+
+## Configuration
+
+1. Go to **Settings** > **Devices & Services**.
+2. Choose **Add integration** and search for **Danfoss ECL 310**.
+3. Enter the IP address and port of the controller.
+4. Select the application loaded on the controller (default A247.1).
+5. Optionally change the name, then submit.
+
+The connection is verified before the entry is created, so a wrong address is reported as
+*Failed to connect* instead of creating a broken device. To point an existing entry at a new address,
+use **Reconfigure** on the integration's menu. Several controllers can be added; each appears as its
+own device.
+
+## Entities
+
+### Measurements
 
 - **Temperatures.** A247.1 reads outdoor S1, DHW return S2, flow S3, DHW flow S4, heating return S5,
   upper DHW storage S6, the calculated flow target, the accumulated outdoor temperature and the
@@ -63,7 +120,8 @@ Application notes:
 - **Pumps and valves.** Pumps P1 to P3, valve outputs M1 to M3, the manual override registers, and a
   derived movement sensor per valve (`opening`, `closing`, `stop`).
 - **Limits and settings.** Flow minimum and maximum, summer cut-out, frost protection, return limits
-  (A247.1), room and return influence (P330.7), and the read-back of every writable setpoint.
+  and the DHW demand offset (A247.1), room and return influence (P330.7), and the read-back of every
+  writable setpoint.
 - **Heat curve.** The six curve points and the slope, for A247.1 and for both P330.7 heating
   circuits.
 - **System information.** Serial number, firmware, hardware revision, Modbus address and application
@@ -80,47 +138,13 @@ Application notes:
 | Heat curve slope and six points | Yes | Read-only |
 | Pump frost protection and start temperature | Yes | Read-only |
 | Circulation pump frost protection | Yes | - |
+| DHW demand offset | Yes, 0-30 K | - |
 | Operating mode per circuit | Read-only sensor | Select: Schedule, Comfort, Setback, Frost protection |
 
 Writes go to the holding register behind the entity. A rejected write raises an error in Home
 Assistant, and the new value is shown immediately and confirmed by the next poll.
 
-### Setup
-
-- Setup through the Home Assistant UI: IP address, port (default 502), application and name. The
-  connection is probed before the entry is created.
-- Reconfigure changes the IP address and port without deleting and re-adding the entry.
-- Several controllers can be added; each appears as its own device.
-
-## How it works
-
-The integration does not open a socket of its own. It asks Home Assistant's Modbus integration for a
-unit on the controller (`async_get_unit`), so other Modbus integrations can share the same connection
-and every request uses unit 254.
-
-Three coordinators poll the controller at different intervals and each poll batches neighbouring
-registers into one Modbus request, up to 100 registers per block:
-
-| Coordinator | Default interval | Content |
-| --- | --- | --- |
-| Status | 30 s | Modes, pumps, valves and the writable setpoints |
-| Temperature | 60 s | Sensor readings and temperature limits |
-| Settings | 600 s | Static configuration and system information |
-
-The intervals can be changed at runtime through the `Interval: Status`, `Interval: Temperature` and
-`Interval: Settings` number entities.
-
-A block that fails only blanks its own registers. If nothing answers, the entities become unavailable
-and are retried automatically on the next poll; the entry does not need to be reloaded. Since Home
-Assistant 2026.12 that is logged as a single info line per poll instead of an error with a traceback,
-so a controller that is switched off for the summer does not fill the log. A register reference can
-span two consecutive registers, high word first, which is used for the P330.7 meters and serial
-number.
-
-Both profiles follow the Danfoss addressing rule that a parameter ID *n* is served at the zero-based
-register *n - 1*.
-
-## Devices
+### Device layout
 
 The controller itself carries the identity and no entities. All entities are placed on child devices,
 so related values are not all on one page.
@@ -144,39 +168,33 @@ keep exactly the IDs they have. On a fresh install the device name becomes part 
 entity IDs, for example `number.controls_set_target_comfort`, because Home Assistant prefixes the
 device name for entities that use it.
 
-## Installation
+## How it works
 
-<!-- ha-marketplace:exclude-start -->
+The integration does not open a socket of its own. It asks Home Assistant's Modbus integration for a
+unit on the controller (`async_get_unit`), so other Modbus integrations can share the same connection
+and every request uses unit 254.
 
-### Marketplace
+Three coordinators poll the controller at different intervals and each poll batches neighbouring
+registers into one Modbus request, up to 100 registers per block:
 
-1. Open the Marketplace in Home Assistant.
-2. Search for **Danfoss ECL 310**. While the repository is not in the catalog yet, use the badge above
-   to open it in the Marketplace and add it as a custom repository.
-3. Install the integration and restart Home Assistant when asked.
+| Coordinator | Default interval | Content |
+| --- | --- | --- |
+| Status | 30 s | Modes, pumps, valves and the writable setpoints |
+| Temperature | 60 s | Sensor readings and temperature limits |
+| Settings | 600 s | Static configuration and system information |
 
-The Marketplace is built into Home Assistant since 2026.11. Before that, the same repository was
-installed through HACS.
+The intervals can be changed at runtime through the `Interval: Status`, `Interval: Temperature` and
+`Interval: Settings` number entities.
 
-### Manual
+A block that fails only blanks its own registers. If nothing answers, the entities become unavailable
+and are retried automatically on the next poll; the entry does not need to be reloaded. Since Home
+Assistant 2026.12 an unreachable controller is logged once at info level when it becomes unavailable
+and once when it recovers, instead of an error, so a controller that is switched off for the summer
+does not fill the log. A register reference can span two consecutive registers, high word first,
+which is used for the P330.7 meters and serial number.
 
-1. Download the `custom_components/danfoss_ecl310` folder from this repository.
-2. Copy it into your Home Assistant `config/custom_components/` directory.
-3. Restart Home Assistant.
-
-<!-- ha-marketplace:exclude-end -->
-
-## Configuration
-
-1. Go to **Settings** > **Devices & Services**.
-2. Choose **Add integration** and search for **Danfoss ECL 310**.
-3. Enter the IP address and port of the controller.
-4. Select the application loaded on the controller (default A247.1).
-5. Optionally change the name, then submit.
-
-The connection is verified before the entry is created, so a wrong address is reported as
-*Failed to connect* instead of creating a broken device. To point an existing entry at a new address,
-use **Reconfigure** on the integration's menu.
+Both profiles follow the Danfoss addressing rule that a parameter ID *n* is served at the zero-based
+register *n - 1*.
 
 ## Dashboards
 
@@ -280,66 +298,28 @@ follows the Home Assistant user profile.
 | `strings.json`, `translations/` | UI strings and the five translations |
 | `brand/` | The integration icon and logo |
 
-## Release history
+## Support
 
-### 1.3.4 (2026-12-04)
+Report bugs and feature requests on the
+[issue tracker](https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant/issues). Include your
+Home Assistant version, the integration version and relevant debug logs.
 
-- Compatible with Home Assistant 2026.12. An unreachable controller is now reported through
-  `UpdateFailedUnreachable` and logged as one info line instead of an error with a traceback; on
-  2026.11 the import falls back to `UpdateFailed`, so the minimum version is unchanged.
-- The manifest declares `connectivity: ["modbus"]` for the Marketplace connectivity filter, and the
-  badges and installation steps are marked to stay out of the Marketplace page.
-- No entity, unique ID or register change.
+## Release notes
 
-<details>
-<summary>Older releases (1.2.0 - 1.3.3)</summary>
+The current release is **1.4.0-beta.1**, published as a pre-release because the register it adds is
+not confirmed on a controller yet. It adds the demand offset of the DHW circuit for A247.1, as a
+read-back sensor and a writable number, and rewrites the documentation. No existing entity, unique ID
+or register changes.
 
-#### 1.3.3 (2026-12-04)
-
-- A247.1: corrected the sensor labels of S2 (DHW return), S4 (DHW flow), S5 (heating return) and S6
-  (upper DHW storage). Names only; keys, unique IDs, addresses and scaling are unchanged.
-
-#### 1.3.2 (2026-11-24)
-
-- Added a dashboard for P330.7 with two views and a live hydraulic diagram.
-
-#### 1.3.1 (2026-11-16)
-
-- P330.7 temperatures now provide long-term statistics (`state_class: measurement`).
-
-#### 1.3.0 (2026-11-16)
-
-- Added application selection and the P330.7 profile, a writable operating mode per heating circuit,
-  32-bit register values and per-circuit devices. Existing A247.1 entries need no migration.
-- Fixed the integration icon showing a clipped "D".
-
-#### 1.2.4 (2026-11-07)
-
-- `Limit: Summer Cutout` reads register `11178` again and uses whole degrees.
-
-#### 1.2.3 (2026-11-07)
-
-- Corrected the scale of `Limit: Summer Cutout`.
-- Requires Home Assistant 2026.11.0 and uses its config entry and device registry APIs.
-
-#### 1.2.2 (2026-10-09)
-
-- Corrected two register addresses and the scale of three temperatures.
-- Added the accumulated outdoor and reference temperatures and the pump protection and start values
-  as sensors and numbers.
-- Replaced the brand images with the Danfoss logo.
-
-#### 1.2.1 (2026-09-29)
-
-- The dashboard no longer depends on template sensors.
-
-#### 1.2.0 (2026-09-29)
-
-- Rewrote the transport to use Home Assistant's Modbus integration, with batched block reads.
-- Added the dashboard, the device grouping, reconfigure and the controller identity on the device
-  page.
-
-</details>
-
-The complete changelog is in [CHANGELOG.md](CHANGELOG.md), and the releases are on the
+The complete history is in [CHANGELOG.md](CHANGELOG.md); published releases are on the
 [releases page](https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant/releases).
+
+## License
+
+This project is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE).
+
+## Disclaimer
+
+This project is not affiliated with, endorsed by or supported by Danfoss. "Danfoss" and "ECL" are
+used only to identify the hardware this integration controls. All trademarks are the property of
+their respective owners.

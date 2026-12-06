@@ -30,8 +30,8 @@ Two views in one file, switched with a helper:
 * Home Assistant **2026.11** or newer (the integration's own minimum) - the dashboard uses the
   `sections` view, card `grid_options`, section `visibility` and the tile features `bar-gauge`,
   `trend-graph` and `numeric-input`.
-* The HACS frontend card **[plotly-graph-card](https://github.com/dbuezas/lovelace-plotly-graph-card)**
-  for the expert section "Heating curve". Everything else is built-in.
+* The frontend card **[plotly-graph-card](https://github.com/dbuezas/lovelace-plotly-graph-card)**
+  from the Marketplace for the expert section "Heating curve". Everything else is built-in.
 * The helpers from `ecl310-helpers.yaml`.
 
 ## Install

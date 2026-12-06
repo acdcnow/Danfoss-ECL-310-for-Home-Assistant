@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.4.0-beta.1] - 2026-12-06
+
+### Added
+
+- **Demand offset of the DHW circuit for A247.1.** `Set: Demand Offset` writes the DHW circuit's demand offset, Danfoss's *Bedarfserhöhung* (parameter `12017`, register `12016`), and `Set: Demand Offset (Read)` shows the value the controller holds. The parameter raises the flow temperature the DHW circuit asks for, which gives the mixing valve more margin when the measured flow stays a few degrees below the calculated target; the range is 0 to 30 K. Both entities are new, so no existing key, unique ID or register changes and existing installs keep their entity IDs.
+- **Register caveat.** The address follows the documented ECL rule that parameter *n* is served at register *n - 1*, and the value is read as whole kelvin. Neither has been confirmed on a controller yet: if the read-back shows ten times the value the controller's own display shows, the register counts tenths and the scale has to become 0.1. The read-back sensor exists so that can be seen before the number entity is used in earnest.
+
+### Changed
+
+- **Documentation.** The README was rewritten for a consistent presentation: the Home Assistant Marketplace is the only installation path described, no emoji or other decorative icons are used, the unreachable-controller log behaviour is described accurately (one info line when the controller becomes unavailable, one when it recovers), and support, license and trademark sections were added. The dashboard guides now reference the Marketplace for the Plotly Graph Card. The documentation change itself touches no code.
+
 ## [1.3.4] - 2026-12-04
 
 ### Changed
@@ -26,7 +37,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
-- **Dashboard for the P330.7 application** in `dashboards/p330-7/`. Two views: **ECL 310** (master circuit, heating circuits 1 and 2 with history, the two M-Bus meters; with the expert switch also the heating curves as graphs clipped to the minimum and maximum flow temperature, all curve points, limits, influences, manual modes and the system information) and **Hydraulik** (live hydraulic diagram with pipes coloured by pump state, valve arrows and an orange actual flow when it is more than 5 K off target). It uses built-in Home Assistant cards plus the Plotly Graph Card (HACS). `ecl310-p330-7-helpers.yaml` provides `input_boolean.expert_mode` and two template sensors (actual minus target flow). The integration code is unchanged.
+- **Dashboard for the P330.7 application** in `dashboards/p330-7/`. Two views: **ECL 310** (master circuit, heating circuits 1 and 2 with history, the two M-Bus meters; with the expert switch also the heating curves as graphs clipped to the minimum and maximum flow temperature, all curve points, limits, influences, manual modes and the system information) and **Hydraulik** (live hydraulic diagram with pipes coloured by pump state, valve arrows and an orange actual flow when it is more than 5 K off target). It uses built-in Home Assistant cards plus the Plotly Graph Card (Marketplace). `ecl310-p330-7-helpers.yaml` provides `input_boolean.expert_mode` and two template sensors (actual minus target flow). The integration code is unchanged.
 
 ## [1.3.1] - 2026-11-16
 

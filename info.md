@@ -1,6 +1,6 @@
 # Danfoss ECL 310
 
-Monitor and control a **Danfoss ECL310** district heating controller over **Modbus TCP**, with the
+Monitor and control a **Danfoss ECL 310** district heating controller over **Modbus TCP**, with the
 applications **A247.1** (default) and **P330.7**.
 
 Reads temperatures, pump and valve states and operating modes, and writes the heating curve and
@@ -18,12 +18,12 @@ setpoints back to the controller.
 - **Entities on child devices.** The controller itself carries the identity; Controls, Sensors,
   Pumps, Configuration and Diagnostics each hold their own values, so entities are not all piled onto
   one page. P330.7 entries get a device per circuit and one for the M-Bus meters.
-- **Setpoint control** for comfort and setback temperatures and the heat curve, written straight to
-  the controller.
-- **Honest error reporting.** A rejected write raises a visible error, and a controller that stops
-  answering marks its entities unavailable and logs one info line per poll instead of an error.
+- **Setpoint control** for comfort and setback temperatures, the heat curve and, on A247.1, the DHW
+  demand offset, written straight to the controller.
+- **Clear error reporting.** A rejected write raises a visible error, and a controller that stops
+  answering marks its entities unavailable and logs one info line instead of an error.
 - **Localized** into English, German, French, Italian and Spanish.
-- **One icon, shipped with the integration**, so no entry in the brands repository is needed.
+- **Brand images shipped with the integration**, so no entry in the brands repository is needed.
 
 ## Installation
 
@@ -50,8 +50,8 @@ re-add it.
 
 ## Compatibility
 
-Requires **Home Assistant 2026.11.0 or newer** and is tested against **2026.12**, where an
-unreachable controller is reported through `UpdateFailedUnreachable`. See the
+Requires **Home Assistant 2026.11.0 or newer** and supports **2026.12**, where an unreachable
+controller is reported through `UpdateFailedUnreachable`. See the
 [releases page](https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant/releases) for the
 changelog.
 
@@ -75,4 +75,4 @@ logger:
 ```
 
 *Not affiliated with Danfoss. "Danfoss" and "ECL" are used only to identify the hardware this
-integration controls.*
+integration controls. All trademarks are the property of their respective owners.*

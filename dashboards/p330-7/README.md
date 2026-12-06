@@ -3,7 +3,7 @@
 Dashboard for an ECL 310 running **application P330.7** (master circuit + two heating
 circuits with M-Bus meters). Needs the `danfoss_ecl310` integration with application
 **P330.7** selected. Built from built-in Home Assistant cards plus the
-[Plotly Graph Card](https://github.com/dbuezas/lovelace-plotly-graph-card) (HACS) for the heating curves.
+[Plotly Graph Card](https://github.com/dbuezas/lovelace-plotly-graph-card) (available in the Marketplace) for the heating curves.
 
 | File | Purpose |
 |---|---|
@@ -12,7 +12,7 @@ circuits with M-Bus meters). Needs the `danfoss_ecl310` integration with applica
 
 ## Install
 
-1. Install the **Plotly Graph Card** from HACS (Frontend).
+1. Install the **Plotly Graph Card** from the Marketplace (dashboard resources).
 2. Install the helpers: copy `ecl310-p330-7-helpers.yaml` to `<config>/packages/ecl310_p330_7.yaml`
    and reload template entities (or create the two template helpers in the UI, see the comments in the file).
 3. Create a dashboard, open the raw configuration editor and paste `ecl310-p330-7-dashboard.yaml`.

@@ -3,7 +3,7 @@
 # -----------------------------------------------------------------------------
 #  Needs : the danfoss_ecl310 integration with application "P330.7"
 #          (master circuit + heating circuit 1 + heating circuit 2, M-Bus meters)
-#          Plotly Graph Card (HACS: dbuezas/lovelace-plotly-graph-card) for the
+#          Plotly Graph Card (Marketplace: dbuezas/lovelace-plotly-graph-card) for the
 #          heating curves
 #          Plotly Graph Card also draws the history graphs (6-minute moving average)
 #          dashboards/p330-7/ecl310-p330-7-helpers.yaml (expert switch + two

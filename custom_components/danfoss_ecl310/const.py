@@ -234,6 +234,16 @@ SENSORS_SETTINGS: Final[list[dict[str, Any]]] = [
     {"key": "pump_start_status", "name": "Set: Pump Start Temperature (Read)", "addr": 11077, "type": "input", "signed": True, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "entity_category": EntityCategory.DIAGNOSTIC},
     {"key": "pump_circ_frost_status", "name": "Set: Circ Pump Frost Protection (Read)", "addr": 12075, "type": "input", "signed": True, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "entity_category": EntityCategory.DIAGNOSTIC},
 
+    # Demand offset of the DHW circuit, Danfoss's "Bedarfserhöhung" (parameter
+    # 12017, so register 12016). It raises the flow temperature the DHW circuit
+    # asks for, which gives the mixing valve more margin when the flow stays
+    # below the calculated target. Read back next to the number entity that
+    # writes it, because the scale and the permitted range have not been
+    # confirmed on a controller yet: with ``scale`` 1 the value reads as whole
+    # kelvin, and a value ten times the controller's display would mean the
+    # register counts tenths.
+    {"key": "demand_offset_status", "name": "Set: Demand Offset (Read)", "addr": 12016, "type": "input", "unit": UnitOfTemperature.KELVIN, "entity_category": EntityCategory.DIAGNOSTIC},
+
     # System information. Unsigned: these are identity values, not temperatures,
     # so a serial number above 32767 must not be decoded as negative.
     {"key": "system_serial_number", "name": "System: Serial Number", "addr": 36, "type": "holding", "icon": "mdi:barcode", "entity_category": EntityCategory.DIAGNOSTIC},
@@ -270,6 +280,13 @@ NUMBER_ENTITIES: Final[list[dict[str, Any]]] = [
     {"name": "Set: Pump Frost Protection", "key": "conf_pump_frost", "address": 11076, "min": -10, "max": 30, "step": 1, "icon": "mdi:snowflake", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
     {"name": "Set: Pump Start Temperature", "key": "conf_pump_start", "address": 11077, "min": -10, "max": 60, "step": 1, "icon": "mdi:pump", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
     {"name": "Set: Circ Pump Frost Protection", "key": "conf_pump_circ_frost", "address": 12075, "min": -10, "max": 30, "step": 1, "icon": "mdi:snowflake", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
+
+    # Demand offset of the DHW circuit (parameter 12017, register 12016). The
+    # range is deliberately narrow: the tip that suggested the entity raised the
+    # offset from 3 to 10 K, and a write the controller rejects is better than
+    # one it clamps silently. Whole kelvin, like the other offsets of the DHW
+    # circuit. The read-back sensor shows what the controller actually kept.
+    {"name": "Set: Demand Offset", "key": "conf_demand_offset", "address": 12016, "min": 0, "max": 30, "step": 1, "icon": "mdi:thermometer-plus", "scale": 1, "unit": UnitOfTemperature.KELVIN},
 ]
 
 
