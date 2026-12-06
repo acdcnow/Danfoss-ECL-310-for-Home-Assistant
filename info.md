@@ -25,7 +25,9 @@ setpoints back to the controller.
 - **Switches** for the twelve A247.1 parameters the controller stores as OFF or ON, such as the
   blocking protection, the optimised stop and the circulation control.
 - **Weekly program** on A247.1: one sensor per weekday and circuit shows the programmed comfort periods
-  (`06:00-20:00`), read-only from a block the controller does not document as a parameter.
+  (`06:00-20:00`), and 42 time entities per circuit make the three comfort periods editable cell by
+  cell. The service `danfoss_ecl310.import_weekly_program` copies the timetable of a Home Assistant
+  Schedule helper into a circuit in one step.
 - **Clear error reporting.** A rejected write raises a visible error, and a controller that stops
   answering marks its entities unavailable and logs one info line instead of an error.
 - **Localized** into English, German, French, Italian and Spanish.

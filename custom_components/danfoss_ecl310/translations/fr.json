@@ -35,6 +35,27 @@
     },
     "write_failed": {
       "message": "Impossible d'écrire {name} dans le régulateur"
+    },
+    "schedule_order": {
+      "message": "L'heure d'arrêt doit suivre l'heure de début. Des heures identiques désactivent la période."
+    },
+    "schedule_unavailable": {
+      "message": "Le régulateur n'a pas encore transmis cette période, elle ne peut pas être modifiée."
+    },
+    "schedule_missing": {
+      "message": "Ce régulateur ne transmet pas de programme hebdomadaire."
+    },
+    "schedule_source": {
+      "message": "{source} n'est pas un planificateur lisible par Home Assistant."
+    },
+    "schedule_periods": {
+      "message": "{day} compte {count} plages, le régulateur n'en stocke que {periods}."
+    },
+    "schedule_circuit": {
+      "message": "Le circuit {circuit} de ce régulateur n'a pas de programme hebdomadaire."
+    },
+    "controller_required": {
+      "message": "Ciblez un appareil dans l'appel de service ; cette intégration compte plusieurs régulateurs."
     }
   },
   "entity": {
@@ -93,6 +114,26 @@
           "1": "Stop",
           "2": "Fermeture",
           "3": "Ouverture"
+        }
+      }
+    }
+  },
+  "services": {
+    "import_weekly_program": {
+      "name": "Importer le programme hebdomadaire",
+      "description": "Copie le planning d'un planificateur dans un circuit du régulateur.",
+      "fields": {
+        "source": {
+          "name": "Planificateur",
+          "description": "L'entité de planification dont le planning est écrit."
+        },
+        "circuit": {
+          "name": "Circuit",
+          "description": "1 écrit dans le chauffage, 2 dans l'eau chaude sanitaire."
+        },
+        "dry_run": {
+          "name": "Simulation",
+          "description": "Renvoie le plan sans l'écrire."
         }
       }
     }

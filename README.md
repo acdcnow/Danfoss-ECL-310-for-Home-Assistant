@@ -3,7 +3,7 @@
 <!-- ha-marketplace:exclude-start -->
 [![Open this repository in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=acdcnow&repository=Danfoss-ECL-310-for-Home-Assistant&category=integration)
 [![Maintainer](https://img.shields.io/badge/maintainer-acdcnow-blue)](https://github.com/acdcnow)
-[![Version](https://img.shields.io/badge/version-1.4.0--beta.5-orange)]()
+[![Version](https://img.shields.io/badge/version-1.4.0--beta.6-orange)]()
 <!-- ha-marketplace:exclude-end -->
 
 ![Danfoss ECL 310](custom_components/danfoss_ecl310/brand/logo.png)
@@ -23,8 +23,8 @@ and **P330.7**, selected when the integration is added.
   Configuration and Diagnostics each hold their own entities. P330.7 adds a device per circuit and
   one for the M-Bus meters.
 - **Bidirectional.** Temperatures, operating modes, circuit states, pump and valve states, limits and
-  system information are read; setpoints, the heat curve, the DHW charging settings and, on P330.7,
-  the operating mode are written back to the controller.
+  system information are read; setpoints, the heat curve, the DHW charging settings, the weekly
+  program and, on P330.7, the operating mode are written back to the controller.
 - **Clear error handling.** A rejected write raises a visible error, and an unreachable controller
   marks its entities unavailable without flooding the log.
 - **Localized.** English, German, Spanish, French and Italian.
@@ -43,7 +43,7 @@ unit is not part of the setup form.
 
 | Application | Circuits | Entities |
 | --- | --- | --- |
-| **A247.1** | One heating circuit and one DHW circuit | 69 register sensors, 14 weekly-program sensors, 3 valve movement sensors, 56 number entities, 12 switch entities, 3 polling interval entities |
+| **A247.1** | One heating circuit and one DHW circuit | 69 register sensors, 14 weekly-program sensors, 3 valve movement sensors, 56 number entities, 12 switch entities, 84 weekly-program time entities, 3 polling interval entities |
 | **P330.7** | A master circuit with two heating circuits, no DHW | 91 sensors, 3 valve movement sensors, 4 number entities, 2 select entities, 3 polling interval entities |
 
 A247.1 is the default. An entry created before the application became selectable carries no
@@ -143,8 +143,9 @@ own device.
   circuits.
 - **Weekly program (A247.1).** Seven sensors per circuit, one per weekday, that show the comfort
   periods programmed for that day as a time range (`06:00-20:00`), `off` when the day has none, and
-  every period again in the `period_1` to `period_3` attributes. Reading the schedule needs the
-  controller to answer a register block described below; if it does not, only these sensors stay
+  every period again in the `period_1` to `period_3` attributes. The periods themselves are editable,
+  see [Editing the weekly program](#editing-the-weekly-program). Reading the schedule needs the
+  controller to answer a register block described below; if it does not, only these entities stay
   unavailable.
 - **System information.** Serial number, firmware, hardware revision, Modbus address and application
   key. P330.7 also reads the application subtype and version, and the serial number as a full 32-bit
@@ -212,6 +213,53 @@ between.
 Writes go to the holding register behind the entity. A rejected write raises an error in Home
 Assistant, and the new value is shown immediately and confirmed by the next poll.
 
+### Editing the weekly program
+
+The weekly program is a table of seven days with three comfort periods each. Every start and every
+stop is a `time` entity of its own, 42 per circuit, so the table is edited cell by cell:
+
+| Entity | Shows |
+| --- | --- |
+| `time.configuration_schedule_heating_monday_p1_start` | Start of the first comfort period on Monday |
+| `time.configuration_schedule_heating_monday_p1_stop` | End of that period |
+| `time.configuration_schedule_dhw_monday_p1_start` | The same cell of the DHW program |
+
+P2 and P3 follow the same pattern, and the day sensor (`Schedule: Heating Monday`) stays as the
+one-line summary of the row.
+
+Two conventions come from the controller and are kept as they are:
+
+- **Unused period.** A period is unused when its start and stop are the same, for example `06:00`
+  and `06:00`; the weekday sensor then reads `off`. `00:00` as a stop means midnight, so
+  `00:00`-`00:00` is a period that runs all day.
+- **No overnight period.** A period cannot cross midnight, so a stop that comes before its start is
+  refused with an error instead of being written for the controller to clamp.
+
+A value is written as soon as it is changed, and the block is read back straight away, so the table
+shows what the controller took rather than what was sent.
+`dashboards/ecl310-weekly-program.yaml` lays the 84 cells out as a table, one card per weekday.
+
+#### Copying a schedule helper
+
+A week is 42 cells to fill, and Home Assistant already has a weekly editor: the **Schedule** helper.
+The service `danfoss_ecl310.import_weekly_program` copies a helper's timetable into one circuit.
+
+```yaml
+action: danfoss_ecl310.import_weekly_program
+target:
+  device_id: 1234abcd      # the ECL 310
+data:
+  source: schedule.heating # the Schedule helper
+  circuit: 1               # 1 heating, 2 DHW
+  dry_run: true            # return the plan, write nothing
+```
+
+The helper is read through its own `schedule.get_schedule` service, so the timetable stays
+maintained in one place. A weekday with more than three ranges is refused with an error instead of
+being truncated, a range that ends before it starts is refused, and ranges that overlap are written
+with a warning in the log. The response lists what each weekday would hold, which is why `dry_run`
+makes a good first call.
+
 ### Device layout
 
 The controller itself carries the identity and no entities. All entities are placed on child devices,
@@ -227,7 +275,7 @@ so related values are not all on one page.
 | **Master Circuit** (P330.7) | S3/S5, pump P1, valve M1 and the master limits |
 | **Heating Circuit 1 / 2** (P330.7) | Flow and return sensors, pump, valve, mode select, setpoints, heat curve and limits |
 | **Meters** (P330.7) | M-Bus meters 1 and 2 |
-| **Configuration** | The polling interval entities, the weekly program and the controller-wide switches |
+| **Configuration** | The polling interval entities, the weekly program (sensors and the 84 editable time cells) and the controller-wide switches |
 | **Diagnostics** | Limits, setpoint read-backs and system information |
 
 Disabling the controller disables its child devices with it.
@@ -279,6 +327,7 @@ heating-curve graphs.
 | Dashboard | For | Files |
 | --- | --- | --- |
 | Standard dashboard | A247.1 | `dashboards/ecl310-dashboard.yaml`, helper `dashboards/ecl310-helpers.yaml` |
+| Weekly program | A247.1 | `dashboards/ecl310-weekly-program.yaml` |
 | P330.7 dashboard | P330.7 | `dashboards/p330-7/ecl310-p330-7-dashboard.yaml`, helpers `dashboards/p330-7/ecl310-p330-7-helpers.yaml` |
 
 The standard dashboard has a standard view (temperatures, setpoints, operating states, history) and
@@ -378,8 +427,12 @@ follows the Home Assistant user profile.
 | `sensor.py` | Sensor, valve movement and weekly program entities |
 | `number.py` | Writable setpoints and the polling interval entities |
 | `switch.py` | Writable OFF/ON parameters |
+| `time.py` | The weekly program as editable start and stop cells |
+| `weekly.py` | HHMM conversion and the unused-period rules |
 | `select.py` | Writable operating mode (P330.7) |
+| `services.py` | `import_weekly_program`: copies a schedule helper into a circuit |
 | `config_flow.py` | Setup and reconfigure flows, application check |
+| `services.yaml` | Selectors for the service form |
 | `strings.json`, `translations/` | UI strings and the five translations |
 | `brand/` | The integration icon and logo |
 
@@ -391,12 +444,20 @@ Home Assistant version, the integration version and relevant debug logs.
 
 ## Release notes
 
-The current release is **1.4.0-beta.5**, published as a pre-release. It closes the gaps left in the
-A247.1 register map: the optimisation block, pump and actuator protection, the extended return
-temperature limit, the DHW charging window, circulation and valve control loop, the heat curve Y
-limits, the summer and winter filters, the power failure duration and twelve OFF/ON parameters that
-are new switch entities. The DHW settings moved to a device of their own, and the rarely changed
-parameters are polled with the settings group so the 30 s cycle got shorter rather than longer.
+The current release is **1.4.0-beta.6**, published as a pre-release. It makes the weekly program
+editable: 42 time entities per circuit turn the seven day sensors into a table of three comfort
+periods that is edited cell by cell, and the service `danfoss_ecl310.import_weekly_program` copies
+the timetable of a Home Assistant Schedule helper into a circuit in one step. A period that would
+cross midnight is refused instead of being written, and `dashboards/ecl310-weekly-program.yaml`
+lays the cells out as a table.
+
+The previous release, **1.4.0-beta.5**, closed the remaining gaps in the A247.1 register map: the
+optimisation block, pump and actuator protection, the extended return temperature limit, the DHW
+charging window, circulation and valve control loop, the heat curve Y limits, the summer and winter
+filters, the power failure duration and twelve OFF/ON parameters that are new switch entities. The
+DHW settings moved to a device of their own, and the rarely changed parameters are polled with the
+settings group so the 30 s cycle got shorter rather than longer.
+
 Existing entity ids, unique ids and register addresses do not change. The complete history is in
 [CHANGELOG.md](CHANGELOG.md); published releases are on the
 [releases page](https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant/releases).

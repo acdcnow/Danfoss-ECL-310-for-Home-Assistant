@@ -1,0 +1,26 @@
+import_weekly_program:
+  target:
+    device:
+      integration: danfoss_ecl310
+  fields:
+    source:
+      required: true
+      selector:
+        entity:
+          domain: schedule
+          multiple: false
+    circuit:
+      required: false
+      default: 1
+      selector:
+        select:
+          options:
+            - label: Heating (circuit 1)
+              value: "1"
+            - label: DHW (circuit 2)
+              value: "2"
+    dry_run:
+      required: false
+      default: false
+      selector:
+        boolean:

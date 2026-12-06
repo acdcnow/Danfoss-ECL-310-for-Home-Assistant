@@ -590,3 +590,36 @@ def _schedule_key(circuit: int, day: int, period: int, part: str) -> str:
     """Name one boundary so it cannot collide with a parameter key."""
     return f"sched_c{circuit}_d{day}_p{period}_{part}"
 
+
+def _schedule_time_entities() -> list[dict[str, Any]]:
+    """Return one entry per start and stop of the weekly program.
+
+    Each boundary is a register of its own, so each becomes a time entity: six
+    of them make a row of the table a dashboard shows, and the day sensor stays
+    as the one-line summary of that row.
+    """
+    entities: list[dict[str, Any]] = []
+    for label, circuit in SCHEDULE_CIRCUITS:
+        for day, day_label in enumerate(SCHEDULE_DAYS):
+            for period in range(1, SCHEDULE_PERIODS + 1):
+                start = schedule_register(circuit, day, period, stop=False)
+                for part, address in (("start", start), ("stop", start + 1)):
+                    entities.append(
+                        {
+                            "key": _schedule_key(circuit, day, period, part),
+                            "name": f"Schedule: {label} {day_label} P{period} {part.title()}",
+                            "address": address,
+                            "circuit": circuit,
+                            "day": day,
+                            "period": period,
+                            "part": part,
+                            "coordinator": "schedule",
+                            "device_group": GROUP_CONFIGURATION,
+                        }
+                    )
+    return entities
+
+
+#: The boundaries of the weekly program as editable time entities.
+SCHEDULE_TIME_ENTITIES: Final[list[dict[str, Any]]] = _schedule_time_entities()
+

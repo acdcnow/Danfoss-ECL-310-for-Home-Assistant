@@ -22,6 +22,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_PORT, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers.typing import ConfigType
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 try:  # Home Assistant 2026.12 and newer
@@ -43,6 +44,7 @@ from .const import (
     schedule_registers,
 )
 from .device import HOLDING, DanfossEcl310, RegisterRef, build_register_refs
+from .services import async_setup_services
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -51,6 +53,7 @@ PLATFORMS: Final[list[Platform]] = [
     Platform.SELECT,
     Platform.SENSOR,
     Platform.SWITCH,
+    Platform.TIME,
 ]
 
 
@@ -166,6 +169,12 @@ class DanfossRuntimeData:
 
 #: This integration's config entry, carrying its runtime data.
 DanfossConfigEntry = ConfigEntry[DanfossRuntimeData]
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Register the services of the integration."""
+    async_setup_services(hass)
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: DanfossConfigEntry) -> None:

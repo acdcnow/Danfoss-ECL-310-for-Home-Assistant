@@ -17,6 +17,7 @@ from .const import (
     device_group_for_sensor,
     schedule_period_keys,
 )
+from .weekly import describe
 
 
 async def async_setup_entry(
@@ -107,12 +108,6 @@ class DanfossSensor(CoordinatorEntity[DanfossCoordinator], SensorEntity):
         return value
 
 
-def _format_time_of_day(value: int) -> str:
-    """Turn the HHMM value the controller stores into ``HH:MM``."""
-    hours, minutes = divmod(value, 100)
-    return f"{hours:02d}:{minutes:02d}"
-
-
 class DanfossScheduleSensor(CoordinatorEntity[DanfossCoordinator], SensorEntity):
     """One weekday of a circuit's weekly program.
 
@@ -150,14 +145,7 @@ class DanfossScheduleSensor(CoordinatorEntity[DanfossCoordinator], SensorEntity)
             stop = self.coordinator.data.get(stop_key)
             if start is None or stop is None:
                 return None
-            # An unused period carries the same start and stop, and a controller
-            # that leaves it at the end of the day starts it at 2400.
-            if start == stop or start == 2400:
-                periods.append("off")
-            else:
-                periods.append(
-                    f"{_format_time_of_day(start)}-{_format_time_of_day(stop)}"
-                )
+            periods.append(describe(start, stop))
         return periods
 
     @property

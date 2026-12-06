@@ -1,0 +1,311 @@
+# =============================================================================
+#  Danfoss ECL 310 - weekly program (sections view, Home Assistant 2026.11)
+# -----------------------------------------------------------------------------
+#  The editable table of the weekly program, one card per weekday, six cells
+#  per card: start and stop of the three comfort periods.
+#
+#  BEFORE PASTING: Home Assistant builds an entity id from the device name and
+#  the entity name, so the ids below read
+#      time.configuration_schedule_heating_monday_p1_start
+#  while the weekly program sits on the device called "Configuration". If you
+#  renamed that device, replace the prefix - the entity picker in the UI shows
+#  the real ids, or filter by "Configuration".
+#
+#  How to install
+#  --------------
+#  A) UI:   open a dashboard -> edit -> "Raw configuration editor" -> paste this
+#           whole file -> save.
+#  B) YAML: save as <config>/lovelace/ecl310-weekly-program.yaml, then register
+#           it under `lovelace: dashboards:` with `mode: yaml`. In YAML mode the
+#           view has to be nested under a `views:` key:
+#               views:
+#                 - <this file from "type: sections" downwards>
+#
+#  Reading the table
+#  -----------------
+#  A period is unused when its start and stop are the same, for example 06:00
+#  and 06:00; the weekday sensor then says "off". 00:00 as a stop means midnight,
+#  so 00:00-00:00 is a period that runs all day. The controller holds three
+#  periods per day, and a period cannot cross midnight - split it in two.
+# =============================================================================
+
+type: sections
+max_columns: 4
+dense_section_placement: true
+title: Wochenprogramm
+subtitle: Heizung und Warmwasser nach Zeitplan
+path: wochenprogramm
+icon: mdi:calendar-clock
+
+sections:
+  # ---------------------------------------------------------------------------
+  # Heating (circuit 1)
+  - type: grid
+    column_span: 2
+    cards:
+      - type: heading
+        heading: Heating
+        heading_style: title
+        icon: mdi:radiator
+      - type: entities
+        title: Monday
+        entities:
+          - entity: time.configuration_schedule_heating_monday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_heating_monday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_heating_monday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_heating_monday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_heating_monday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_heating_monday_p3_stop
+            name: P3 stop
+      - type: entities
+        title: Tuesday
+        entities:
+          - entity: time.configuration_schedule_heating_tuesday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_heating_tuesday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_heating_tuesday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_heating_tuesday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_heating_tuesday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_heating_tuesday_p3_stop
+            name: P3 stop
+      - type: entities
+        title: Wednesday
+        entities:
+          - entity: time.configuration_schedule_heating_wednesday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_heating_wednesday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_heating_wednesday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_heating_wednesday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_heating_wednesday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_heating_wednesday_p3_stop
+            name: P3 stop
+      - type: entities
+        title: Thursday
+        entities:
+          - entity: time.configuration_schedule_heating_thursday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_heating_thursday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_heating_thursday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_heating_thursday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_heating_thursday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_heating_thursday_p3_stop
+            name: P3 stop
+      - type: entities
+        title: Friday
+        entities:
+          - entity: time.configuration_schedule_heating_friday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_heating_friday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_heating_friday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_heating_friday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_heating_friday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_heating_friday_p3_stop
+            name: P3 stop
+      - type: entities
+        title: Saturday
+        entities:
+          - entity: time.configuration_schedule_heating_saturday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_heating_saturday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_heating_saturday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_heating_saturday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_heating_saturday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_heating_saturday_p3_stop
+            name: P3 stop
+      - type: entities
+        title: Sunday
+        entities:
+          - entity: time.configuration_schedule_heating_sunday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_heating_sunday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_heating_sunday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_heating_sunday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_heating_sunday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_heating_sunday_p3_stop
+            name: P3 stop
+
+  # ---------------------------------------------------------------------------
+  # DHW (circuit 2)
+  - type: grid
+    column_span: 2
+    cards:
+      - type: heading
+        heading: DHW
+        heading_style: title
+        icon: mdi:water-boiler
+      - type: entities
+        title: Monday
+        entities:
+          - entity: time.configuration_schedule_dhw_monday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_dhw_monday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_dhw_monday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_dhw_monday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_dhw_monday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_dhw_monday_p3_stop
+            name: P3 stop
+      - type: entities
+        title: Tuesday
+        entities:
+          - entity: time.configuration_schedule_dhw_tuesday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_dhw_tuesday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_dhw_tuesday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_dhw_tuesday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_dhw_tuesday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_dhw_tuesday_p3_stop
+            name: P3 stop
+      - type: entities
+        title: Wednesday
+        entities:
+          - entity: time.configuration_schedule_dhw_wednesday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_dhw_wednesday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_dhw_wednesday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_dhw_wednesday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_dhw_wednesday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_dhw_wednesday_p3_stop
+            name: P3 stop
+      - type: entities
+        title: Thursday
+        entities:
+          - entity: time.configuration_schedule_dhw_thursday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_dhw_thursday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_dhw_thursday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_dhw_thursday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_dhw_thursday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_dhw_thursday_p3_stop
+            name: P3 stop
+      - type: entities
+        title: Friday
+        entities:
+          - entity: time.configuration_schedule_dhw_friday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_dhw_friday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_dhw_friday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_dhw_friday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_dhw_friday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_dhw_friday_p3_stop
+            name: P3 stop
+      - type: entities
+        title: Saturday
+        entities:
+          - entity: time.configuration_schedule_dhw_saturday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_dhw_saturday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_dhw_saturday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_dhw_saturday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_dhw_saturday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_dhw_saturday_p3_stop
+            name: P3 stop
+      - type: entities
+        title: Sunday
+        entities:
+          - entity: time.configuration_schedule_dhw_sunday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_dhw_sunday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_dhw_sunday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_dhw_sunday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_dhw_sunday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_dhw_sunday_p3_stop
+            name: P3 stop
+
+  # ---------------------------------------------------------------------------
+  # Bulk edit: copy the timetable of a Home Assistant schedule helper
+  - type: grid
+    column_span: 4
+    cards:
+      - type: heading
+        heading: Copy from a schedule helper
+        heading_style: title
+        icon: mdi:content-duplicate
+      - type: markdown
+        text: |
+          The `schedule` helper has a weekly editor of its own. This service copies
+          its timetable into the controller: up to three ranges per day, and the
+          helper is read, never written.
+
+          1. Create the helper under **Settings > Devices & services > Helpers > Schedule**.
+          2. Replace `schedule.heating` and `PUT_YOUR_DEVICE_ID_HERE` below.
+          3. Start with **Check** - it returns the plan without writing anything.
+      - type: button
+        name: Check schedule.heating against circuit 1
+        icon: mdi:clipboard-check-outline
+        tap_action:
+          action: perform-action
+          perform_action: danfoss_ecl310.import_weekly_program
+          target:
+            device_id: PUT_YOUR_DEVICE_ID_HERE
+          data:
+            source: schedule.heating
+            circuit: 1
+            dry_run: true
+      - type: button
+        name: Write schedule.heating into circuit 1
+        icon: mdi:content-save-arrow-right
+        tap_action:
+          action: perform-action
+          perform_action: danfoss_ecl310.import_weekly_program
+          target:
+            device_id: PUT_YOUR_DEVICE_ID_HERE
+          data:
+            source: schedule.heating
+            circuit: 1

@@ -35,6 +35,27 @@
     },
     "write_failed": {
       "message": "Could not write {name} to the controller"
+    },
+    "schedule_order": {
+      "message": "The stop time must be after the start time. Give both the same time to leave the period unused."
+    },
+    "schedule_unavailable": {
+      "message": "The controller has not reported this period yet, so it cannot be changed."
+    },
+    "schedule_missing": {
+      "message": "This controller does not report a weekly program."
+    },
+    "schedule_source": {
+      "message": "{source} is not a schedule helper that Home Assistant can read."
+    },
+    "schedule_periods": {
+      "message": "{day} has {count} periods, but the controller holds {periods}."
+    },
+    "schedule_circuit": {
+      "message": "Circuit {circuit} of this controller has no weekly program."
+    },
+    "controller_required": {
+      "message": "Address the controller with a device in the service call; this integration has more than one."
     }
   },
   "entity": {
@@ -93,6 +114,26 @@
           "1": "Stop",
           "2": "Closing",
           "3": "Opening"
+        }
+      }
+    }
+  },
+  "services": {
+    "import_weekly_program": {
+      "name": "Import weekly program",
+      "description": "Copy the timetable of a schedule helper into a circuit of the controller.",
+      "fields": {
+        "source": {
+          "name": "Schedule helper",
+          "description": "The schedule entity whose timetable is written."
+        },
+        "circuit": {
+          "name": "Circuit",
+          "description": "1 copies into heating, 2 into DHW."
+        },
+        "dry_run": {
+          "name": "Dry run",
+          "description": "Return the plan without writing it."
         }
       }
     }

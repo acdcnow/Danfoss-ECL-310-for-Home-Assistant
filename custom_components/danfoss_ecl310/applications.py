@@ -46,6 +46,7 @@ from .const import (
     SENSORS_STATUS,
     SENSORS_TEMPERATURE,
     SWITCH_ENTITIES,
+    SCHEDULE_TIME_ENTITIES,
 )
 
 #: Valve travel is derived from the two per-valve status registers, so it is not
@@ -71,6 +72,8 @@ class Application:
     numbers: list[dict[str, Any]]
     #: Writable parameters the controller stores as OFF or ON.
     switches: list[dict[str, Any]] = field(default_factory=list)
+    #: The boundaries of the weekly program, when the application has one.
+    schedule_times: list[dict[str, Any]] = field(default_factory=list)
     movement_sensors: tuple[tuple[str, str, str, str], ...] = MOVEMENT_SENSORS
     #: Value of register 2060 / 2061 the controller reports for this
     #: application. ``None`` means "do not check", which keeps the behaviour of
@@ -105,6 +108,7 @@ APPLICATION_A247_1_PROFILE: Final = Application(
     sensors_settings=SENSORS_SETTINGS,
     numbers=NUMBER_ENTITIES,
     switches=SWITCH_ENTITIES,
+    schedule_times=SCHEDULE_TIME_ENTITIES,
     schedules=SCHEDULE_CIRCUITS,
 )
 

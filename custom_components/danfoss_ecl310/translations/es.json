@@ -35,6 +35,27 @@
     },
     "write_failed": {
       "message": "No se pudo escribir {name} en el controlador"
+    },
+    "schedule_order": {
+      "message": "La hora de fin debe ser posterior a la de inicio. Si ambas son iguales, el período queda desactivado."
+    },
+    "schedule_unavailable": {
+      "message": "El controlador aún no ha informado este período, por lo que no se puede cambiar."
+    },
+    "schedule_missing": {
+      "message": "Este controlador no informa de un programa semanal."
+    },
+    "schedule_source": {
+      "message": "{source} no es un ayudante de horario que Home Assistant pueda leer."
+    },
+    "schedule_periods": {
+      "message": "{day} tiene {count} períodos, pero el controlador admite {periods}."
+    },
+    "schedule_circuit": {
+      "message": "El circuito {circuit} de este controlador no tiene programa semanal."
+    },
+    "controller_required": {
+      "message": "Indica un dispositivo en la llamada al servicio; esta integración tiene más de un controlador."
     }
   },
   "entity": {
@@ -93,6 +114,26 @@
           "1": "Stop",
           "2": "Cerrando",
           "3": "Abriendo"
+        }
+      }
+    }
+  },
+  "services": {
+    "import_weekly_program": {
+      "name": "Importar programa semanal",
+      "description": "Copia el horario de un ayudante de horario en un circuito del controlador.",
+      "fields": {
+        "source": {
+          "name": "Ayudante de horario",
+          "description": "La entidad de horario cuyo horario se escribe."
+        },
+        "circuit": {
+          "name": "Circuito",
+          "description": "1 escribe en calefacción, 2 en ACS."
+        },
+        "dry_run": {
+          "name": "Simulación",
+          "description": "Devuelve el plan sin escribirlo."
         }
       }
     }

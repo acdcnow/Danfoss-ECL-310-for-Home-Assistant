@@ -19,6 +19,7 @@ Two views in one file, switched with a helper:
 | File | Purpose |
 | --- | --- |
 | `ecl310-dashboard.yaml` | the dashboard view - paste this into the dashboard |
+| `ecl310-weekly-program.yaml` | the weekly program as a table of 84 editable time cells, one card per weekday, plus buttons for `danfoss_ecl310.import_weekly_program` |
 | `ecl310-helpers.yaml` | Home Assistant package with the **one** helper the dashboard needs: `input_boolean.expert_mode`, the switch between the two views |
 | `preview/index.html` | offline preview of the dashboard - open it in a browser, no Home Assistant needed |
 | `preview/fetch_icons.py` | regenerates `preview/icons.js` (Material Design Icons used by the preview) |

@@ -6,6 +6,43 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.4.0-beta.6] - 2026-12-06
+
+The weekly program becomes editable. It has been readable since 1.4.0-beta.4; the controller stores
+every start and stop in a register of its own, and a time entity is the entity that holds exactly
+that, so the table is edited in place.
+
+### Added
+
+- **Time platform.** 42 time entities per circuit, heating and DHW, one per start and stop of the
+  three comfort periods of each weekday: `Schedule: Heating Monday P1 Start` and so on. A change
+  writes its register immediately, keeps the period inside one day, and re-reads the block so the
+  entity shows what the controller took rather than what was sent.
+- **`danfoss_ecl310.import_weekly_program`.** Copies the timetable of a Home Assistant **Schedule**
+  helper into a circuit. The helper is read through `schedule.get_schedule`, so the timetable stays
+  maintained in one place. Fields: `source`, `circuit` (1 heating, 2 DHW) and `dry_run`. A weekday
+  with more than three ranges is an error rather than a truncation, overlapping ranges are written
+  with a warning, and `dry_run` answers with the plan per weekday while writing nothing.
+- **`dashboards/ecl310-weekly-program.yaml`** lays the 84 cells out as a table, one card per
+  weekday, with two buttons for the import service.
+- **`weekly.py`** holds the HHMM conversion and the unused-period rules, shared by the day sensors,
+  the time entities and the service.
+- **`services.yaml`** describes the service form, and all five translations gained the service texts
+  and seven new error messages.
+
+### Changed
+
+- The day sensors label their periods through `weekly.describe` instead of a formatter of their own.
+  Their output is unchanged.
+
+### Notes
+
+- A period is unused when its start and stop are the same, for example `06:00` and `06:00`.
+  `00:00` as a stop means midnight, so `00:00`-`00:00` is a period that runs all day. A stop that
+  comes before its start is refused: the program is one day long, so a period cannot cross midnight.
+- The new registers have not been exercised on hardware yet, like the rest of the beta.2 to beta.5
+  addresses.
+
 ## [1.4.0-beta.5] - 2026-12-06
 
 Closes the remaining gaps against the appendix *Übersicht Parameter-ID* of **VI.LG.S6.03**. Ranges,

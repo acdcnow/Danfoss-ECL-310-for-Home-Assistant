@@ -35,6 +35,27 @@
     },
     "write_failed": {
       "message": "{name} konnte nicht an den Regler geschrieben werden"
+    },
+    "schedule_order": {
+      "message": "Die Stoppzeit muss nach der Startzeit liegen. Gleiche Zeiten schalten den Zeitraum aus."
+    },
+    "schedule_unavailable": {
+      "message": "Der Regler hat diesen Zeitraum noch nicht gemeldet, du kannst ihn nicht ändern."
+    },
+    "schedule_missing": {
+      "message": "Dieser Regler meldet kein Wochenprogramm."
+    },
+    "schedule_source": {
+      "message": "{source} ist kein Zeitplan-Helfer, den Home Assistant lesen kann."
+    },
+    "schedule_periods": {
+      "message": "{day} hat {count} Zeiträume, der Regler speichert {periods}."
+    },
+    "schedule_circuit": {
+      "message": "Kreis {circuit} dieses Reglers hat kein Wochenprogramm."
+    },
+    "controller_required": {
+      "message": "Wähle im Dienstaufruf ein Gerät; diese Integration hat mehr als einen Regler."
     }
   },
   "entity": {
@@ -93,6 +114,26 @@
           "1": "Stop",
           "2": "Schließen",
           "3": "Öffnen"
+        }
+      }
+    }
+  },
+  "services": {
+    "import_weekly_program": {
+      "name": "Wochenprogramm importieren",
+      "description": "Kopiert den Zeitplan eines Zeitplan-Helfers in einen Kreis des Reglers.",
+      "fields": {
+        "source": {
+          "name": "Zeitplan-Helfer",
+          "description": "Die Zeitplan-Entität, deren Zeitplan geschrieben wird."
+        },
+        "circuit": {
+          "name": "Kreis",
+          "description": "1 schreibt in die Heizung, 2 in die Warmwasserbereitung."
+        },
+        "dry_run": {
+          "name": "Probelauf",
+          "description": "Gibt den Plan zurück, ohne ihn zu schreiben."
         }
       }
     }

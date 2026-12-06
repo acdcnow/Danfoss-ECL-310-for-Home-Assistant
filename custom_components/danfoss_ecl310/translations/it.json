@@ -35,6 +35,27 @@
     },
     "write_failed": {
       "message": "Impossibile scrivere {name} nel regolatore"
+    },
+    "schedule_order": {
+      "message": "L'ora di fine deve essere successiva a quella di inizio. Orari uguali disattivano il periodo."
+    },
+    "schedule_unavailable": {
+      "message": "Il regolatore non ha ancora comunicato questo periodo, quindi non può essere modificato."
+    },
+    "schedule_missing": {
+      "message": "Questo regolatore non comunica un programma settimanale."
+    },
+    "schedule_source": {
+      "message": "{source} non è uno scheduler leggibile da Home Assistant."
+    },
+    "schedule_periods": {
+      "message": "{day} ha {count} intervalli, ma il regolatore ne memorizza {periods}."
+    },
+    "schedule_circuit": {
+      "message": "Il circuito {circuit} di questo regolatore non ha un programma settimanale."
+    },
+    "controller_required": {
+      "message": "Indica un dispositivo nella chiamata al servizio; questa integrazione ha più di un regolatore."
     }
   },
   "entity": {
@@ -93,6 +114,26 @@
           "1": "Stop",
           "2": "Chiusura",
           "3": "Apertura"
+        }
+      }
+    }
+  },
+  "services": {
+    "import_weekly_program": {
+      "name": "Importa programma settimanale",
+      "description": "Copia l'orario di uno scheduler in un circuito del regolatore.",
+      "fields": {
+        "source": {
+          "name": "Scheduler",
+          "description": "L'entità di pianificazione il cui orario viene scritto."
+        },
+        "circuit": {
+          "name": "Circuito",
+          "description": "1 scrive nel riscaldamento, 2 nell'acqua calda sanitaria."
+        },
+        "dry_run": {
+          "name": "Simulazione",
+          "description": "Restituisce il piano senza scriverlo."
         }
       }
     }
