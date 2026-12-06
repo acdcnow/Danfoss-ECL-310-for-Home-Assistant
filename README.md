@@ -215,50 +215,146 @@ Assistant, and the new value is shown immediately and confirmed by the next poll
 
 ### Editing the weekly program
 
-The weekly program is a table of seven days with three comfort periods each. Every start and every
-stop is a `time` entity of its own, 42 per circuit, so the table is edited cell by cell:
+The weekly program is a table of seven days with three comfort periods each. The controller stores
+every start and every stop in a register of its own, and each of those registers is a `time` entity,
+42 per circuit, so the table is edited cell by cell.
 
-| Entity | Shows |
+| Cell | Entity |
 | --- | --- |
-| `time.configuration_schedule_heating_monday_p1_start` | Start of the first comfort period on Monday |
-| `time.configuration_schedule_heating_monday_p1_stop` | End of that period |
-| `time.configuration_schedule_dhw_monday_p1_start` | The same cell of the DHW program |
+| Heating, Monday, period 1 start | `time.configuration_schedule_heating_monday_p1_start` |
+| Heating, Monday, period 1 stop | `time.configuration_schedule_heating_monday_p1_stop` |
+| Heating, Monday, periods 2 and 3 | `..._p2_start`, `..._p2_stop`, `..._p3_start`, `..._p3_stop` |
+| DHW, Monday, period 1 start | `time.configuration_schedule_dhw_monday_p1_start` |
 
-P2 and P3 follow the same pattern, and the day sensor (`Schedule: Heating Monday`) stays as the
-one-line summary of the row.
+The pattern is `time.configuration_schedule_<circuit>_<day>_p<period>_<start|stop>`, with `<circuit>`
+either `heating` or `dhw`, `<day>` a weekday in lower case and `<period>` 1 to 3. The
+`configuration_` prefix is the device name, which Home Assistant puts in front of every entity ID; if
+you renamed the device, see [Device layout](#device-layout).
 
-Two conventions come from the controller and are kept as they are:
+All 84 cells live on the **Configuration** device. The day sensor next to them
+(`sensor.configuration_schedule_heating_monday`) stays as the one-line summary of the row and carries
+`period_1` to `period_3` in its attributes.
+
+#### Fill the table cell by cell
+
+1. Open **Settings** > **Devices & Services** > **Danfoss ECL 310** > **Configuration**.
+2. Open a cell, for example *Schedule: Heating Monday P1 Stop*, and enter a time.
+3. The value is written at once and the block is read back, so the field shows what the controller
+   took. The Monday sensor turns from `off` into `06:00-20:00` in the same moment.
+4. Leave a period unused by giving its start and its stop the same time.
+
+#### Put the table on a dashboard
+
+`dashboards/ecl310-weekly-program.yaml` is ready to paste: one card per weekday, heating on the left,
+DHW on the right, plus a section with buttons for the service described below. To build it yourself,
+one card per day is enough - this is Monday:
+
+```yaml
+type: entities
+title: Monday
+entities:
+  - entity: time.configuration_schedule_heating_monday_p1_start
+    name: P1 start
+  - entity: time.configuration_schedule_heating_monday_p1_stop
+    name: P1 stop
+  - entity: time.configuration_schedule_heating_monday_p2_start
+    name: P2 start
+  - entity: time.configuration_schedule_heating_monday_p2_stop
+    name: P2 stop
+  - entity: time.configuration_schedule_heating_monday_p3_start
+    name: P3 start
+  - entity: time.configuration_schedule_heating_monday_p3_stop
+    name: P3 stop
+```
+
+#### What the controller means by a value
 
 - **Unused period.** A period is unused when its start and stop are the same, for example `06:00`
-  and `06:00`; the weekday sensor then reads `off`. `00:00` as a stop means midnight, so
-  `00:00`-`00:00` is a period that runs all day.
+  and `06:00`; the weekday sensor then reads `off`.
+- **Midnight.** `00:00` as a *stop* is 24:00, so `00:00`-`00:00` is a period that runs all day. A
+  period the controller cleared - it stores both boundaries as `2400` - starts at midnight as soon
+  as you give it an end, so there is no need to correct the start first.
 - **No overnight period.** A period cannot cross midnight, so a stop that comes before its start is
-  refused with an error instead of being written for the controller to clamp.
+  refused with an error instead of being written for the controller to clamp. Split `22:00`-`06:00`
+  into `22:00`-`00:00` and `00:00`-`06:00` on the day it ends.
 
-A value is written as soon as it is changed, and the block is read back straight away, so the table
-shows what the controller took rather than what was sent.
-`dashboards/ecl310-weekly-program.yaml` lays the 84 cells out as a table, one card per weekday.
+#### Copy a whole week from a schedule helper
 
-#### Copying a schedule helper
+Home Assistant has a weekly editor of its own: the **Schedule** helper. The service
+`danfoss_ecl310.import_weekly_program` copies a helper's timetable into one circuit, which is the
+quickest way to fill 42 cells.
 
-A week is 42 cells to fill, and Home Assistant already has a weekly editor: the **Schedule** helper.
-The service `danfoss_ecl310.import_weekly_program` copies a helper's timetable into one circuit.
+1. Create the helper under **Settings** > **Devices & Services** > **Helpers** > **Create helper** >
+   **Schedule** and add the ranges you want.
+2. Call the service once with `dry_run: true` to see the result, then without it.
 
 ```yaml
 action: danfoss_ecl310.import_weekly_program
 target:
-  device_id: 1234abcd      # the ECL 310
+  device_id: 1234abcd        # the ECL 310, needed when you have more than one
 data:
-  source: schedule.heating # the Schedule helper
-  circuit: 1               # 1 heating, 2 DHW
-  dry_run: true            # return the plan, write nothing
+  source: schedule.heating   # the Schedule helper
+  circuit: 1                 # 1 = heating, 2 = DHW
+  dry_run: true              # answer with the plan, write nothing
 ```
 
-The helper is read through its own `schedule.get_schedule` service, so the timetable stays
-maintained in one place. A weekday with more than three ranges is refused with an error instead of
-being truncated, a range that ends before it starts is refused, and ranges that overlap are written
-with a warning in the log. The response lists what each weekday would hold, which is why `dry_run`
-makes a good first call.
+In **Developer Tools** > **Actions** the same call is a form: pick the controller, pick the helper,
+pick the circuit and tick *Dry run*. The response says what each weekday will hold, so the first call
+already shows the finished table:
+
+```json
+{
+  "circuit": 1,
+  "dry_run": true,
+  "registers_written": 0,
+  "program": {
+    "Monday": ["06:00-22:00", "off", "off"],
+    "Tuesday": ["06:00-22:00", "off", "off"],
+    "Wednesday": ["06:00-22:00", "off", "off"],
+    "Thursday": ["06:00-22:00", "off", "off"],
+    "Friday": ["06:00-22:00", "off", "off"],
+    "Saturday": ["07:00-23:00", "off", "off"],
+    "Sunday": ["07:00-23:00", "off", "off"]
+  }
+}
+```
+
+Without `dry_run` the service writes the plan and answers the same way, with `registers_written`
+counting the registers it actually changed - a value the controller already holds is not written a
+second time. The helper itself is only read, never written, so it stays the single place the
+timetable is maintained. To keep the two in step, call the service from an automation:
+
+```yaml
+automation:
+  - alias: Copy the heating plan into the ECL 310
+    triggers:
+      - trigger: time
+        at: "03:00:00"
+    actions:
+      - action: danfoss_ecl310.import_weekly_program
+        target:
+          device_id: 1234abcd
+        data:
+          source: schedule.heating
+          circuit: 1
+```
+
+The whole week is validated before the first register is written, so a refused plan leaves the
+controller untouched:
+
+| Situation | Result |
+| --- | --- |
+| Weekday with more than three ranges | Error, nothing is written. The controller holds three periods, and truncating would silently drop part of the plan. |
+| Range that ends before it starts | Error, nothing is written. |
+| Ranges that overlap | Written, with a warning in the log naming the day and both periods. |
+| Weekday with fewer than three ranges | Written; the remaining periods are set to unused. |
+| Helper with a day that has no range | Written; all three periods of that day are set to unused. |
+| Entity that is not a schedule helper | Error naming the entity. |
+| Circuit the application does not have | Error naming the circuit. |
+| More than one controller and no device in the call | Error asking for one. |
+
+If a register still fails while the plan is written, the import stops with an error and the table is
+re-read, so it shows what the controller actually holds rather than what was intended.
 
 ### Device layout
 
@@ -410,6 +506,16 @@ logger:
 - **A setpoint has no effect at the top of its range:** the configured ranges are defaults for the
   application. Check the permitted range in the controller and adjust `min`/`max` in `const.py`
   (A247.1) or `applications.py` (P330.7).
+- **The weekly-program cells and day sensors are always unavailable:** the controller is not
+  answering the weekly-program block. It is not part of the documented parameter list, so it is read
+  on its own and cannot affect any other entity. Check debug logging for the block that fails.
+- **A weekly-program cell reports an unknown value:** that one register has not been read yet, which
+  is what a failed block leaves behind. It fills in on the next poll; a change to such a cell is
+  refused rather than guessed.
+- **A time cannot be written:** the stop you entered comes before the start of the same period. A
+  period cannot cross midnight - program `22:00`-`00:00` and `00:00`-`06:00` instead.
+- **`import_weekly_program` refuses a weekday:** the Schedule helper holds more ranges on that day
+  than the controller has periods (three). Merge or remove ranges in the helper.
 
 ## Translations
 

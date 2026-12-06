@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+
+- `import_weekly_program` re-reads the weekly program after a failed write, so the table shows what
+  the controller actually holds instead of the values from before the import.
+
+### Documentation
+
+- The weekly program section of the README walks through the whole workflow: how the entity IDs are
+  formed, filling a cell, the dashboard card, the unused and midnight conventions, and the
+  schedule-helper import with its response, an automation and the cases it refuses. The
+  troubleshooting section gained an entry for each of those failures.
+
 ## [1.4.0-beta.6] - 2026-12-06
 
 The weekly program becomes editable. It has been readable since 1.4.0-beta.4; the controller stores

@@ -123,7 +123,10 @@ async def _async_import_program(call: ServiceCall) -> ServiceResponse:
                 translation_key="write_failed",
                 translation_placeholders={"name": f"{source} (circuit {circuit})"},
             ) from err
-        await coordinator.async_request_refresh()
+        finally:
+            # A write can stop half-way through the plan: re-read what is
+            # actually stored instead of leaving the table on the old values.
+            await coordinator.async_request_refresh()
 
     return {
         "circuit": circuit,
