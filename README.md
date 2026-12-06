@@ -3,7 +3,7 @@
 <!-- ha-marketplace:exclude-start -->
 [![Open this repository in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=acdcnow&repository=Danfoss-ECL-310-for-Home-Assistant&category=integration)
 [![Maintainer](https://img.shields.io/badge/maintainer-acdcnow-blue)](https://github.com/acdcnow)
-[![Version](https://img.shields.io/badge/version-1.4.0--beta.1-orange)]()
+[![Version](https://img.shields.io/badge/version-1.4.0--beta.2-orange)]()
 <!-- ha-marketplace:exclude-end -->
 
 ![Danfoss ECL 310](custom_components/danfoss_ecl310/brand/logo.png)
@@ -22,9 +22,9 @@ and **P330.7**, selected when the integration is added.
 - **Entities grouped by function.** The controller carries the identity; Controls, Sensors, Pumps,
   Configuration and Diagnostics each hold their own entities. P330.7 adds a device per circuit and
   one for the M-Bus meters.
-- **Bidirectional.** Temperatures, operating modes, pump and valve states, limits and system
-  information are read; setpoints, the heat curve and, on P330.7, the operating mode are written
-  back to the controller.
+- **Bidirectional.** Temperatures, operating modes, circuit states, pump and valve states, limits and
+  system information are read; setpoints, the heat curve, the DHW charging settings and, on P330.7,
+  the operating mode are written back to the controller.
 - **Clear error handling.** A rejected write raises a visible error, and an unreachable controller
   marks its entities unavailable without flooding the log.
 - **Localized.** English, German, Spanish, French and Italian.
@@ -43,7 +43,7 @@ unit is not part of the setup form.
 
 | Application | Circuits | Entities |
 | --- | --- | --- |
-| **A247.1** | One heating circuit and one DHW circuit | 47 sensors, 3 valve movement sensors, 13 number entities, 3 polling interval entities |
+| **A247.1** | One heating circuit and one DHW circuit | 69 sensors, 3 valve movement sensors, 19 number entities, 3 polling interval entities |
 | **P330.7** | A master circuit with two heating circuits, no DHW | 91 sensors, 3 valve movement sensors, 4 number entities, 2 select entities, 3 polling interval entities |
 
 A247.1 is the default. An entry created before the application became selectable carries no
@@ -63,14 +63,24 @@ Application notes:
   unconnected sensor reads about 192 °C, which the controller's own display shows as `--`.
 - Valve movement is reported by the controller as pulses of about a second, so at the default polling
   interval the movement sensors mostly read `stop`. This applies to both applications.
-- On A247.1 the meaning of registers `11181`/`11182` and the writable range of `11179`/`11180` are
-  still open; see issues #4 and #5. Issue #4 also questions the scaling and permitted range of
-  `Set: Pump Frost Protection`; that value has not been confirmed on a second controller.
+- On A247.1, registers `11179`/`11180` are the room temperature setpoints of the heating circuit, not
+  flow setpoints, so `Set: Target Comfort` and `Set: Target Setback` are limited to 5-40 °C, the range
+  the controller itself accepts. The two registers next to them (`11181`/`11182`) are the max./min.
+  room temperature influence, which is why the sensors are named `Limit: Room Influence Max` and
+  `Limit: Room Influence Min`; existing installs keep the entity ids they were created with. See
+  issues #4 and #5.
+- Issue #4 also questions the scaling and permitted range of `Set: Pump Frost Protection`; that value
+  has not been confirmed on a second controller.
 - The A247.1 demand offset (register `12016`, Danfoss parameter `12017`) is unconfirmed as well. The
   address follows the documented ECL rule that parameter *n* sits at register *n - 1*, and the value
   is read as whole kelvin, which is how the other offsets of the DHW circuit are stored. If
   `Set: Demand Offset (Read)` shows ten times what the controller's own display shows, the register
   counts tenths and the scale has to become 0.1. The upper bound of 30 K is a guess as well.
+- The A247.1 additions of 1.4.0-beta.2 (circuit states, return temperature limit, valve control loop,
+  DHW charging settings) use addresses from the same parameter-minus-one rule and from an independent
+  ECL 310 register library. Only the DHW setpoints and the pump temperatures have been read back on a
+  controller so far, so compare a value with the controller's own display before you change anything
+  that these entities write.
 
 ## Installation
 
@@ -110,18 +120,22 @@ own device.
 
 ### Measurements
 
-- **Temperatures.** A247.1 reads outdoor S1, DHW return S2, flow S3, DHW flow S4, heating return S5,
-  upper DHW storage S6, the calculated flow target, the accumulated outdoor temperature and the
-  reference place. P330.7 reads outdoor S1, master flow and return S3/S5, circuit 1 flow and return
-  S4/S6, circuit 2 flow and return S9/S7, both flow targets, the accumulated outdoor temperature and
-  the optional room sensors.
-- **Operating modes** of the heating and DHW circuits. On P330.7 each heating circuit has its own
-  mode sensor.
+- **Measurements.** A247.1 reads outdoor S1, DHW return S2, flow S3, DHW flow S4, heating return S5,
+  upper DHW storage S6, the calculated flow target, the return limit the controller is currently
+  applying, the accumulated outdoor temperature, the reference place and, disabled by default, the
+  room temperature of an ECA 30 room unit. P330.7 reads outdoor S1, master flow and return S3/S5,
+  circuit 1 flow and return S4/S6, circuit 2 flow and return S9/S7, both flow targets, the accumulated
+  outdoor temperature and the optional room sensors.
+- **Operating modes and circuit states** of the heating and DHW circuits. The mode says how a circuit
+  is run, the state says where it sits in its weekly program (setback, pre-comfort, comfort,
+  pre-setback). On P330.7 each heating circuit has its own mode sensor.
 - **Pumps and valves.** Pumps P1 to P3, valve outputs M1 to M3, the manual override registers, and a
   derived movement sensor per valve (`opening`, `closing`, `stop`).
-- **Limits and settings.** Flow minimum and maximum, summer cut-out, frost protection, return limits
-  and the DHW demand offset (A247.1), room and return influence (P330.7), and the read-back of every
-  writable setpoint.
+- **Limits and settings.** Flow minimum and maximum, summer cut-out, frost protection, the return
+  temperature limit and its curve, the room and return influence, the valve control loop (`Xp`, `Tn`,
+  run time, neutral zone), auto saving, heat-up boost, DHW priority and the DHW charging settings
+  (return limit, maximum charge temperature, charge/stop/start difference), plus the read-back of every
+  writable setpoint. A247.1 also reads the DHW demand offset.
 - **Heat curve.** The six curve points and the slope, for A247.1 and for both P330.7 heating
   circuits.
 - **System information.** Serial number, firmware, hardware revision, Modbus address and application
@@ -134,11 +148,14 @@ own device.
 
 | Value | A247.1 | P330.7 |
 | --- | --- | --- |
-| Comfort and setback setpoints | Yes, 10-90 °C | Yes, 5-40 °C |
+| Comfort and setback setpoints | Yes, 5-40 °C | Yes, 5-40 °C |
 | Heat curve slope and six points | Yes | Read-only |
 | Pump frost protection and start temperature | Yes | Read-only |
 | Circulation pump frost protection | Yes | - |
+| Frost protection of the heating circuit | Yes, 5-40 °C | - |
 | DHW demand offset | Yes, 0-30 K | - |
+| DHW return limit and maximum charge temperature | Yes, 10-110 °C | - |
+| DHW charge, stop and start difference | Yes, -50 to 50 K | - |
 | Operating mode per circuit | Read-only sensor | Select: Schedule, Comfort, Setback, Frost protection |
 
 Writes go to the holding register behind the entity. A rejected write raises an error in Home
@@ -306,12 +323,13 @@ Home Assistant version, the integration version and relevant debug logs.
 
 ## Release notes
 
-The current release is **1.4.0-beta.1**, published as a pre-release because the register it adds is
-not confirmed on a controller yet. It adds the demand offset of the DHW circuit for A247.1, as a
-read-back sensor and a writable number, and rewrites the documentation. No existing entity, unique ID
-or register changes.
-
-The complete history is in [CHANGELOG.md](CHANGELOG.md); published releases are on the
+The current release is **1.4.0-beta.2**, published as a pre-release because several of the registers
+it adds have not been read back on a controller yet. It extends the A247.1 register map with the
+circuit states, the return temperature limit and its curve, the valve control loop, the DHW charging
+settings and a number of additional limits, adds writable entities for the heating frost protection
+and the DHW charging settings, and corrects the two mislabelled room-influence sensors and the range
+of the comfort and setback setpoints. Existing entity ids, unique ids and register addresses do not
+change. The complete history is in [CHANGELOG.md](CHANGELOG.md); published releases are on the
 [releases page](https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant/releases).
 
 ## License

@@ -59,6 +59,14 @@
           "5": "Manuel"
         }
       },
+      "circuit_state": {
+        "state": {
+          "0": "R?duit",
+          "1": "Pr?confort",
+          "2": "Confort",
+          "3": "Pr?r?duit"
+        }
+      },
       "simple_on_off": {
         "state": {
           "0": "Arrêt",

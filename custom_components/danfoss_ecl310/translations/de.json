@@ -59,6 +59,14 @@
           "5": "Manuell"
         }
       },
+      "circuit_state": {
+        "state": {
+          "0": "Absenkung",
+          "1": "Vorkomfort",
+          "2": "Komfort",
+          "3": "Vorabsenkung"
+        }
+      },
       "simple_on_off": {
         "state": {
           "0": "Aus",

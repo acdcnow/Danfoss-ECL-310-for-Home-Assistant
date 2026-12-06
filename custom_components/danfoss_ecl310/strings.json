@@ -59,6 +59,14 @@
           "5": "Manual"
         }
       },
+      "circuit_state": {
+        "state": {
+          "0": "Setback",
+          "1": "Pre-comfort",
+          "2": "Comfort",
+          "3": "Pre-setback"
+        }
+      },
       "simple_on_off": {
         "state": {
           "0": "Off",

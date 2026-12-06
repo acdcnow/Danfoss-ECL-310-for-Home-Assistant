@@ -6,6 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.4.0-beta.2] - 2026-12-06
+
+### Added
+
+- **A247.1 register map extended.** The following registers are now read, mostly as diagnostic entities: the two circuit states (`4210`/`4211`, where each circuit sits in its weekly program: setback, pre-comfort, comfort, pre-setback), the return temperature limit of the heating circuit and its curve (`11027`, `11030` to `11033`), the return influence factors (`11034`/`11035`), the return adaptation time (`11036`), the return limit in force (`11254`), auto saving (`11010`), heat-up boost (`11011`), DHW priority (`11051`), the valve control loop `Xp`, `Tn`, run time and neutral zone (`11183` to `11186`), the DHW return influence factors and adaptation time (`12034` to `12036`), and the ECA 30 room temperature (`10212`, disabled by default).
+- **Writable DHW charging settings and heating frost protection.** `Set: Frost Protection (Heating)` (5-40 °C), `Set: Return Temperature (DHW)` and `Set: Max Charge Temperature` (10-110 °C), and `Set: Charge Difference`, `Set: Stop Difference` and `Set: Start Difference` for the DHW circuit. The three differences are relative to the DHW setpoint and are the values that decide how far the tank is charged above it and how far it may fall below it before charging restarts.
+
+### Fixed
+
+- **Room-influence sensors were mislabelled as return limits.** Registers `11181`/`11182` are the max./min. room temperature influence (ECL parameters `11182`/`11183`), not a day/night return limit. The two sensors were named `Limit: Return (Day)` and `Limit: Return (Night)` and carried a temperature unit, which the values do not have. They are now `Limit: Room Influence Max` and `Limit: Room Influence Min` without a unit, matching the P330.7 profile. Keys, unique ids and registers are unchanged.
+- **Comfort and setback setpoints allowed 10-90 °C.** Registers `11179`/`11180` are the *room* temperature setpoints (ECL parameters `11180`/`11181`), which the controller accepts from 5 to 40 °C; a value above 40 °C is rejected. Both number entities now use that range, and the read-back sensor of the comfort setpoint is named `Set: Comfort Target (Read)` instead of `Set: Flow Target (Read)`.
+- **Negative setpoints were read as large positive values.** The writable setpoints are polled as signed registers now, so a pump frost protection of -5 °C reads as -5 rather than 65531. This affects the existing `Set: Pump Frost Protection` and the new DHW differences.
+
 ## [1.4.0-beta.1] - 2026-12-06
 
 ### Added

@@ -59,6 +59,14 @@
           "5": "Manual"
         }
       },
+      "circuit_state": {
+        "state": {
+          "0": "Reducido",
+          "1": "Preconfort",
+          "2": "Confort",
+          "3": "Prerreducido"
+        }
+      },
       "simple_on_off": {
         "state": {
           "0": "Apagado",

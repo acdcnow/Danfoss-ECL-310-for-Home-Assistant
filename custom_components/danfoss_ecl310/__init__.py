@@ -51,10 +51,17 @@ def _number_refs(application: Application) -> tuple[RegisterRef, ...]:
     """Register references for the writable setpoints of an application.
 
     The setpoints are polled alongside the status registers so the sliders
-    follow the controller promptly.
+    follow the controller promptly. They are decoded as signed values because
+    several of them go below zero (pump frost protection, the DHW differences),
+    and an unsigned read would show those as values above 65000.
     """
     return tuple(
-        RegisterRef(key=config["key"], address=config["address"], space=HOLDING)
+        RegisterRef(
+            key=config["key"],
+            address=config["address"],
+            space=HOLDING,
+            signed=True,
+        )
         for config in application.numbers
     )
 

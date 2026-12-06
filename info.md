@@ -19,7 +19,8 @@ setpoints back to the controller.
   Pumps, Configuration and Diagnostics each hold their own values, so entities are not all piled onto
   one page. P330.7 entries get a device per circuit and one for the M-Bus meters.
 - **Setpoint control** for comfort and setback temperatures, the heat curve and, on A247.1, the DHW
-  demand offset, written straight to the controller.
+  demand offset, the frost protection and the DHW charging settings, written straight to the
+  controller.
 - **Clear error reporting.** A rejected write raises a visible error, and a controller that stops
   answering marks its entities unavailable and logs one info line instead of an error.
 - **Localized** into English, German, French, Italian and Spanish.

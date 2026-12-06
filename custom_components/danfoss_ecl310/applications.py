@@ -331,11 +331,15 @@ def _meter_sensors(number: int, base: int) -> list[dict[str, Any]]:
 
 #: A247.1 status entities that are not taken over: its two mode registers are
 #: heating circuits (not heating and DHW), and the manual registers of valves
-#: M2 and M3 are laid out differently (see below).
+#: M2 and M3 are laid out differently (see below). The two circuit-state
+#: entities are left out as well: they are named for the A247.1 circuits, and
+#: P330.7 would need its own ones on the two circuit devices.
 _P330_7_UNUSED_STATUS_KEYS: Final[frozenset[str]] = frozenset(
     {
         "mode_heating",
         "mode_dhw",
+        "circuit_1_state",
+        "circuit_2_state",
         "manual_valve_m2",
         "manual_valve_m3",
     }

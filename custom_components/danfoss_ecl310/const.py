@@ -177,6 +177,13 @@ SENSORS_STATUS: Final[list[dict[str, Any]]] = [
     {"key": "manual_pump_1", "name": "Mode: Manual Pump P1", "addr": 4065, "type": "input", "trans_key": "pump_mode", "icon": "mdi:cog"},
     {"key": "manual_pump_2", "name": "Mode: Manual Pump P2", "addr": 4066, "type": "input", "trans_key": "pump_mode", "icon": "mdi:cog"},
     {"key": "manual_pump_3", "name": "Mode: Manual Pump P3", "addr": 4067, "type": "input", "trans_key": "pump_mode", "icon": "mdi:cog"},
+
+    # Where each circuit sits inside its weekly program, which is not the same
+    # as its operating mode: the mode says how the circuit is run, the state
+    # says whether the comfort or the setback period is running right now.
+    # 0 setback, 1 pre-comfort, 2 comfort, 3 pre-setback.
+    {"key": "circuit_1_state", "name": "Mode: Heating State", "addr": 4210, "type": "input", "trans_key": "circuit_state", "icon": "mdi:calendar-clock"},
+    {"key": "circuit_2_state", "name": "Mode: DHW State", "addr": 4211, "type": "input", "trans_key": "circuit_state", "icon": "mdi:calendar-clock"},
 ]
 
 
@@ -195,9 +202,19 @@ SENSORS_TEMPERATURE: Final[list[dict[str, Any]]] = [
     {"key": "temp_s6", "name": "Temp: DHW Storage Upper (S6)", "addr": 10205, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "precision": 1},
 
     {"key": "flow_target_calc", "name": "Temp: Flow Target (Calc)", "addr": 11252, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "icon": "mdi:thermostat-auto", "precision": 2},
+    # The return temperature limit the controller is applying right now (ECL
+    # parameter 11255). It follows the return limit curve, so it belongs with the
+    # live readings rather than with the settings.
+    {"key": "temp_return_limit_active", "name": "Temp: Return Limit (Active)", "addr": 11254, "type": "input", "signed": True, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "icon": "mdi:thermometer-chevron-down"},
 
-    {"key": "return_limit_day", "name": "Limit: Return (Day)", "addr": 11181, "type": "input", "signed": True, "scale": 0.1, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "icon": "mdi:arrow-left-bold-outline", "precision": 1},
-    {"key": "return_limit_night", "name": "Limit: Return (Night)", "addr": 11182, "type": "input", "signed": True, "scale": 0.1, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "icon": "mdi:arrow-left-bold-outline", "precision": 1},
+    # Room temperature influence on the flow temperature (parameters 11182 and
+    # 11183). The keys keep their original names because they are part of the
+    # unique ids of existing installs, but the earlier "Return (Day/Night)"
+    # label was wrong: both the controller's own menu and the reference lists
+    # describe these two registers as the max./min. room influence, which is a
+    # percentage, not a temperature.
+    {"key": "return_limit_day", "name": "Limit: Room Influence Max", "addr": 11181, "type": "input", "signed": True, "scale": 0.1, "icon": "mdi:home-thermometer-outline", "precision": 1},
+    {"key": "return_limit_night", "name": "Limit: Room Influence Min", "addr": 11182, "type": "input", "signed": True, "scale": 0.1, "icon": "mdi:home-thermometer-outline", "precision": 1},
     # Summer cut-out (Danfoss's "Sommer-Aus / Summer, cut-out"). Its parameter
     # ID is 11179, and the controller serves an ECL parameter *n* at the
     # zero-based register *n - 1*, so the cut-out is at 11178. The limit is a
@@ -211,6 +228,10 @@ SENSORS_TEMPERATURE: Final[list[dict[str, Any]]] = [
     # hundredths of a degree, so they are scaled by 0.01.
     {"key": "temp_outdoor_acc", "name": "Temp: Outdoor (Acc.)", "addr": 11099, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "icon": "mdi:thermometer", "precision": 2},
     {"key": "temp_reference", "name": "Temp: Reference Place", "addr": 11500, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "icon": "mdi:map-marker", "precision": 2},
+    # Room temperature as measured by a remote control unit (ECA 30/31) on
+    # address A. Disabled by default: without such a unit the register reads
+    # the 192.00 °C "no sensor" marker that every unconnected input reports.
+    {"key": "temp_eca_a", "name": "Temp: Room (ECA A)", "addr": 10212, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "icon": "mdi:remote", "precision": 1, "enabled_default": False},
 ]
 
 
@@ -218,12 +239,17 @@ SENSORS_TEMPERATURE: Final[list[dict[str, Any]]] = [
 SENSORS_SETTINGS: Final[list[dict[str, Any]]] = [
     {"key": "limit_outdoor_min", "name": "Limit: Min Outdoor", "addr": 10499, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "entity_category": EntityCategory.DIAGNOSTIC, "precision": 1},
     {"key": "limit_outdoor_max", "name": "Limit: Max Outdoor", "addr": 10504, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "entity_category": EntityCategory.DIAGNOSTIC, "precision": 1},
+    # Frost protection of the DHW circuit (parameter 12093, register 12092). The
+    # heating circuit has its own one at register 11092, further down. The name
+    # keeps its original text because the A247.1 dashboard refers to the entity
+    # id it generates.
     {"key": "limit_frost", "name": "Limit: Frost Protection", "addr": 12092, "type": "input", "signed": True, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "entity_category": EntityCategory.DIAGNOSTIC},
     {"key": "limit_flow_min", "name": "Limit: Flow Min", "addr": 11176, "type": "input", "signed": True, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "entity_category": EntityCategory.DIAGNOSTIC},
     {"key": "limit_flow_max", "name": "Limit: Flow Max", "addr": 11177, "type": "input", "signed": True, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "entity_category": EntityCategory.DIAGNOSTIC},
 
-    # Read-back of the setpoints the number entities write.
-    {"key": "target_flow_status", "name": "Set: Flow Target (Read)", "addr": 11179, "type": "input", "signed": True, "scale": 0.1, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "entity_category": EntityCategory.DIAGNOSTIC, "precision": 1},
+    # Read-back of the setpoints the number entities write. These are the room
+    # temperature setpoints of the heating circuit, not flow temperatures.
+    {"key": "target_flow_status", "name": "Set: Comfort Target (Read)", "addr": 11179, "type": "input", "signed": True, "scale": 0.1, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "entity_category": EntityCategory.DIAGNOSTIC, "precision": 1},
     {"key": "target_setback_status", "name": "Set: Setback Target (Read)", "addr": 11180, "type": "input", "signed": True, "scale": 0.1, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "entity_category": EntityCategory.DIAGNOSTIC, "precision": 1},
     {"key": "target_dhw", "name": "Set: DHW Normal (Read)", "addr": 12189, "type": "input", "signed": True, "scale": 0.1, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "entity_category": EntityCategory.DIAGNOSTIC, "precision": 1},
     {"key": "target_dhw_setback", "name": "Set: DHW Setback (Read)", "addr": 12190, "type": "input", "signed": True, "scale": 0.1, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "entity_category": EntityCategory.DIAGNOSTIC, "precision": 1},
@@ -244,6 +270,44 @@ SENSORS_SETTINGS: Final[list[dict[str, Any]]] = [
     # register counts tenths.
     {"key": "demand_offset_status", "name": "Set: Demand Offset (Read)", "addr": 12016, "type": "input", "unit": UnitOfTemperature.KELVIN, "entity_category": EntityCategory.DIAGNOSTIC},
 
+    # Return temperature limit of the heating circuit. The controller lowers the
+    # flow temperature when the return comes back too warm, which keeps a boiler
+    # in its condensing range and protects a district heating substation. The
+    # curve is given as two corners (X = outdoor, Y = return temperature), and
+    # the two influence values scale how hard the limit acts.
+    {"key": "limit_return_temp", "name": "Limit: Return Temperature", "addr": 11027, "type": "input", "signed": True, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "entity_category": EntityCategory.DIAGNOSTIC},
+    {"key": "limit_return_x1", "name": "Limit: Return Curve X1 (Outdoor)", "addr": 11030, "type": "input", "signed": True, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "entity_category": EntityCategory.DIAGNOSTIC},
+    {"key": "limit_return_y1", "name": "Limit: Return Curve Y1 (Return)", "addr": 11031, "type": "input", "signed": True, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "entity_category": EntityCategory.DIAGNOSTIC},
+    {"key": "limit_return_x2", "name": "Limit: Return Curve X2 (Outdoor)", "addr": 11032, "type": "input", "signed": True, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "entity_category": EntityCategory.DIAGNOSTIC},
+    {"key": "limit_return_y2", "name": "Limit: Return Curve Y2 (Return)", "addr": 11033, "type": "input", "signed": True, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "entity_category": EntityCategory.DIAGNOSTIC},
+    {"key": "limit_return_influence_max", "name": "Limit: Return Influence Max", "addr": 11034, "type": "input", "signed": True, "scale": 0.1, "icon": "mdi:arrow-left-bold-outline", "entity_category": EntityCategory.DIAGNOSTIC, "precision": 1},
+    {"key": "limit_return_influence_min", "name": "Limit: Return Influence Min", "addr": 11035, "type": "input", "signed": True, "scale": 0.1, "icon": "mdi:arrow-left-bold-outline", "entity_category": EntityCategory.DIAGNOSTIC, "precision": 1},
+    {"key": "limit_return_adaptation", "name": "Set: Return Adaptation Time", "addr": 11036, "type": "input", "unit": "s", "icon": "mdi:timer-sand", "entity_category": EntityCategory.DIAGNOSTIC},
+
+    # Heating schedule helpers. "Auto saving" shortens the comfort period when
+    # the building is already warm enough; the controller stores OFF as -30.
+    # "Heat up boost" adds a percentage to the flow temperature while the
+    # circuit recovers from setback, 0 meaning off.
+    {"key": "auto_saving", "name": "Set: Auto Saving", "addr": 11010, "type": "input", "signed": True, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "icon": "mdi:clock-fast", "entity_category": EntityCategory.DIAGNOSTIC},
+    {"key": "heat_up_boost", "name": "Set: Heat Up Boost", "addr": 11011, "type": "input", "unit": "%", "icon": "mdi:rocket-launch-outline", "entity_category": EntityCategory.DIAGNOSTIC},
+    # Whether DHW charging closes the heating circuit. The raw value is 0 or 1,
+    # so it shares the on/off translation of the other switches.
+    {"key": "dhw_priority", "name": "Mode: DHW Priority", "addr": 11051, "type": "input", "trans_key": "simple_on_off", "icon": "mdi:water-boiler", "entity_category": EntityCategory.DIAGNOSTIC},
+
+    # Control loop of the motorised valve, the values that decide how fast and
+    # how far it moves. Useful when a circuit oscillates around its setpoint.
+    {"key": "valve_xp", "name": "Set: Valve Xp", "addr": 11183, "type": "input", "unit": "K", "icon": "mdi:tune-variant", "entity_category": EntityCategory.DIAGNOSTIC},
+    {"key": "valve_tn", "name": "Set: Valve Tn", "addr": 11184, "type": "input", "unit": "s", "icon": "mdi:tune-variant", "entity_category": EntityCategory.DIAGNOSTIC},
+    {"key": "valve_runtime", "name": "Set: Valve Runtime", "addr": 11185, "type": "input", "unit": "s", "icon": "mdi:timer-sand", "entity_category": EntityCategory.DIAGNOSTIC},
+    {"key": "valve_nz", "name": "Set: Valve Neutral Zone", "addr": 11186, "type": "input", "unit": "K", "icon": "mdi:tune-variant", "entity_category": EntityCategory.DIAGNOSTIC},
+
+    # Return temperature limit and valve control loop of the DHW circuit. The
+    # DHW return limit temperature itself is a number entity, so it is not
+    # repeated here.
+    {"key": "limit_return_influence_max_dhw", "name": "Limit: Return Influence Max (DHW)", "addr": 12034, "type": "input", "signed": True, "scale": 0.1, "icon": "mdi:arrow-left-bold-outline", "entity_category": EntityCategory.DIAGNOSTIC, "precision": 1},
+    {"key": "limit_return_influence_min_dhw", "name": "Limit: Return Influence Min (DHW)", "addr": 12035, "type": "input", "signed": True, "scale": 0.1, "icon": "mdi:arrow-left-bold-outline", "entity_category": EntityCategory.DIAGNOSTIC, "precision": 1},
+    {"key": "limit_return_adaptation_dhw", "name": "Set: Return Adaptation Time (DHW)", "addr": 12036, "type": "input", "unit": "s", "icon": "mdi:timer-sand", "entity_category": EntityCategory.DIAGNOSTIC},
+
     # System information. Unsigned: these are identity values, not temperatures,
     # so a serial number above 32767 must not be decoded as negative.
     {"key": "system_serial_number", "name": "System: Serial Number", "addr": 36, "type": "holding", "icon": "mdi:barcode", "entity_category": EntityCategory.DIAGNOSTIC},
@@ -258,11 +322,12 @@ SENSORS_SETTINGS: Final[list[dict[str, Any]]] = [
 # ``scale`` converts between the value shown in Home Assistant and the raw
 # register value. ``min``/``max`` are in Home Assistant units.
 NUMBER_ENTITIES: Final[list[dict[str, Any]]] = [
-    # Registers 11179/11180 hold the *flow* temperature setpoints when
-    # application 247.1 is loaded, which is why the range goes up to 90 °C.
-    # Verify against your controller before relying on the extremes.
-    {"name": "Set: Target Comfort", "key": "conf_target_comfort", "address": 11179, "min": 10, "max": 90, "step": 0.5, "icon": "mdi:thermometer-check", "scale": 0.1, "unit": UnitOfTemperature.CELSIUS},
-    {"name": "Set: Target Setback", "key": "conf_target_setback", "address": 11180, "min": 10, "max": 90, "step": 0.5, "icon": "mdi:thermometer-low", "scale": 0.1, "unit": UnitOfTemperature.CELSIUS},
+    # Registers 11179/11180 are the *room* temperature setpoints of the heating
+    # circuit (ECL parameters 11180 and 11181), so the range stops at 40 °C: the
+    # controller rejects anything above it, and a flow setpoint would not fit
+    # these registers.
+    {"name": "Set: Target Comfort", "key": "conf_target_comfort", "address": 11179, "min": 5, "max": 40, "step": 0.5, "icon": "mdi:thermometer-check", "scale": 0.1, "unit": UnitOfTemperature.CELSIUS},
+    {"name": "Set: Target Setback", "key": "conf_target_setback", "address": 11180, "min": 5, "max": 40, "step": 0.5, "icon": "mdi:thermometer-low", "scale": 0.1, "unit": UnitOfTemperature.CELSIUS},
     # The slope is dimensionless: it must not be labelled with a unit.
     {"name": "Curve: Slope", "key": "heat_curve_slope", "address": 11174, "min": 0.1, "max": 2.5, "step": 0.1, "icon": "mdi:chart-line", "scale": 0.1, "unit": None},
 
@@ -287,6 +352,18 @@ NUMBER_ENTITIES: Final[list[dict[str, Any]]] = [
     # one it clamps silently. Whole kelvin, like the other offsets of the DHW
     # circuit. The read-back sensor shows what the controller actually kept.
     {"name": "Set: Demand Offset", "key": "conf_demand_offset", "address": 12016, "min": 0, "max": 30, "step": 1, "icon": "mdi:thermometer-plus", "scale": 1, "unit": UnitOfTemperature.KELVIN},
+
+    # Frost protection of the heating circuit and the charging settings of the
+    # DHW circuit. The differences are relative to the DHW setpoint: the charge
+    # difference lifts the tank above it, the stop difference is how far past
+    # the setpoint charging continues, and the start difference is how far the
+    # tank may fall below it before charging starts again (always negative).
+    {"name": "Set: Frost Protection (Heating)", "key": "conf_heating_frost", "address": 11092, "min": 5, "max": 40, "step": 1, "icon": "mdi:snowflake", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
+    {"name": "Set: Return Temperature (DHW)", "key": "conf_dhw_return_limit", "address": 12029, "min": 10, "max": 110, "step": 1, "icon": "mdi:arrow-left-bold-outline", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
+    {"name": "Set: Max Charge Temperature", "key": "conf_dhw_max_charge", "address": 12151, "min": 10, "max": 110, "step": 1, "icon": "mdi:water-boiler", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
+    {"name": "Set: Charge Difference", "key": "conf_dhw_charge_diff", "address": 12192, "min": 1, "max": 50, "step": 1, "icon": "mdi:water-plus", "scale": 1, "unit": UnitOfTemperature.KELVIN},
+    {"name": "Set: Stop Difference", "key": "conf_dhw_stop_diff", "address": 12193, "min": -50, "max": 50, "step": 1, "icon": "mdi:water-minus", "scale": 1, "unit": UnitOfTemperature.KELVIN},
+    {"name": "Set: Start Difference", "key": "conf_dhw_start_diff", "address": 12194, "min": -50, "max": -1, "step": 1, "icon": "mdi:water-plus", "scale": 1, "unit": UnitOfTemperature.KELVIN},
 ]
 
 

@@ -50,7 +50,7 @@
     "sensor.ecl310_limit_max_outdoor": ["30", { n: "Außentemperatur Maximum", u: "°C", p: 0, dc: "temperature", icon: "thermometer-check", lc: 2880 }],
 
     /* --- Rückmeldungen der Sollwerte --- */
-    "sensor.ecl310_set_flow_target_read": ["21.0", { n: "Set: Flow Target (Read)", u: "°C", p: 1, dc: "temperature", lc: 1440 }],
+    "sensor.ecl310_set_comfort_target_read": ["21.0", { n: "Set: Comfort Target (Read)", u: "°C", p: 1, dc: "temperature", lc: 1440 }],
     "sensor.ecl310_set_setback_target_read": ["17.0", { n: "Set: Setback Target (Read)", u: "°C", p: 1, dc: "temperature", lc: 1440 }],
     "sensor.ecl310_set_dhw_normal_read": ["52.0", { n: "Set: DHW Normal (Read)", u: "°C", p: 1, dc: "temperature", lc: 1440 }],
     "sensor.ecl310_set_dhw_setback_read": ["45.0", { n: "Set: DHW Setback (Read)", u: "°C", p: 1, dc: "temperature", lc: 1440 }],
@@ -70,8 +70,8 @@
     "sensor.ecl310_m3_movement": ["stop", { n: "M3 Movement", icon: "valve", lc: 4320 }],
 
     /* --- Stellglieder --- */
-    "number.ecl310_set_target_comfort": ["21.0", { n: "Set: Target Comfort", u: "°C", p: 1, icon: "thermometer-check", min: 10, max: 30, lc: 1440 }],
-    "number.ecl310_set_target_setback": ["17.0", { n: "Set: Target Setback", u: "°C", p: 1, icon: "thermometer-low", min: 10, max: 30, lc: 1440 }],
+    "number.ecl310_set_target_comfort": ["21.0", { n: "Set: Target Comfort", u: "°C", p: 1, icon: "thermometer-check", min: 5, max: 40, lc: 1440 }],
+    "number.ecl310_set_target_setback": ["17.0", { n: "Set: Target Setback", u: "°C", p: 1, icon: "thermometer-low", min: 5, max: 40, lc: 1440 }],
     "number.ecl310_curve_slope": ["0.8", { n: "Curve: Slope", p: 1, icon: "chart-line", min: 0.1, max: 2.5, lc: 2880 }],
     "number.ecl310_curve_30degc": ["55", { n: "Curve: -30°C", p: 0, icon: "chart-bell-curve", min: 0, max: 90, lc: 2880 }],
     "number.ecl310_curve_15degc": ["48", { n: "Curve: -15°C", p: 0, icon: "chart-bell-curve", min: 0, max: 90, lc: 2880 }],
