@@ -264,11 +264,10 @@ SENSORS_SETTINGS: Final[list[dict[str, Any]]] = [
     # 12017, so register 12016). It raises the flow temperature the DHW circuit
     # asks for, which gives the mixing valve more margin when the flow stays
     # below the calculated target. Read back next to the number entity that
-    # writes it, because the scale and the permitted range have not been
-    # confirmed on a controller yet: with ``scale`` 1 the value reads as whole
-    # kelvin, and a value ten times the controller's display would mean the
-    # register counts tenths.
-    {"key": "demand_offset_status", "name": "Set: Demand Offset (Read)", "addr": 12016, "type": "input", "unit": UnitOfTemperature.KELVIN, "entity_category": EntityCategory.DIAGNOSTIC},
+    # writes it: the guide documents the range as OFF / 1 to 20 K, so a value
+    # ten times the controller's display would mean the register counts tenths
+    # after all.
+    {"key": "demand_offset_status", "name": "Set: Demand Offset (DHW, Read)", "addr": 12016, "type": "input", "unit": UnitOfTemperature.KELVIN, "entity_category": EntityCategory.DIAGNOSTIC},
 
     # Return temperature limit of the heating circuit. The controller lowers the
     # flow temperature when the return comes back too warm, which keeps a boiler
@@ -339,19 +338,26 @@ NUMBER_ENTITIES: Final[list[dict[str, Any]]] = [
     {"name": "Curve: +5°C", "key": "heat_curve_p05", "address": 11403, "min": 0, "max": 90, "step": 1, "icon": "mdi:chart-bell-curve", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
     {"name": "Curve: +15°C", "key": "heat_curve_p15", "address": 11404, "min": 0, "max": 90, "step": 1, "icon": "mdi:chart-bell-curve", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
 
-    # Pump protection and start temperatures. Whole degrees on the controller,
-    # so ``scale`` stays 1. Verify the ranges against your application before
-    # relying on the extremes.
-    {"name": "Set: Pump Frost Protection", "key": "conf_pump_frost", "address": 11076, "min": -10, "max": 30, "step": 1, "icon": "mdi:snowflake", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
-    {"name": "Set: Pump Start Temperature", "key": "conf_pump_start", "address": 11077, "min": -10, "max": 60, "step": 1, "icon": "mdi:pump", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
-    {"name": "Set: Circ Pump Frost Protection", "key": "conf_pump_circ_frost", "address": 12075, "min": -10, "max": 30, "step": 1, "icon": "mdi:snowflake", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
+    # Pump protection and start temperatures, whole degrees on the controller,
+    # so ``scale`` stays 1. The ranges come from the appendix of the Danfoss
+    # application guide VI.LG.S6.03 (A247/A347): the pump frost protection is
+    # OFF / -10 to 20 °C and the pump start temperature 5 to 40 °C. The OFF
+    # value of the frost protection (-11 °C, one step below the minimum) is not
+    # offered.
+    {"name": "Set: Pump Frost Protection", "key": "conf_pump_frost", "address": 11076, "min": -10, "max": 20, "step": 1, "icon": "mdi:snowflake", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
+    {"name": "Set: Pump Start Temperature", "key": "conf_pump_start", "address": 11077, "min": 5, "max": 40, "step": 1, "icon": "mdi:pump", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
+    {"name": "Set: Circ Pump Frost Protection", "key": "conf_pump_circ_frost", "address": 12075, "min": -10, "max": 20, "step": 1, "icon": "mdi:snowflake", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
 
     # Demand offset of the DHW circuit (parameter 12017, register 12016). The
-    # range is deliberately narrow: the tip that suggested the entity raised the
-    # offset from 3 to 10 K, and a write the controller rejects is better than
-    # one it clamps silently. Whole kelvin, like the other offsets of the DHW
-    # circuit. The read-back sensor shows what the controller actually kept.
-    {"name": "Set: Demand Offset", "key": "conf_demand_offset", "address": 12016, "min": 0, "max": 30, "step": 1, "icon": "mdi:thermometer-plus", "scale": 1, "unit": UnitOfTemperature.KELVIN},
+    # Danfoss application guide lists its range as "OFF; 1 to 20 K", with OFF
+    # stored as 0, one step below the minimum; the factory setting is 3 K for
+    # the sub-type the guide describes. The value is added to the heat demand of
+    # circuit 1, so it lifts the flow temperature the mixing valve works with.
+    # The heating circuit has its own demand offset at register 11016, and the
+    # guide is explicit that setting a value on *both* circuits switches the
+    # function off.
+    {"name": "Set: Demand Offset (DHW)", "key": "conf_demand_offset", "address": 12016, "min": 0, "max": 20, "step": 1, "icon": "mdi:thermometer-plus", "scale": 1, "unit": UnitOfTemperature.KELVIN},
+    {"name": "Set: Demand Offset (Heating)", "key": "conf_demand_offset_heat", "address": 11016, "min": 0, "max": 20, "step": 1, "icon": "mdi:thermometer-plus", "scale": 1, "unit": UnitOfTemperature.KELVIN},
 
     # Frost protection of the heating circuit and the charging settings of the
     # DHW circuit. The differences are relative to the DHW setpoint: the charge

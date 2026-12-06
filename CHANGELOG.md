@@ -6,6 +6,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.4.0-beta.3] - 2026-12-06
+
+Verified against the appendix *Übersicht Parameter-ID* of the Danfoss application guide **VI.LG.S6.03**
+(ECL Comfort 210/296/310, application A247/A347), which lists every parameter with its setting range
+and factory setting.
+
+### Added
+
+- **Demand offset of the heating circuit.** `Set: Demand Offset (Heating)` writes register `11016` (Danfoss parameter `11017`), the counterpart of the DHW circuit's offset. The guide documents the range as OFF or 1 to 20 K with OFF as the factory setting. It also states that setting a value on *both* demand offsets switches the function off, so the two entities are documented as mutually exclusive.
+
+### Fixed
+
+- **Demand offset range.** The DHW demand offset was limited to 0-30 K. The guide specifies OFF (stored as 0) or 1-20 K, so anything above 20 K would have been rejected by the controller. The entity is now `Set: Demand Offset (DHW)` and the read-back `Set: Demand Offset (DHW, Read)`.
+- **Pump protection ranges.** The guide lists the pump frost protection as whole degrees, OFF or -10 to 20 °C, and the pump start temperature as 5 to 40 °C. The number entities allowed -10 to 30 °C and -10 to 60 °C. Both now use the documented ranges, and the circulation pump frost protection is limited to -10 to 20 °C as well. This settles the range question of issue #4 for these three entities.
+
+### Changed
+
+- **Setting ranges now cite an official source.** The valve control loop (`Xp` 5-250 K, `Tn` 1-999 s, run time 5-250 s, neutral zone 1-9 K), the return limit curve (`X1`/`X2` -60 to 20 °C, `Y1`/`Y2` 10 to 150 °C), the return influence (-9.9 to 9.9) and the DHW charging settings (charge difference 1-50 K, stop difference -50 to 50 K, start difference -50 to -1 K, return limit 10-110 °C, maximum charge temperature 10-110 °C) match the appendix exactly.
+
 ## [1.4.0-beta.2] - 2026-12-06
 
 ### Added
