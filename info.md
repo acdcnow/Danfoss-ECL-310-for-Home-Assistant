@@ -15,12 +15,15 @@ setpoints back to the controller.
 - **Shared Modbus connection.** The controller is read through Home Assistant's own Modbus
   integration, so this integration never opens a competing socket and other Modbus integrations can
   talk to the same controller.
-- **Entities on child devices.** The controller itself carries the identity; Controls, Sensors,
-  Pumps, Configuration and Diagnostics each hold their own values, so entities are not all piled onto
-  one page. P330.7 entries get a device per circuit and one for the M-Bus meters.
-- **Setpoint control** for comfort and setback temperatures, the heat curve and, on A247.1, the demand
-  offsets, the frost protection, the DHW charging settings, the summer/winter changeover and the DHW
+- **Entities on child devices.** The controller itself carries the identity; Controls, DHW Circuit,
+  Sensors, Pumps, Configuration and Diagnostics each hold their own values, so entities are not all
+  piled onto one page. P330.7 entries get a device per circuit and one for the M-Bus meters.
+- **Setpoint control** for comfort and setback temperatures, the heat curve and, on A247.1, the
+  optimisation, the pump and valve protection, the return temperature limit, the demand offsets, the
+  frost protection, the DHW charging settings and valve loop, the summer/winter changeover and the DHW
   antibacterial function, written straight to the controller.
+- **Switches** for the twelve A247.1 parameters the controller stores as OFF or ON, such as the
+  blocking protection, the optimised stop and the circulation control.
 - **Weekly program** on A247.1: one sensor per weekday and circuit shows the programmed comfort periods
   (`06:00-20:00`), read-only from a block the controller does not document as a parameter.
 - **Clear error reporting.** A rejected write raises a visible error, and a controller that stops

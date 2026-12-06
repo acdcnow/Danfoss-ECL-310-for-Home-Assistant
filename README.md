@@ -3,7 +3,7 @@
 <!-- ha-marketplace:exclude-start -->
 [![Open this repository in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=acdcnow&repository=Danfoss-ECL-310-for-Home-Assistant&category=integration)
 [![Maintainer](https://img.shields.io/badge/maintainer-acdcnow-blue)](https://github.com/acdcnow)
-[![Version](https://img.shields.io/badge/version-1.4.0--beta.4-orange)]()
+[![Version](https://img.shields.io/badge/version-1.4.0--beta.5-orange)]()
 <!-- ha-marketplace:exclude-end -->
 
 ![Danfoss ECL 310](custom_components/danfoss_ecl310/brand/logo.png)
@@ -43,7 +43,7 @@ unit is not part of the setup form.
 
 | Application | Circuits | Entities |
 | --- | --- | --- |
-| **A247.1** | One heating circuit and one DHW circuit | 69 register sensors, 14 weekly-program sensors, 3 valve movement sensors, 29 number entities, 3 polling interval entities |
+| **A247.1** | One heating circuit and one DHW circuit | 69 register sensors, 14 weekly-program sensors, 3 valve movement sensors, 56 number entities, 12 switch entities, 3 polling interval entities |
 | **P330.7** | A master circuit with two heating circuits, no DHW | 91 sensors, 3 valve movement sensors, 4 number entities, 2 select entities, 3 polling interval entities |
 
 A247.1 is the default. An entry created before the application became selectable carries no
@@ -154,20 +154,44 @@ own device.
 
 ### Writable values
 
+Heating circuit:
+
 | Value | A247.1 | P330.7 |
 | --- | --- | --- |
 | Comfort and setback setpoints | Yes, 5-40 °C | Yes, 5-40 °C |
-| Heat curve slope and six points | Yes | Read-only |
+| Heat curve slope, six points and the Y limits | Yes, Y limits 10-120 °C | Slope read-only |
 | Pump frost protection and start temperature | Yes, -10 to 20 °C / 5-40 °C | Read-only |
-| Circulation pump frost protection | Yes, -10 to 20 °C | - |
 | Frost protection of the heating circuit | Yes, 5-40 °C | - |
-| Demand offset, DHW and heating circuit | Yes, OFF or 1-20 K each | - |
-| DHW return limit and maximum charge temperature | Yes, 10-110 °C | - |
-| DHW charge, stop and start difference | Yes, -50 to 50 K | - |
-| Summer and winter changeover dates | Yes, month 1-12 and day 1-31 each | - |
-| Winter cut-out (outdoor temperature) | Yes, OFF or 1-50 °C | - |
-| DHW antibacterial function | Yes, weekdays, start, duration and temperature | - |
+| Demand offset | Yes, OFF or 1-20 K | - |
+| Summer and winter changeover, with filters | Yes, month 1-12, day 1-31, OFF or 1-50 °C | - |
+| Optimisation: ramp function, building factor, adaptation time | Yes, OFF or 1-99 min / 10-59 / OFF or 1-50 s | - |
+| Pump run-on, motor protection, minimum impulse | Yes, 0-99 min / OFF or 10-59 min / 2-50 | - |
+| Return limit differences, delay and lowest temperature | Yes, OFF or 1-30 K / 1-99 min / 10-50 °C | - |
+| Parallel operation | Yes, OFF or 1-99 K | - |
+| Blocking protection P and V, optimised stop, pump off | Switch | - |
+| Priority of the return limit, pump demand | Switch | - |
 | Operating mode per circuit | Read-only sensor | Select: Schedule, Comfort, Setback, Frost protection |
+
+Domestic hot water circuit:
+
+| Value | A247.1 | P330.7 |
+| --- | --- | --- |
+| Setpoints, return limit and maximum charge temperature | Yes, 10-110 °C | - |
+| Charge, stop and start difference | Yes, -50 to 50 K | - |
+| Maximum charging time and blocking time | Yes, OFF or 1-100 min / 1-250 min | - |
+| Pump start temperature and circulation delay | Yes, 5-40 °C / 0-30 min | - |
+| Adaptation time, motor protection, minimum impulse | Yes, OFF or 1-50 s / OFF or 10-59 min / 2-50 | - |
+| Valve control loop | Yes, Xp 5-250 K, Tn 1-999 s, run time 5-250 s, neutral zone 1-9 K | - |
+| Circulation temperature and pump control | Switch | - |
+| Antibacterial function | Yes, weekdays, start, duration and temperature | - |
+| Circulation pump frost protection | Yes, -10 to 20 °C | - |
+
+Controller:
+
+| Value | A247.1 | P330.7 |
+| --- | --- | --- |
+| Power failure duration | Yes, 5-3000 min | - |
+| Broadcast of the flow setpoint, continue application, screed drying | Switch | - |
 
 A demand offset of 0 is the controller's OFF. Only one of the two demand offsets may carry a value:
 with a value on both circuits the controller switches the function off.
@@ -180,6 +204,11 @@ bitmask (Monday 1, Tuesday 2, Wednesday 4, Thursday 8, Friday 16, Saturday 32, S
 the start time counts half hours from midnight, and the temperature runs from 10 to 110 °C with 0
 meaning off.
 
+Every parameter whose range starts above 1 uses 0 for OFF, which is the value the controller itself
+stores for it. The parameters with a documented gap below their minimum - the building factor (10-59)
+and the motor protection (10-59 min) - accept 0 for OFF and their documented range, nothing in
+between.
+
 Writes go to the holding register behind the entity. A rejected write raises an error in Home
 Assistant, and the new value is shown immediately and confirmed by the next poll.
 
@@ -191,13 +220,14 @@ so related values are not all on one page.
 | Device | Contents |
 | --- | --- |
 | **ECL 310** | The controller: manufacturer, model, serial number, firmware and hardware revision |
-| **Controls** (A247.1) | Setpoints, heat curve and pump temperatures |
+| **Controls** (A247.1) | Heating setpoints, heat curve, optimisation, pump protection and the heating switches |
+| **DHW Circuit** (A247.1) | DHW setpoints, charging settings, valve loop, antibacterial function and the DHW switches |
 | **Sensors** (A247.1) | Temperatures, modes, valve movement and limits |
 | **Pumps** (A247.1) | Pumps P1 to P3 and their manual modes |
 | **Master Circuit** (P330.7) | S3/S5, pump P1, valve M1 and the master limits |
 | **Heating Circuit 1 / 2** (P330.7) | Flow and return sensors, pump, valve, mode select, setpoints, heat curve and limits |
 | **Meters** (P330.7) | M-Bus meters 1 and 2 |
-| **Configuration** | The polling interval entities and the weekly program of A247.1 |
+| **Configuration** | The polling interval entities, the weekly program and the controller-wide switches |
 | **Diagnostics** | Limits, setpoint read-backs and system information |
 
 Disabling the controller disables its child devices with it.
@@ -218,9 +248,9 @@ registers into one Modbus request, up to 100 registers per block:
 
 | Coordinator | Default interval | Content |
 | --- | --- | --- |
-| Status | 30 s | Modes, pumps, valves and the writable setpoints |
+| Status | 30 s | Modes, pumps, valves and the setpoints that are tuned against the flow temperature |
 | Temperature | 60 s | Sensor readings and temperature limits |
-| Settings | 600 s | Static configuration and system information |
+| Settings | 600 s | Static configuration, system information and the rarely changed settings |
 | Schedule | 900 s | The weekly program of A247.1, when the controller answers it |
 
 A fourth, fixed-interval coordinator reads the weekly program: it lives in a register block Danfoss
@@ -302,6 +332,10 @@ so a weekday is read as a block of its own.
 A new application is added by writing a profile in `applications.py` and listing it in
 `APPLICATIONS`; the setup form and the platforms read their entities from that profile.
 
+Entities carry a `coordinator` key that names the group they are polled with, `status` (30 s) by
+default and `settings` (600 s) for values that rarely change, and a `device_group` key that names the
+child device they belong on.
+
 ## Troubleshooting
 
 Enable debug logging in `configuration.yaml` to see what happens on the Modbus connection:
@@ -337,12 +371,13 @@ follows the Home Assistant user profile.
 
 | File | Responsibility |
 | --- | --- |
-| `__init__.py` | Entry setup, the three coordinators, the controller and its child devices |
+| `__init__.py` | Entry setup, the four coordinators, the controller and its child devices |
 | `device.py` | Register model, block planning, decoding and writes; no Home Assistant imports |
 | `const.py` | The A247.1 register map, entity descriptions and polling intervals |
 | `applications.py` | Application profiles (A247.1, P330.7) and the P330.7 register map |
-| `sensor.py` | Sensor and valve movement entities |
+| `sensor.py` | Sensor, valve movement and weekly program entities |
 | `number.py` | Writable setpoints and the polling interval entities |
+| `switch.py` | Writable OFF/ON parameters |
 | `select.py` | Writable operating mode (P330.7) |
 | `config_flow.py` | Setup and reconfigure flows, application check |
 | `strings.json`, `translations/` | UI strings and the five translations |
@@ -356,13 +391,14 @@ Home Assistant version, the integration version and relevant debug logs.
 
 ## Release notes
 
-The current release is **1.4.0-beta.4**, published as a pre-release. It adds the summer/winter
-changeover dates, the winter cut-out and the DHW antibacterial function to the writable A247.1 values,
-and reads the weekly program of both circuits as weekday sensors. The value ranges follow Danfoss's
-application guide VI.LG.S6.03; the weekly program is the one part Danfoss documents as a menu but not
-as a parameter, so those sensors are read-only and may stay unavailable on a controller that does not
-answer that block. Existing entity ids, unique ids and register addresses do not change. The complete
-history is in [CHANGELOG.md](CHANGELOG.md); published releases are on the
+The current release is **1.4.0-beta.5**, published as a pre-release. It closes the gaps left in the
+A247.1 register map: the optimisation block, pump and actuator protection, the extended return
+temperature limit, the DHW charging window, circulation and valve control loop, the heat curve Y
+limits, the summer and winter filters, the power failure duration and twelve OFF/ON parameters that
+are new switch entities. The DHW settings moved to a device of their own, and the rarely changed
+parameters are polled with the settings group so the 30 s cycle got shorter rather than longer.
+Existing entity ids, unique ids and register addresses do not change. The complete history is in
+[CHANGELOG.md](CHANGELOG.md); published releases are on the
 [releases page](https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant/releases).
 
 ## License

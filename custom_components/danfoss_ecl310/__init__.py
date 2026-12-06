@@ -46,26 +46,35 @@ from .device import HOLDING, DanfossEcl310, RegisterRef, build_register_refs
 
 _LOGGER = logging.getLogger(__name__)
 
-PLATFORMS: Final[list[Platform]] = [Platform.NUMBER, Platform.SELECT, Platform.SENSOR]
+PLATFORMS: Final[list[Platform]] = [
+    Platform.NUMBER,
+    Platform.SELECT,
+    Platform.SENSOR,
+    Platform.SWITCH,
+]
 
 
-def _number_refs(application: Application) -> tuple[RegisterRef, ...]:
-    """Register references for the writable setpoints of an application.
+def _writable_refs(application: Application, group: str) -> list[RegisterRef]:
+    """Holding-register references for the writable entities of one group.
 
-    The setpoints are polled alongside the status registers so the sliders
-    follow the controller promptly. They are decoded as signed values because
-    several of them go below zero (pump frost protection, the DHW differences),
-    and an unsigned read would show those as values above 65000.
+    Every number and switch is read back from its own register so the slider or
+    the toggle follows what the controller actually holds. The setpoints that are
+    tuned while watching the flow temperature are polled with the status group;
+    the rest changes rarely and is polled with the settings group, which keeps
+    the fast cycle short. They are decoded as signed values because several are
+    relative temperatures that go below zero, and an unsigned read would show
+    those as values above 65000.
     """
-    return tuple(
+    return [
         RegisterRef(
             key=config["key"],
             address=config["address"],
             space=HOLDING,
             signed=True,
         )
-        for config in application.numbers
-    )
+        for config in [*application.numbers, *application.switches]
+        if config.get("coordinator", "status") == group
+    ]
 
 
 def get_application(entry: ConfigEntry) -> Application:
@@ -173,8 +182,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: DanfossConfigEntry) -> N
     coordinators: dict[str, DanfossCoordinator] = {}
     for name, configs, interval in application.sensor_groups:
         refs = build_register_refs(configs)
-        if name == "status":
-            refs.extend(_number_refs(application))
+        refs.extend(_writable_refs(application, name))
         coordinator = DanfossCoordinator(hass, entry, device, refs, name, interval)
         # Raises ConfigEntryNotReady if the controller cannot be reached, so
         # Home Assistant retries setup instead of creating dead entities.

@@ -6,6 +6,33 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.4.0-beta.5] - 2026-12-06
+
+Closes the remaining gaps against the appendix *Übersicht Parameter-ID* of **VI.LG.S6.03**. Ranges,
+units and the OFF values are taken from it unchanged.
+
+### Added
+
+- **Switch platform.** Twelve OFF/ON parameters are new switch entities instead of two-position sliders: blocking protection of pump and valve (`11021`/`11022`), optimised stop (`11025`), pump off (`11020`), priority of the return limit (`11084`), pump demand (`11049`), circulation control and circulation pump (`12053`/`12054`), broadcast of the flow setpoint for the heating and the DHW circuit (`11499`/`12499`), continue application (`10911`) and screed drying (`11909`).
+- **Optimisation of the heating circuit.** `Set: Ramp Function` (`11012`, OFF or 1-99 min), `Set: Building Factor` (`11013`, OFF or 10-59) and `Set: Adaptation Time` (`11014`, OFF or 1-50 s).
+- **Pump and actuator protection.** `Set: Pump Run-on` (`11039`, 0-99 min), `Set: Motor Protection (Heating)` (`11173`, OFF or 10-59 min) and `Set: Min. Impulse (Heating)` (`11188`, 2-50).
+- **Extended return temperature limit.** Upper and lower difference (`11146`/`11147`, OFF or 1-30 K), delay (`11148`, 1-99 min) and lowest temperature (`11149`, 10-50 °C).
+- **Heat curve limits and parallel operation.** Lower and upper Y value (`11608`/`11609`, 10-120 °C) and parallel operation (`11042`, OFF or 1-99 K).
+- **Summer and winter filters.** `Set: Summer Filter` (`11394`) and `Set: Winter Filter` (`11398`), OFF or 1-300.
+- **DHW charging window and circulation.** Maximum charging time (`12043`, OFF or 1-100 min), blocking time (`12044`, 1-250 min), pump start temperature (`12049`, 5-40 °C) and circulation delay (`12058`, 0-30 min).
+- **DHW adaptation, motor protection and valve loop.** Adaptation time (`12067`, OFF or 1-50 s), motor protection (`12173`, OFF or 10-59 min), `Xp` (`12183`, 5-250 K), `Tn` (`12184`, 1-999 s), run time (`12185`, 5-250 s), neutral zone (`12186`, 1-9 K) and minimum impulse (`12188`, 2-50), mirroring the heating circuit.
+- **`Set: Power Failure Duration`** (`10513`, 5-3000 min) as a controller setting.
+
+### Changed
+
+- **DHW settings have a device of their own.** Every DHW parameter now lives on the new **DHW Circuit** device instead of sharing **Controls** with the heating circuit. Entity ids and unique ids are unaffected; an existing entity moves to the new device.
+- **Rarely changed settings moved to the settings group.** They were polled every 30 s with the status registers, which the additions would have made a long cycle. The fourteen setpoints that are tuned while watching the flow temperature stay on the 30 s cycle, and the status group now reads fewer blocks than before this release.
+- **`switch.py` is a new platform** next to the number, select and sensor platforms.
+
+### Not exposed on purpose
+
+The enumeration parameters - optimisation size, actuator type, external override and external operating mode, the counter signal, its unit and the reaction to a power failure - are documented with their choices but not with the value that has to be written for each. Sending a guessed code would reconfigure the controller silently, so they stay out until a read-back on hardware pins the encoding down.
+
 ## [1.4.0-beta.4] - 2026-12-06
 
 Adds the date-based and scheduled settings the A247 guide documents, and reads the weekly program.

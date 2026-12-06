@@ -16,7 +16,7 @@ they are part of the unique ids of existing installs.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Final
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
@@ -45,6 +45,7 @@ from .const import (
     SENSORS_SETTINGS,
     SENSORS_STATUS,
     SENSORS_TEMPERATURE,
+    SWITCH_ENTITIES,
 )
 
 #: Valve travel is derived from the two per-valve status registers, so it is not
@@ -68,6 +69,8 @@ class Application:
     sensors_temperature: list[dict[str, Any]]
     sensors_settings: list[dict[str, Any]]
     numbers: list[dict[str, Any]]
+    #: Writable parameters the controller stores as OFF or ON.
+    switches: list[dict[str, Any]] = field(default_factory=list)
     movement_sensors: tuple[tuple[str, str, str, str], ...] = MOVEMENT_SENSORS
     #: Value of register 2060 / 2061 the controller reports for this
     #: application. ``None`` means "do not check", which keeps the behaviour of
@@ -101,6 +104,7 @@ APPLICATION_A247_1_PROFILE: Final = Application(
     sensors_temperature=SENSORS_TEMPERATURE,
     sensors_settings=SENSORS_SETTINGS,
     numbers=NUMBER_ENTITIES,
+    switches=SWITCH_ENTITIES,
     schedules=SCHEDULE_CIRCUITS,
 )
 

@@ -105,6 +105,10 @@ GROUP_METERS: Final = "meters"
 GROUP_MASTER: Final = "master"
 GROUP_CIRCUIT_1: Final = "circuit_1"
 GROUP_CIRCUIT_2: Final = "circuit_2"
+#: The domestic hot water circuit of the single-circuit applications. Its
+#: settings are kept apart from the heating circuit's, so the two sets of
+#: sliders do not share one page.
+GROUP_DHW: Final = "dhw"
 GROUP_CONFIGURATION: Final = "configuration"
 GROUP_DIAGNOSTICS: Final = "diagnostics"
 
@@ -117,6 +121,7 @@ GROUP_NAMES: Final[dict[str, str]] = {
     GROUP_MASTER: "Master Circuit",
     GROUP_CIRCUIT_1: "Heating Circuit 1",
     GROUP_CIRCUIT_2: "Heating Circuit 2",
+    GROUP_DHW: "DHW Circuit",
     GROUP_CONFIGURATION: "Configuration",
     GROUP_DIAGNOSTICS: "Diagnostics",
 }
@@ -346,7 +351,6 @@ NUMBER_ENTITIES: Final[list[dict[str, Any]]] = [
     # offered.
     {"name": "Set: Pump Frost Protection", "key": "conf_pump_frost", "address": 11076, "min": -10, "max": 20, "step": 1, "icon": "mdi:snowflake", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
     {"name": "Set: Pump Start Temperature", "key": "conf_pump_start", "address": 11077, "min": 5, "max": 40, "step": 1, "icon": "mdi:pump", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
-    {"name": "Set: Circ Pump Frost Protection", "key": "conf_pump_circ_frost", "address": 12075, "min": -10, "max": 20, "step": 1, "icon": "mdi:snowflake", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
 
     # Demand offset of the DHW circuit (parameter 12017, register 12016). The
     # Danfoss application guide lists its range as "OFF; 1 to 20 K", with OFF
@@ -356,32 +360,92 @@ NUMBER_ENTITIES: Final[list[dict[str, Any]]] = [
     # The heating circuit has its own demand offset at register 11016, and the
     # guide is explicit that setting a value on *both* circuits switches the
     # function off.
-    {"name": "Set: Demand Offset (DHW)", "key": "conf_demand_offset", "address": 12016, "min": 0, "max": 20, "step": 1, "icon": "mdi:thermometer-plus", "scale": 1, "unit": UnitOfTemperature.KELVIN},
+    {"name": "Set: Demand Offset (DHW)", "key": "conf_demand_offset", "address": 12016, "min": 0, "max": 20, "step": 1, "icon": "mdi:thermometer-plus", "scale": 1, "unit": UnitOfTemperature.KELVIN, "device_group": GROUP_DHW},
     {"name": "Set: Demand Offset (Heating)", "key": "conf_demand_offset_heat", "address": 11016, "min": 0, "max": 20, "step": 1, "icon": "mdi:thermometer-plus", "scale": 1, "unit": UnitOfTemperature.KELVIN},
 
-    # Frost protection of the heating circuit and the charging settings of the
-    # DHW circuit. The differences are relative to the DHW setpoint: the charge
-    # difference lifts the tank above it, the stop difference is how far past
-    # the setpoint charging continues, and the start difference is how far the
-    # tank may fall below it before charging starts again (always negative).
+    # Frost protection of the heating circuit.
     {"name": "Set: Frost Protection (Heating)", "key": "conf_heating_frost", "address": 11092, "min": 5, "max": 40, "step": 1, "icon": "mdi:snowflake", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
-    {"name": "Set: Return Temperature (DHW)", "key": "conf_dhw_return_limit", "address": 12029, "min": 10, "max": 110, "step": 1, "icon": "mdi:arrow-left-bold-outline", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
-    {"name": "Set: Max Charge Temperature", "key": "conf_dhw_max_charge", "address": 12151, "min": 10, "max": 110, "step": 1, "icon": "mdi:water-boiler", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
-    {"name": "Set: Charge Difference", "key": "conf_dhw_charge_diff", "address": 12192, "min": 1, "max": 50, "step": 1, "icon": "mdi:water-plus", "scale": 1, "unit": UnitOfTemperature.KELVIN},
-    {"name": "Set: Stop Difference", "key": "conf_dhw_stop_diff", "address": 12193, "min": -50, "max": 50, "step": 1, "icon": "mdi:water-minus", "scale": 1, "unit": UnitOfTemperature.KELVIN},
-    {"name": "Set: Start Difference", "key": "conf_dhw_start_diff", "address": 12194, "min": -50, "max": -1, "step": 1, "icon": "mdi:water-plus", "scale": 1, "unit": UnitOfTemperature.KELVIN},
 
-    # The summer / winter changeover of the heating circuit (parameters 11392 to
-    # 11398, registers 11391 to 11397). The controller switches the heating off
-    # for the summer once the filtered outdoor temperature rises above the
-    # winter cut-out, and back on at the start of winter. The ranges are the
-    # ones the appendix of VI.LG.S6.03 lists; the cut-out is OFF / 1 to 50 °C,
-    # with OFF stored one step below the minimum, that is 0.
-    {"name": "Set: Summer Start Month", "key": "conf_summer_month", "address": 11391, "min": 1, "max": 12, "step": 1, "icon": "mdi:calendar-month", "scale": 1, "unit": None},
-    {"name": "Set: Summer Start Day", "key": "conf_summer_day", "address": 11392, "min": 1, "max": 31, "step": 1, "icon": "mdi:calendar-today", "scale": 1, "unit": None},
-    {"name": "Set: Winter Start Month", "key": "conf_winter_month", "address": 11395, "min": 1, "max": 12, "step": 1, "icon": "mdi:calendar-month", "scale": 1, "unit": None},
-    {"name": "Set: Winter Start Day", "key": "conf_winter_day", "address": 11396, "min": 1, "max": 31, "step": 1, "icon": "mdi:calendar-today", "scale": 1, "unit": None},
-    {"name": "Set: Winter Cut-out", "key": "conf_winter_cutoff", "address": 11397, "min": 0, "max": 50, "step": 1, "icon": "mdi:weather-sunny", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
+    # Summer and winter changeover of the heating circuit (parameters 11392 to
+    # 11398, registers 11391 to 11397). The controller stops heating for the
+    # summer once the filtered outdoor temperature rises above the winter
+    # cut-out, and starts again at the winter date. The filters are the
+    # averaging time of that outdoor temperature; the cut-out is OFF / 1 to
+    # 50 °C, with OFF stored one step below the minimum, that is 0.
+    {"name": "Set: Summer Start Month", "key": "conf_summer_month", "address": 11391, "min": 1, "max": 12, "step": 1, "icon": "mdi:calendar-month", "scale": 1, "unit": None, "coordinator": "settings"},
+    {"name": "Set: Summer Start Day", "key": "conf_summer_day", "address": 11392, "min": 1, "max": 31, "step": 1, "icon": "mdi:calendar-today", "scale": 1, "unit": None, "coordinator": "settings"},
+    {"name": "Set: Summer Filter", "key": "conf_summer_filter", "address": 11394, "min": 0, "max": 300, "step": 1, "icon": "mdi:filter-variant", "scale": 1, "unit": None, "coordinator": "settings"},
+    {"name": "Set: Winter Start Month", "key": "conf_winter_month", "address": 11395, "min": 1, "max": 12, "step": 1, "icon": "mdi:calendar-month", "scale": 1, "unit": None, "coordinator": "settings"},
+    {"name": "Set: Winter Start Day", "key": "conf_winter_day", "address": 11396, "min": 1, "max": 31, "step": 1, "icon": "mdi:calendar-today", "scale": 1, "unit": None, "coordinator": "settings"},
+    {"name": "Set: Winter Cut-out", "key": "conf_winter_cutoff", "address": 11397, "min": 0, "max": 50, "step": 1, "icon": "mdi:weather-sunny", "scale": 1, "unit": UnitOfTemperature.CELSIUS, "coordinator": "settings"},
+    {"name": "Set: Winter Filter", "key": "conf_winter_filter", "address": 11398, "min": 0, "max": 300, "step": 1, "icon": "mdi:filter-variant", "scale": 1, "unit": None, "coordinator": "settings"},
+
+    # Optimisation of the heating circuit (chapter 5.6 of the guide). The ramp
+    # function heats up over the given time instead of jumping to the setpoint,
+    # the building factor is how strongly the controller reacts to a slow
+    # building, and the adaptation time smooths the room temperature influence.
+    # All three are OFF when the value is 0.
+    {"name": "Set: Ramp Function", "key": "conf_ramp_function", "address": 11012, "min": 0, "max": 99, "step": 1, "icon": "mdi:chart-timeline-variant", "scale": 1, "unit": UnitOfTime.MINUTES, "coordinator": "settings"},
+    {"name": "Set: Building Factor", "key": "conf_building_factor", "address": 11013, "min": 0, "max": 59, "step": 1, "icon": "mdi:home-thermometer-outline", "scale": 1, "unit": None, "coordinator": "settings"},
+    {"name": "Set: Adaptation Time", "key": "conf_adaptation_time", "address": 11014, "min": 0, "max": 50, "step": 1, "icon": "mdi:timer-sand", "scale": 1, "unit": UnitOfTime.SECONDS, "coordinator": "settings"},
+
+    # Pump and actuator protection. The blocking protection runs the pump and
+    # the valve for a moment once a day so they do not seize up over the summer,
+    # the run-on keeps the pump going after the heat demand ends, and the motor
+    # protection moves the valve periodically while it is idle. The values are
+    # OFF / 10 to 59 min for the motor protection; 0 switches it off.
+    {"name": "Set: Pump Run-on", "key": "conf_pump_run_on", "address": 11039, "min": 0, "max": 99, "step": 1, "icon": "mdi:pump", "scale": 1, "unit": UnitOfTime.MINUTES, "coordinator": "settings"},
+    {"name": "Set: Motor Protection (Heating)", "key": "conf_motor_protection", "address": 11173, "min": 0, "max": 59, "step": 1, "icon": "mdi:engine", "scale": 1, "unit": UnitOfTime.MINUTES, "coordinator": "settings"},
+    {"name": "Set: Min. Impulse (Heating)", "key": "conf_min_impulse", "address": 11188, "min": 2, "max": 50, "step": 1, "icon": "mdi:valve", "scale": 1, "unit": None, "coordinator": "settings"},
+
+    # Return temperature limit (chapter 5.4). The two differences are the
+    # amount the limit may be raised and lowered and are OFF at 0, the delay is
+    # how long a violation has to last before the controller reacts, and the
+    # lowest temperature is the floor the limit may not drop below.
+    {"name": "Set: Return Limit Upper Difference", "key": "conf_return_diff_upper", "address": 11146, "min": 0, "max": 30, "step": 1, "icon": "mdi:arrow-up-bold-outline", "scale": 1, "unit": UnitOfTemperature.KELVIN, "coordinator": "settings"},
+    {"name": "Set: Return Limit Lower Difference", "key": "conf_return_diff_lower", "address": 11147, "min": 0, "max": 30, "step": 1, "icon": "mdi:arrow-down-bold-outline", "scale": 1, "unit": UnitOfTemperature.KELVIN, "coordinator": "settings"},
+    {"name": "Set: Return Limit Delay", "key": "conf_return_delay", "address": 11148, "min": 1, "max": 99, "step": 1, "icon": "mdi:timer-outline", "scale": 1, "unit": UnitOfTime.MINUTES, "coordinator": "settings"},
+    {"name": "Set: Return Limit Lowest Temperature", "key": "conf_return_lowest", "address": 11149, "min": 10, "max": 50, "step": 1, "icon": "mdi:thermometer-low", "scale": 1, "unit": UnitOfTemperature.CELSIUS, "coordinator": "settings"},
+
+    # The parallel operation lets the DHW circuit draw heat while the heating
+    # circuit keeps running, and is OFF at 0.
+    {"name": "Set: Parallel Operation", "key": "conf_parallel_operation", "address": 11042, "min": 0, "max": 99, "step": 1, "icon": "mdi:call-split", "scale": 1, "unit": UnitOfTemperature.KELVIN, "coordinator": "settings"},
+
+    # The Y values bound the flow temperature the heat curve may calculate, so
+    # a steep curve cannot ask for more than the system can deliver.
+    {"name": "Curve: Lower Y Value", "key": "conf_curve_y_low", "address": 11608, "min": 10, "max": 120, "step": 1, "icon": "mdi:chart-bell-curve", "scale": 1, "unit": UnitOfTemperature.CELSIUS, "coordinator": "settings"},
+    {"name": "Curve: Upper Y Value", "key": "conf_curve_y_high", "address": 11609, "min": 10, "max": 120, "step": 1, "icon": "mdi:chart-bell-curve", "scale": 1, "unit": UnitOfTemperature.CELSIUS, "coordinator": "settings"},
+
+    # --- Domestic hot water circuit ------------------------------------------
+    # The differences are relative to the DHW setpoint: the charge difference
+    # lifts the tank above it, the stop difference is how far past the setpoint
+    # charging continues, and the start difference is how far the tank may fall
+    # below it before charging starts again (always negative).
+    {"name": "Set: Circ Pump Frost Protection", "key": "conf_pump_circ_frost", "address": 12075, "min": -10, "max": 20, "step": 1, "icon": "mdi:snowflake", "scale": 1, "unit": UnitOfTemperature.CELSIUS, "device_group": GROUP_DHW, "coordinator": "settings"},
+    {"name": "Set: Return Temperature (DHW)", "key": "conf_dhw_return_limit", "address": 12029, "min": 10, "max": 110, "step": 1, "icon": "mdi:arrow-left-bold-outline", "scale": 1, "unit": UnitOfTemperature.CELSIUS, "device_group": GROUP_DHW, "coordinator": "settings"},
+    {"name": "Set: Max Charge Temperature", "key": "conf_dhw_max_charge", "address": 12151, "min": 10, "max": 110, "step": 1, "icon": "mdi:water-boiler", "scale": 1, "unit": UnitOfTemperature.CELSIUS, "device_group": GROUP_DHW, "coordinator": "settings"},
+    {"name": "Set: Charge Difference", "key": "conf_dhw_charge_diff", "address": 12192, "min": 1, "max": 50, "step": 1, "icon": "mdi:water-plus", "scale": 1, "unit": UnitOfTemperature.KELVIN, "device_group": GROUP_DHW, "coordinator": "settings"},
+    {"name": "Set: Stop Difference", "key": "conf_dhw_stop_diff", "address": 12193, "min": -50, "max": 50, "step": 1, "icon": "mdi:water-minus", "scale": 1, "unit": UnitOfTemperature.KELVIN, "device_group": GROUP_DHW, "coordinator": "settings"},
+    {"name": "Set: Start Difference", "key": "conf_dhw_start_diff", "address": 12194, "min": -50, "max": -1, "step": 1, "icon": "mdi:water-plus", "scale": 1, "unit": UnitOfTemperature.KELVIN, "device_group": GROUP_DHW, "coordinator": "settings"},
+
+    # Charging window and circulation of the DHW circuit (chapter 5.10). The
+    # maximum charging time stops a charge that runs too long, the blocking time
+    # is the pause after it, and the pump start temperature is the flow
+    # temperature the tank has to see before the charging pump runs.
+    {"name": "Set: Max. DHW Time", "key": "conf_dhw_max_time", "address": 12043, "min": 0, "max": 100, "step": 1, "icon": "mdi:timer-lock-outline", "scale": 1, "unit": UnitOfTime.MINUTES, "device_group": GROUP_DHW, "coordinator": "settings"},
+    {"name": "Set: DHW Blocking Time", "key": "conf_dhw_block_time", "address": 12044, "min": 1, "max": 250, "step": 1, "icon": "mdi:timer-pause-outline", "scale": 1, "unit": UnitOfTime.MINUTES, "device_group": GROUP_DHW, "coordinator": "settings"},
+    {"name": "Set: DHW Pump Start Temperature", "key": "conf_dhw_pump_start", "address": 12049, "min": 5, "max": 40, "step": 1, "icon": "mdi:pump", "scale": 1, "unit": UnitOfTemperature.CELSIUS, "device_group": GROUP_DHW, "coordinator": "settings"},
+    {"name": "Set: DHW Circulation Delay", "key": "conf_dhw_circ_delay", "address": 12058, "min": 0, "max": 30, "step": 1, "icon": "mdi:timer-sand", "scale": 1, "unit": UnitOfTime.MINUTES, "device_group": GROUP_DHW, "coordinator": "settings"},
+
+    # Adaptation time and motor protection of the DHW circuit, mirroring the
+    # heating circuit, plus its own valve control loop.
+    {"name": "Set: DHW Adaptation Time", "key": "conf_dhw_adapt_time", "address": 12067, "min": 0, "max": 50, "step": 1, "icon": "mdi:timer-sand", "scale": 1, "unit": UnitOfTime.SECONDS, "device_group": GROUP_DHW, "coordinator": "settings"},
+    {"name": "Set: Motor Protection (DHW)", "key": "conf_dhw_motor_protection", "address": 12173, "min": 0, "max": 59, "step": 1, "icon": "mdi:engine", "scale": 1, "unit": UnitOfTime.MINUTES, "device_group": GROUP_DHW, "coordinator": "settings"},
+    {"name": "Set: DHW Valve Xp", "key": "conf_dhw_valve_xp", "address": 12183, "min": 5, "max": 250, "step": 1, "icon": "mdi:tune-variant", "scale": 1, "unit": UnitOfTemperature.KELVIN, "device_group": GROUP_DHW, "coordinator": "settings"},
+    {"name": "Set: DHW Valve Tn", "key": "conf_dhw_valve_tn", "address": 12184, "min": 1, "max": 999, "step": 1, "icon": "mdi:tune-variant", "scale": 1, "unit": UnitOfTime.SECONDS, "device_group": GROUP_DHW, "coordinator": "settings"},
+    {"name": "Set: DHW Valve Runtime", "key": "conf_dhw_valve_runtime", "address": 12185, "min": 5, "max": 250, "step": 1, "icon": "mdi:timer-sand", "scale": 1, "unit": UnitOfTime.SECONDS, "device_group": GROUP_DHW, "coordinator": "settings"},
+    {"name": "Set: DHW Valve Neutral Zone", "key": "conf_dhw_valve_nz", "address": 12186, "min": 1, "max": 9, "step": 1, "icon": "mdi:tune-variant", "scale": 1, "unit": UnitOfTemperature.KELVIN, "device_group": GROUP_DHW, "coordinator": "settings"},
+    {"name": "Set: Min. Impulse (DHW)", "key": "conf_dhw_min_impulse", "address": 12188, "min": 2, "max": 50, "step": 1, "icon": "mdi:valve", "scale": 1, "unit": None, "device_group": GROUP_DHW, "coordinator": "settings"},
 
     # The antibacterial function of the DHW circuit (parameters 12122 to 12125,
     # registers 12121 to 12124), described in chapter 5.13 of the guide: on the
@@ -390,10 +454,50 @@ NUMBER_ENTITIES: Final[list[dict[str, Any]]] = [
     # and 0 switches the function off. The start time counts half hours from
     # midnight (0 to 47), so it is shown in hours; the temperature is OFF / 10
     # to 110 °C, where 0 is OFF.
-    {"name": "Set: Disinfection Weekdays", "key": "conf_disinfection_days", "address": 12121, "min": 0, "max": 127, "step": 1, "icon": "mdi:calendar-week", "scale": 1, "unit": None},
-    {"name": "Set: Disinfection Start", "key": "conf_disinfection_start", "address": 12122, "min": 0, "max": 23.5, "step": 0.5, "icon": "mdi:clock-start", "scale": 0.5, "unit": UnitOfTime.HOURS},
-    {"name": "Set: Disinfection Duration", "key": "conf_disinfection_duration", "address": 12123, "min": 10, "max": 600, "step": 10, "icon": "mdi:timer-outline", "scale": 1, "unit": UnitOfTime.MINUTES},
-    {"name": "Set: Disinfection Temperature", "key": "conf_disinfection_temp", "address": 12124, "min": 0, "max": 110, "step": 1, "icon": "mdi:water-thermometer", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
+    {"name": "Set: Disinfection Weekdays", "key": "conf_disinfection_days", "address": 12121, "min": 0, "max": 127, "step": 1, "icon": "mdi:calendar-week", "scale": 1, "unit": None, "device_group": GROUP_DHW, "coordinator": "settings"},
+    {"name": "Set: Disinfection Start", "key": "conf_disinfection_start", "address": 12122, "min": 0, "max": 23.5, "step": 0.5, "icon": "mdi:clock-start", "scale": 0.5, "unit": UnitOfTime.HOURS, "device_group": GROUP_DHW, "coordinator": "settings"},
+    {"name": "Set: Disinfection Duration", "key": "conf_disinfection_duration", "address": 12123, "min": 10, "max": 600, "step": 10, "icon": "mdi:timer-outline", "scale": 1, "unit": UnitOfTime.MINUTES, "device_group": GROUP_DHW, "coordinator": "settings"},
+    {"name": "Set: Disinfection Temperature", "key": "conf_disinfection_temp", "address": 12124, "min": 0, "max": 110, "step": 1, "icon": "mdi:water-thermometer", "scale": 1, "unit": UnitOfTemperature.CELSIUS, "device_group": GROUP_DHW, "coordinator": "settings"},
+
+    # --- Controller ----------------------------------------------------------
+    # How long a power failure may last before the controller stops on its own
+    # clock. It is a system setting, so it belongs next to the polling intervals.
+    {"name": "Set: Power Failure Duration", "key": "conf_outage_duration", "address": 10513, "min": 5, "max": 3000, "step": 5, "icon": "mdi:power-plug-off", "scale": 1, "unit": UnitOfTime.MINUTES, "device_group": GROUP_CONFIGURATION, "coordinator": "settings"},
+]
+
+
+# --- Switches -------------------------------------------------------------------
+# Parameters the controller stores as OFF or ON. They are written like the
+# numbers, but a switch reads better than a slider with two positions. The
+# factory setting is noted in the comment because it is what a fresh controller
+# reports.
+SWITCH_ENTITIES: Final[list[dict[str, Any]]] = [
+    # Blocking protection runs pump and valve once a day so they do not seize up
+    # (factory: pump on, valve off).
+    {"name": "Switch: Blocking Protection P", "key": "sw_blocking_protection_p", "address": 11021, "icon": "mdi:pump", "coordinator": "settings"},
+    {"name": "Switch: Blocking Protection V", "key": "sw_blocking_protection_v", "address": 11022, "icon": "mdi:valve", "coordinator": "settings"},
+    # Optimised stop ends heating before the setback period starts (factory: on).
+    {"name": "Switch: Optimised Stop", "key": "sw_optimised_stop", "address": 11025, "icon": "mdi:stop-circle-outline", "coordinator": "settings"},
+    # Switches the heating circuit pump off entirely (factory: off).
+    {"name": "Switch: Pump Off (Heating)", "key": "sw_pump_off_heating", "address": 11020, "icon": "mdi:pump-off", "coordinator": "settings"},
+    # Priority of the return temperature limit over the flow demand (factory: off).
+    {"name": "Switch: Priority (Return Limit)", "key": "sw_priority_return_limit", "address": 11084, "icon": "mdi:priority-high", "coordinator": "settings"},
+    # Lets the DHW circuit demand heat from the heating circuit (factory: off).
+    {"name": "Switch: Pump Demand (Heating)", "key": "sw_pump_demand_heating", "address": 11049, "icon": "mdi:pump", "coordinator": "settings"},
+
+    # Circulation control and circulation pump of the DHW circuit
+    # (factory: both off).
+    {"name": "Switch: Circulation Temperature Control", "key": "sw_circulation_control", "address": 12053, "icon": "mdi:thermometer-lines", "device_group": GROUP_DHW, "coordinator": "settings"},
+    {"name": "Switch: Circulation Pump Control", "key": "sw_circulation_pump", "address": 12054, "icon": "mdi:pump", "device_group": GROUP_DHW, "coordinator": "settings"},
+
+    # Controller-wide switches. "Broadcast setpoint" sends the flow setpoint to
+    # the subordinate controllers of a system with several of them (chapter 7.3);
+    # "Continue application" resumes the application after the key was removed;
+    # "Screed drying" starts the floor drying programme of chapter 5.9.
+    {"name": "Switch: Broadcast Setpoint (Heating)", "key": "sw_broadcast_setpoint_heating", "address": 11499, "icon": "mdi:broadcast", "device_group": GROUP_CONFIGURATION, "coordinator": "settings"},
+    {"name": "Switch: Broadcast Setpoint (DHW)", "key": "sw_broadcast_setpoint_dhw", "address": 12499, "icon": "mdi:broadcast", "device_group": GROUP_CONFIGURATION, "coordinator": "settings"},
+    {"name": "Switch: Continue Application", "key": "sw_continue_application", "address": 10911, "icon": "mdi:play-circle-outline", "device_group": GROUP_CONFIGURATION, "coordinator": "settings"},
+    {"name": "Switch: Screed Drying", "key": "sw_screed_drying", "address": 11909, "icon": "mdi:heating-coil", "device_group": GROUP_CONFIGURATION, "coordinator": "settings"},
 ]
 
 

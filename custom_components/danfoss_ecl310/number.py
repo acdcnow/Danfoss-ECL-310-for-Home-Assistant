@@ -34,7 +34,12 @@ async def async_setup_entry(
     runtime: DanfossRuntimeData = entry.runtime_data
 
     entities: list[NumberEntity] = [
-        DanfossNumber(runtime.status, runtime.device, config, entry)
+        DanfossNumber(
+            runtime.coordinator(config.get("coordinator", "status")),
+            runtime.device,
+            config,
+            entry,
+        )
         for config in runtime.application.numbers
     ]
     entities.extend(
