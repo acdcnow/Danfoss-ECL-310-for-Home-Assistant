@@ -3,7 +3,7 @@
 <!-- ha-marketplace:exclude-start -->
 [![Open this repository in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=acdcnow&repository=Danfoss-ECL-310-for-Home-Assistant&category=integration)
 [![Maintainer](https://img.shields.io/badge/maintainer-acdcnow-blue)](https://github.com/acdcnow)
-[![Version](https://img.shields.io/badge/version-1.4.0--beta.6-orange)]()
+[![Version](https://img.shields.io/badge/version-1.4.0--beta.7-orange)]()
 <!-- ha-marketplace:exclude-end -->
 
 ![Danfoss ECL 310](custom_components/danfoss_ecl310/brand/logo.png)
@@ -550,19 +550,20 @@ Home Assistant version, the integration version and relevant debug logs.
 
 ## Release notes
 
-The current release is **1.4.0-beta.6**, published as a pre-release. It makes the weekly program
-editable: 42 time entities per circuit turn the seven day sensors into a table of three comfort
-periods that is edited cell by cell, and the service `danfoss_ecl310.import_weekly_program` copies
-the timetable of a Home Assistant Schedule helper into a circuit in one step. A period that would
-cross midnight is refused instead of being written, and `dashboards/ecl310-weekly-program.yaml`
-lays the cells out as a table.
+The current release is **1.4.0-beta.7**, published as a pre-release. It documents the weekly program
+from end to end - how the 84 cells are addressed, how to fill one, the dashboard card, the conventions
+for unused periods and midnight, and the Schedule helper import with a sample response, an automation
+and the cases it refuses - and re-reads the block after a failed import, so the table never shows the
+values from before it.
 
-The previous release, **1.4.0-beta.5**, closed the remaining gaps in the A247.1 register map: the
-optimisation block, pump and actuator protection, the extended return temperature limit, the DHW
-charging window, circulation and valve control loop, the heat curve Y limits, the summer and winter
-filters, the power failure duration and twelve OFF/ON parameters that are new switch entities. The
-DHW settings moved to a device of their own, and the rarely changed parameters are polled with the
-settings group so the 30 s cycle got shorter rather than longer.
+The previous release, **1.4.0-beta.6**, made the weekly program editable: 42 time entities per
+circuit turn the seven day sensors into a table of three comfort periods that is edited cell by cell,
+and the service `danfoss_ecl310.import_weekly_program` copies the timetable of a Schedule helper into
+a circuit in one step, with `dashboards/ecl310-weekly-program.yaml` laying the cells out as a table.
+Before that, **1.4.0-beta.5** closed the remaining gaps in the A247.1 register map: the optimisation
+block, pump and actuator protection, the extended return temperature limit, the DHW charging window,
+circulation and valve control loop, the heat curve Y limits, the summer and winter filters, the power
+failure duration and twelve OFF/ON parameters that are new switch entities.
 
 Existing entity ids, unique ids and register addresses do not change. The complete history is in
 [CHANGELOG.md](CHANGELOG.md); published releases are on the
