@@ -53,7 +53,7 @@ from collections.abc import Mapping
 from typing import Any, Final
 
 from homeassistant.components.sensor import SensorDeviceClass
-from homeassistant.const import EntityCategory, UnitOfTemperature
+from homeassistant.const import EntityCategory, UnitOfTemperature, UnitOfTime
 
 DOMAIN: Final = "danfoss_ecl310"
 
@@ -370,6 +370,30 @@ NUMBER_ENTITIES: Final[list[dict[str, Any]]] = [
     {"name": "Set: Charge Difference", "key": "conf_dhw_charge_diff", "address": 12192, "min": 1, "max": 50, "step": 1, "icon": "mdi:water-plus", "scale": 1, "unit": UnitOfTemperature.KELVIN},
     {"name": "Set: Stop Difference", "key": "conf_dhw_stop_diff", "address": 12193, "min": -50, "max": 50, "step": 1, "icon": "mdi:water-minus", "scale": 1, "unit": UnitOfTemperature.KELVIN},
     {"name": "Set: Start Difference", "key": "conf_dhw_start_diff", "address": 12194, "min": -50, "max": -1, "step": 1, "icon": "mdi:water-plus", "scale": 1, "unit": UnitOfTemperature.KELVIN},
+
+    # The summer / winter changeover of the heating circuit (parameters 11392 to
+    # 11398, registers 11391 to 11397). The controller switches the heating off
+    # for the summer once the filtered outdoor temperature rises above the
+    # winter cut-out, and back on at the start of winter. The ranges are the
+    # ones the appendix of VI.LG.S6.03 lists; the cut-out is OFF / 1 to 50 °C,
+    # with OFF stored one step below the minimum, that is 0.
+    {"name": "Set: Summer Start Month", "key": "conf_summer_month", "address": 11391, "min": 1, "max": 12, "step": 1, "icon": "mdi:calendar-month", "scale": 1, "unit": None},
+    {"name": "Set: Summer Start Day", "key": "conf_summer_day", "address": 11392, "min": 1, "max": 31, "step": 1, "icon": "mdi:calendar-today", "scale": 1, "unit": None},
+    {"name": "Set: Winter Start Month", "key": "conf_winter_month", "address": 11395, "min": 1, "max": 12, "step": 1, "icon": "mdi:calendar-month", "scale": 1, "unit": None},
+    {"name": "Set: Winter Start Day", "key": "conf_winter_day", "address": 11396, "min": 1, "max": 31, "step": 1, "icon": "mdi:calendar-today", "scale": 1, "unit": None},
+    {"name": "Set: Winter Cut-out", "key": "conf_winter_cutoff", "address": 11397, "min": 0, "max": 50, "step": 1, "icon": "mdi:weather-sunny", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
+
+    # The antibacterial function of the DHW circuit (parameters 12122 to 12125,
+    # registers 12121 to 12124), described in chapter 5.13 of the guide: on the
+    # chosen weekdays the tank is held at the disinfection temperature for the
+    # set duration. The weekday register is a bitmask, Monday 1 to Sunday 64,
+    # and 0 switches the function off. The start time counts half hours from
+    # midnight (0 to 47), so it is shown in hours; the temperature is OFF / 10
+    # to 110 °C, where 0 is OFF.
+    {"name": "Set: Disinfection Weekdays", "key": "conf_disinfection_days", "address": 12121, "min": 0, "max": 127, "step": 1, "icon": "mdi:calendar-week", "scale": 1, "unit": None},
+    {"name": "Set: Disinfection Start", "key": "conf_disinfection_start", "address": 12122, "min": 0, "max": 23.5, "step": 0.5, "icon": "mdi:clock-start", "scale": 0.5, "unit": UnitOfTime.HOURS},
+    {"name": "Set: Disinfection Duration", "key": "conf_disinfection_duration", "address": 12123, "min": 10, "max": 600, "step": 10, "icon": "mdi:timer-outline", "scale": 1, "unit": UnitOfTime.MINUTES},
+    {"name": "Set: Disinfection Temperature", "key": "conf_disinfection_temp", "address": 12124, "min": 0, "max": 110, "step": 1, "icon": "mdi:water-thermometer", "scale": 1, "unit": UnitOfTemperature.CELSIUS},
 ]
 
 
@@ -392,3 +416,73 @@ SENSOR_GROUPS: Final[tuple[tuple[str, list[dict[str, Any]], int], ...]] = (
     ("temperature", SENSORS_TEMPERATURE, DEFAULT_INTERVAL_TEMPERATURE),
     ("settings", SENSORS_SETTINGS, DEFAULT_INTERVAL_SETTINGS),
 )
+
+
+# --- Weekly program (time program) ----------------------------------------------
+# The comfort periods of the weekly program are not application parameters, so
+# the Danfoss A247 guide documents the menu (chapter 3.7) but not the addresses:
+# the program lives in a controller-wide block. The layout used here is the one
+# the ecl310-modbus project verified on hardware - circuit n starts at parameter
+# 3010 + 100 * n, and a weekday owns ten addresses of which the first six carry
+# three periods, the start and the stop of each. The four addresses between two
+# weekdays are not answered at all, so every weekday has to be read as a block of
+# its own. A value is the time of day as HHMM from 0 to 2400, and an unused
+# period carries the same start and stop.
+DEFAULT_INTERVAL_SCHEDULE: Final = 900
+
+SCHEDULE_PERIODS: Final = 3
+
+#: Weekday labels in register order, Monday first.
+SCHEDULE_DAYS: Final[tuple[str, ...]] = (
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday",
+)
+
+#: Circuits that carry a weekly program, as (label, circuit number).
+SCHEDULE_CIRCUITS: Final[tuple[tuple[str, int], ...]] = (
+    ("Heating", 1),
+    ("DHW", 2),
+)
+
+
+def schedule_register(circuit: int, day: int, period: int, *, stop: bool) -> int:
+    """Return the register holding one boundary of the weekly program.
+
+    Danfoss numbers the block as parameters - circuit 1 starts at 3110 - and a
+    parameter is addressed one below its number, as everywhere else.
+    """
+    parameter = 3010 + 100 * circuit + 10 * day + 2 * (period - 1)
+    return parameter + int(stop) - 1
+
+
+def schedule_registers(circuit: int) -> list[tuple[str, int]]:
+    """Return ``(data key, register)`` for every boundary of one circuit."""
+    registers: list[tuple[str, int]] = []
+    for day in range(len(SCHEDULE_DAYS)):
+        for period in range(1, SCHEDULE_PERIODS + 1):
+            start = schedule_register(circuit, day, period, stop=False)
+            registers.append((_schedule_key(circuit, day, period, "start"), start))
+            registers.append((_schedule_key(circuit, day, period, "stop"), start + 1))
+    return registers
+
+
+def schedule_period_keys(circuit: int, day: int) -> list[tuple[str, str]]:
+    """Return the (start, stop) data keys of each period of one weekday."""
+    return [
+        (
+            _schedule_key(circuit, day, period, "start"),
+            _schedule_key(circuit, day, period, "stop"),
+        )
+        for period in range(1, SCHEDULE_PERIODS + 1)
+    ]
+
+
+def _schedule_key(circuit: int, day: int, period: int, part: str) -> str:
+    """Name one boundary so it cannot collide with a parameter key."""
+    return f"sched_c{circuit}_d{day}_p{period}_{part}"
+

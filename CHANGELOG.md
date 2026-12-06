@@ -6,6 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.4.0-beta.4] - 2026-12-06
+
+Adds the date-based and scheduled settings the A247 guide documents, and reads the weekly program.
+Ranges and addresses again follow **VI.LG.S6.03**; the weekly program is the one block the guide
+describes as a menu (chapter 3.7) but not as parameters, so it is read on its own and stays read-only.
+
+### Added
+
+- **Summer and winter changeover.** `Set: Summer Start Month`, `Set: Summer Start Day`, `Set: Winter Start Month` and `Set: Winter Start Day` (registers `11391`, `11392`, `11395`, `11396`) plus `Set: Winter Cut-out` (register `11397`, OFF or 1-50 °C). Together they decide when the controller stops heating for the summer and when it starts again.
+- **DHW antibacterial function.** `Set: Disinfection Weekdays` (bitmask, Monday 1 to Sunday 64, 0 = off), `Set: Disinfection Start` (hours, half-hour steps), `Set: Disinfection Duration` (10-600 min) and `Set: Disinfection Temperature` (0-110 °C, 0 = off) write registers `12121` to `12124`, the *LEGIO Desinfektion* menu of the DHW circuit.
+- **Weekly program as sensors (experimental).** Seven sensors per circuit, one per weekday, show the comfort periods of the A247.1 weekly program (`06:00-20:00`, `off`, or a comma separated list) with each period repeated in the `period_1` to `period_3` attributes. They are read by a fourth coordinator on a fixed 900 s interval from a register block Danfoss does not list as an application parameter, so they are read-only and may stay unavailable on a controller that does not answer that block; every other entity is unaffected if so.
+
+### Changed
+
+- Home Assistant now sees four coordinators for A247.1. The schedule coordinator has no interval entity on purpose: its block is polled slowly and its failure must not be confused with a controller that is not reachable.
+
 ## [1.4.0-beta.3] - 2026-12-06
 
 Verified against the appendix *Übersicht Parameter-ID* of the Danfoss application guide **VI.LG.S6.03**

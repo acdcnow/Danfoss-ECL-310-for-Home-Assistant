@@ -33,12 +33,14 @@ from .applications import APPLICATIONS, Application
 from .const import (
     CONF_APPLICATION,
     DEFAULT_APPLICATION,
+    DEFAULT_INTERVAL_SCHEDULE,
     DEFAULT_UNIT_ID,
     DOMAIN,
     GROUP_NAMES,
     GROUPS,
     MANUFACTURER,
     MODEL,
+    schedule_registers,
 )
 from .device import HOLDING, DanfossEcl310, RegisterRef, build_register_refs
 
@@ -73,6 +75,20 @@ def get_application(entry: ConfigEntry) -> Application:
     ``application`` value and are, by definition, A247.1.
     """
     return APPLICATIONS[entry.data.get(CONF_APPLICATION, DEFAULT_APPLICATION)]
+
+
+def _schedule_refs(application: Application) -> list[RegisterRef]:
+    """Register references for the weekly program of each circuit.
+
+    These live in a controller-wide block that Danfoss does not list as
+    application parameters, so a controller that does not answer them leaves the
+    schedule entities unavailable instead of failing the whole entry.
+    """
+    return [
+        RegisterRef(key=key, address=address, space=HOLDING)
+        for _label, circuit in application.schedules
+        for key, address in schedule_registers(circuit)
+    ]
 
 
 class DanfossCoordinator(DataUpdateCoordinator[dict[str, int | None]]):
@@ -130,6 +146,9 @@ class DanfossRuntimeData:
     status: DanfossCoordinator
     temperature: DanfossCoordinator
     settings: DanfossCoordinator
+    #: The weekly program, polled slowly. ``None`` for an application that does
+    #: not expose one.
+    schedule: DanfossCoordinator | None = None
 
     def coordinator(self, name: str) -> DanfossCoordinator:
         """Return a coordinator by the name used in ``INTERVAL_ENTITIES``."""
@@ -164,6 +183,22 @@ async def async_setup_entry(hass: HomeAssistant, entry: DanfossConfigEntry) -> N
 
     settings = coordinators["settings"]
 
+    schedule: DanfossCoordinator | None = None
+    if application.schedules:
+        # A plain refresh rather than ``async_config_entry_first_refresh``: the
+        # weekly program sits in a block Danfoss does not document as an
+        # application parameter, so a controller that does not answer it must
+        # cost the schedule entities and nothing else.
+        schedule = DanfossCoordinator(
+            hass,
+            entry,
+            device,
+            _schedule_refs(application),
+            "schedule",
+            DEFAULT_INTERVAL_SCHEDULE,
+        )
+        await schedule.async_refresh()
+
     # The controller itself carries the identity and nothing else; it is the
     # parent of the group devices, which hold all the entities. ``DeviceInfo``
     # is a dataclass since Home Assistant 2026.11, so it is handed over whole
@@ -180,6 +215,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: DanfossConfigEntry) -> N
         status=coordinators["status"],
         temperature=coordinators["temperature"],
         settings=settings,
+        schedule=schedule,
     )
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)

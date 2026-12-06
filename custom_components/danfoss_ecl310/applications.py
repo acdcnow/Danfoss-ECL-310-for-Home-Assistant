@@ -41,6 +41,7 @@ from .const import (
     GROUP_METERS,
     GROUP_SENSORS,
     NUMBER_ENTITIES,
+    SCHEDULE_CIRCUITS,
     SENSORS_SETTINGS,
     SENSORS_STATUS,
     SENSORS_TEMPERATURE,
@@ -76,6 +77,10 @@ class Application:
     #: Writable choices, one select entity each (see ``select.py``). Empty by default,
     #: so a profile without any keeps exactly the entities it had.
     selects: tuple[dict[str, Any], ...] = ()
+    #: Circuits whose weekly program is exposed, as ``(label, circuit number)``.
+    #: Empty by default: only the profiles whose schedule block has been read
+    #: back expose one.
+    schedules: tuple[tuple[str, int], ...] = ()
 
     @property
     def sensor_groups(self) -> tuple[tuple[str, list[dict[str, Any]], int], ...]:
@@ -96,6 +101,7 @@ APPLICATION_A247_1_PROFILE: Final = Application(
     sensors_temperature=SENSORS_TEMPERATURE,
     sensors_settings=SENSORS_SETTINGS,
     numbers=NUMBER_ENTITIES,
+    schedules=SCHEDULE_CIRCUITS,
 )
 
 
