@@ -34,7 +34,6 @@ from homeassistant.helpers import config_validation as cv, device_registry as dr
 from .const import (
     DOMAIN,
     SCHEDULE_CIRCUITS,
-    SCHEDULE_DAYS,
     SCHEDULE_PERIODS,
     schedule_period_keys,
     schedule_register,
@@ -107,8 +106,9 @@ async def _async_import_program(call: ServiceCall) -> ServiceResponse:
             translation_placeholders={"circuit": str(circuit)},
         )
 
-    plan = _plan(await _async_timetable(call.hass, source))
-    _log_overlaps(circuit, plan)
+    days = runtime.application.schedule_days
+    plan = _plan(await _async_timetable(call.hass, source), days)
+    _log_overlaps(circuit, plan, days)
 
     dry_run: bool = call.data[ATTR_DRY_RUN]
     written = 0
@@ -133,7 +133,7 @@ async def _async_import_program(call: ServiceCall) -> ServiceResponse:
         "dry_run": dry_run,
         "registers_written": written,
         "program": {
-            SCHEDULE_DAYS[day]: [describe(start, stop) for start, stop in pairs]
+            days[day]: [describe(start, stop) for start, stop in pairs]
             for day, pairs in plan.items()
         },
     }
@@ -208,10 +208,12 @@ async def _async_timetable(hass: HomeAssistant, source: str) -> Mapping[str, Any
     return timetable
 
 
-def _plan(timetable: Mapping[str, Any]) -> dict[int, list[tuple[int, int]]]:
+def _plan(
+    timetable: Mapping[str, Any], days: Sequence[str]
+) -> dict[int, list[tuple[int, int]]]:
     """Turn a helper timetable into three periods per weekday."""
     plan: dict[int, list[tuple[int, int]]] = {}
-    for day, day_name in enumerate(SCHEDULE_DAYS):
+    for day, day_name in enumerate(days):
         ranges = timetable.get(day_name.lower()) or []
         if len(ranges) > SCHEDULE_PERIODS:
             raise ServiceValidationError(
@@ -283,7 +285,7 @@ async def _async_write(
 
 
 def _log_overlaps(
-    circuit: int, plan: Mapping[int, Sequence[tuple[int, int]]]
+    circuit: int, plan: Mapping[int, Sequence[tuple[int, int]]], days: Sequence[str]
 ) -> None:
     """Warn about periods that share a moment of the day."""
     for day, pairs in plan.items():
@@ -293,7 +295,7 @@ def _log_overlaps(
                 _LOGGER.warning(
                     "Circuit %s %s: the period %s overlaps %s-%s",
                     circuit,
-                    SCHEDULE_DAYS[day],
+                    days[day],
                     describe(start, stop),
                     describe(next_start, _next_stop),
                 )

@@ -42,6 +42,10 @@ from .const import (
     GROUP_SENSORS,
     NUMBER_ENTITIES,
     SCHEDULE_CIRCUITS,
+    SCHEDULE_CIRCUITS_P330_7,
+    SCHEDULE_DAYS,
+    SCHEDULE_GROUPS_P330_7,
+    SCHEDULE_TIME_ENTITIES_P330_7,
     SENSORS_SETTINGS,
     SENSORS_STATUS,
     SENSORS_TEMPERATURE,
@@ -87,6 +91,12 @@ class Application:
     #: Empty by default: only the profiles whose schedule block has been read
     #: back expose one.
     schedules: tuple[tuple[str, int], ...] = ()
+    #: Device group of each circuit's weekly program, by circuit number. A circuit
+    #: that is not listed keeps its program on the Configuration device.
+    schedule_groups: dict[int, str] = field(default_factory=dict)
+    #: The weekdays in the order of the controller's registers. The Danfoss
+    #: communication description starts the week on Monday at x110.
+    schedule_days: tuple[str, ...] = SCHEDULE_DAYS
 
     @property
     def sensor_groups(self) -> tuple[tuple[str, list[dict[str, Any]], int], ...]:
@@ -560,6 +570,11 @@ APPLICATION_P330_7_PROFILE: Final = Application(
         ("M2 Movement", "valve_m2_opening", "valve_m2_closing", GROUP_CIRCUIT_1),
         ("M3 Movement", "valve_m3_opening", "valve_m3_closing", GROUP_CIRCUIT_2),
     ),
+    # Heating circuit 1 at 3110 ff. and heating circuit 2 at 3210 ff., as listed by
+    # the controller's own interface (parameters 3120/3121 ... 3270/3271).
+    schedule_times=SCHEDULE_TIME_ENTITIES_P330_7,
+    schedules=SCHEDULE_CIRCUITS_P330_7,
+    schedule_groups=SCHEDULE_GROUPS_P330_7,
     expected_app_key=330,
     expected_subtype=7,
 )

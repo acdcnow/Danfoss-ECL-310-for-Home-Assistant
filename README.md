@@ -44,7 +44,7 @@ unit is not part of the setup form.
 | Application | Circuits | Entities |
 | --- | --- | --- |
 | **A247.1** | One heating circuit and one DHW circuit | 69 register sensors, 14 weekly-program sensors, 3 valve movement sensors, 56 number entities, 12 switch entities, 84 weekly-program time entities, 3 polling interval entities |
-| **P330.7** | A master circuit with two heating circuits, no DHW | 91 sensors, 3 valve movement sensors, 4 number entities, 2 select entities, 3 polling interval entities |
+| **P330.7** | A master circuit with two heating circuits, no DHW | 91 sensors, 14 weekly-program sensors, 3 valve movement sensors, 4 number entities, 2 select entities, 84 weekly-program time entities, 3 polling interval entities |
 
 A247.1 is the default. An entry created before the application became selectable carries no
 application value and is treated as A247.1, so existing installs need no migration and keep their
@@ -141,7 +141,7 @@ own device.
   writable setpoint. A247.1 also reads the DHW demand offset.
 - **Heat curve.** The six curve points and the slope, for A247.1 and for both P330.7 heating
   circuits.
-- **Weekly program (A247.1).** Seven sensors per circuit, one per weekday, that show the comfort
+- **Weekly program (A247.1 and P330.7).** Seven sensors per circuit, one per weekday, that show the comfort
   periods programmed for that day as a time range (`06:00-20:00`), `off` when the day has none, and
   every period again in the `period_1` to `period_3` attributes. The periods themselves are editable,
   see [Editing the weekly program](#editing-the-weekly-program). Reading the schedule needs the
@@ -225,6 +225,20 @@ every start and every stop in a register of its own, and each of those registers
 | Heating, Monday, period 1 stop | `time.configuration_schedule_heating_monday_p1_stop` |
 | Heating, Monday, periods 2 and 3 | `..._p2_start`, `..._p2_stop`, `..._p3_start`, `..._p3_stop` |
 | DHW, Monday, period 1 start | `time.configuration_schedule_dhw_monday_p1_start` |
+
+On **P330.7** the two heating circuits each keep their program on their own device, so the entity
+ID carries the device name instead of a circuit label, for example
+`time.heating_circuit_1_schedule_monday_p1_start` and `time.heating_circuit_2_schedule_monday_p1_start`.
+The programs sit at parameters 3110 ff. (heating circuit 1) and 3210 ff. (heating circuit 2); the
+`circuit` field of `import_weekly_program` is 1 or 2 for those.
+
+The weekday order of the registers follows the Danfoss communication description, which starts the
+week on Monday at 3110 (3120 is Tuesday, 3170 Sunday). On one P330.7 the controller's web interface
+labels the same cells with parameter numbers one weekday higher (Monday shown as 3120/3121), but the
+day names agree: changing the cell the interface calls Monday changed `Schedule: Monday` in Home
+Assistant. The interface's parameter numbers are therefore off by one day; go by the day names. If
+your controller turns out to start the week on another day, set `schedule_days` of the P330.7 profile
+in `applications.py`.
 
 The pattern is `time.configuration_schedule_<circuit>_<day>_p<period>_<start|stop>`, with `<circuit>`
 either `heating` or `dhw`, `<day>` a weekday in lower case and `<period>` 1 to 3. The
@@ -395,7 +409,7 @@ registers into one Modbus request, up to 100 registers per block:
 | Status | 30 s | Modes, pumps, valves and the setpoints that are tuned against the flow temperature |
 | Temperature | 60 s | Sensor readings and temperature limits |
 | Settings | 600 s | Static configuration, system information and the rarely changed settings |
-| Schedule | 900 s | The weekly program of A247.1, when the controller answers it |
+| Schedule | 900 s | The weekly program of A247.1 and P330.7, when the controller answers it |
 
 A fourth, fixed-interval coordinator reads the weekly program: it lives in a register block Danfoss
 describes in the menus but not in the parameter list, so it is polled on its own and a controller that

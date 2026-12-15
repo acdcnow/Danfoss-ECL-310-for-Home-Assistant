@@ -15,9 +15,9 @@ import_weekly_program:
       selector:
         select:
           options:
-            - label: Heating (circuit 1)
+            - label: Heating (circuit 1; heating circuit 1 on P330.7)
               value: "1"
-            - label: DHW (circuit 2)
+            - label: DHW (circuit 2; heating circuit 2 on P330.7)
               value: "2"
     dry_run:
       required: false
