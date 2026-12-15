@@ -22,9 +22,9 @@ written back from Home Assistant, and the weekday order is not confirmed on the 
 ### Changed
 
 - The weekday order of a weekly program is a property of the application profile
-  (`schedule_days`). It stays Monday first, as the Danfoss communication description lists it; the
-  P330.7 interface labels the same registers one day later, which is still to be confirmed on the
-  controller.
+  (`schedule_days`). It stays Monday first, as the Danfoss communication description lists it. The
+  P330.7 web interface prints parameter numbers one weekday higher (Monday as 3120), but its day
+  names agree with these: changing its Monday cell changed Monday here.
 
 ## [1.4.0-beta.7] - 2026-12-07
 

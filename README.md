@@ -233,11 +233,12 @@ The programs sit at parameters 3110 ff. (heating circuit 1) and 3210 ff. (heatin
 `circuit` field of `import_weekly_program` is 1 or 2 for those.
 
 The weekday order of the registers follows the Danfoss communication description, which starts the
-week on Monday at 3110 (3120 is Tuesday, 3170 Sunday). The controller's web interface on one P330.7
-shows the same registers one day later (Monday at 3120). Check which one your controller follows
-before you rely on the day names: change one day's start and see on the controller itself which day
-changes. If the interface is right, set `schedule_days` of the P330.7 profile in `applications.py`
-to start with Sunday.
+week on Monday at 3110 (3120 is Tuesday, 3170 Sunday). On one P330.7 the controller's web interface
+labels the same cells with parameter numbers one weekday higher (Monday shown as 3120/3121), but the
+day names agree: changing the cell the interface calls Monday changed `Schedule: Monday` in Home
+Assistant. The interface's parameter numbers are therefore off by one day; go by the day names. If
+your controller turns out to start the week on another day, set `schedule_days` of the P330.7 profile
+in `applications.py`.
 
 The pattern is `time.configuration_schedule_<circuit>_<day>_p<period>_<start|stop>`, with `<circuit>`
 either `heating` or `dhw`, `<day>` a weekday in lower case and `<period>` 1 to 3. The
