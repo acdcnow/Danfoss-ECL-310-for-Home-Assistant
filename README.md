@@ -44,7 +44,7 @@ unit is not part of the setup form.
 | Application | Circuits | Entities |
 | --- | --- | --- |
 | **A247.1** | One heating circuit and one DHW circuit | 69 register sensors, 14 weekly-program sensors, 3 valve movement sensors, 56 number entities, 12 switch entities, 84 weekly-program time entities, 3 polling interval entities |
-| **P330.7** | A master circuit with two heating circuits, no DHW | 91 sensors, 14 weekly-program sensors, 3 valve movement sensors, 4 number entities, 2 select entities, 168 weekly-program time entities, 3 polling interval entities |
+| **P330.7** | A master circuit with two heating circuits, no DHW | 91 sensors, 14 weekly-program sensors, 3 valve movement sensors, 4 number entities, 2 select entities, 84 weekly-program time entities, 3 polling interval entities |
 
 A247.1 is the default. An entry created before the application became selectable carries no
 application value and is treated as A247.1, so existing installs need no migration and keep their
