@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.4.0-beta.8] - 2026-12-15
+
+Pre-release. The weekly program of P330.7 was read from the controller's interface but not yet
+written back from Home Assistant, and the weekday order is not confirmed on the controller.
+
 ### Added
 
 - **Weekly program on P330.7.** Both heating circuits get the seven day sensors and the 42 editable
