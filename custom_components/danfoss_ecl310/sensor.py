@@ -13,8 +13,8 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from . import DanfossCoordinator, DanfossRuntimeData
 from .const import (
     GROUP_CONFIGURATION,
-    SCHEDULE_DAYS,
     device_group_for_sensor,
+    schedule_entity_name,
     schedule_period_keys,
 )
 from .weekly import describe
@@ -46,7 +46,7 @@ async def async_setup_entry(
         entities.extend(
             DanfossScheduleSensor(runtime.schedule, label, circuit, day, entry)
             for label, circuit in runtime.application.schedules
-            for day in range(len(SCHEDULE_DAYS))
+            for day in range(len(runtime.application.schedule_days))
         )
 
     async_add_entities(entities)
@@ -133,9 +133,14 @@ class DanfossScheduleSensor(CoordinatorEntity[DanfossCoordinator], SensorEntity)
 
         self._keys = schedule_period_keys(circuit, day)
 
-        self._attr_name = f"Schedule: {label} {SCHEDULE_DAYS[day]}"
+        application = runtime.application
+        self._attr_name = schedule_entity_name(
+            "Schedule:", label, application.schedule_days[day]
+        )
         self._attr_unique_id = f"{entry.entry_id}_sched_c{circuit}_d{day}"
-        self._attr_device_info = runtime.device_info[GROUP_CONFIGURATION]
+        self._attr_device_info = runtime.device_info[
+            application.schedule_groups.get(circuit, GROUP_CONFIGURATION)
+        ]
 
     def _periods(self) -> list[str] | None:
         """Return one entry per period, ``off`` where none is programmed."""

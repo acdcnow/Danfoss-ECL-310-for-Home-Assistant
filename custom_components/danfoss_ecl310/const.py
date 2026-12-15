@@ -553,6 +553,15 @@ SCHEDULE_CIRCUITS: Final[tuple[tuple[str, int], ...]] = (
     ("DHW", 2),
 )
 
+#: P330.7 has two heating circuits and no hot water circuit. Their programs sit at
+#: 3110 ff. (heating circuit 1) and 3210 ff. (heating circuit 2), the same block
+#: layout as above. Each circuit has a device of its own, whose name already
+#: says which circuit it is, so the entity names carry no label.
+SCHEDULE_CIRCUITS_P330_7: Final[tuple[tuple[str, int], ...]] = (
+    ("", 1),
+    ("", 2),
+)
+
 
 def schedule_register(circuit: int, day: int, period: int, *, stop: bool) -> int:
     """Return the register holding one boundary of the weekly program.
@@ -591,7 +600,16 @@ def _schedule_key(circuit: int, day: int, period: int, part: str) -> str:
     return f"sched_c{circuit}_d{day}_p{period}_{part}"
 
 
-def _schedule_time_entities() -> list[dict[str, Any]]:
+def schedule_entity_name(*parts: str) -> str:
+    """Join the parts of a schedule entity name, leaving out the empty ones."""
+    return " ".join(part for part in parts if part)
+
+
+def _schedule_time_entities(
+    circuits: tuple[tuple[str, int], ...] = SCHEDULE_CIRCUITS,
+    days: tuple[str, ...] = SCHEDULE_DAYS,
+    groups: Mapping[int, str] | None = None,
+) -> list[dict[str, Any]]:
     """Return one entry per start and stop of the weekly program.
 
     Each boundary is a register of its own, so each becomes a time entity: six
@@ -599,22 +617,24 @@ def _schedule_time_entities() -> list[dict[str, Any]]:
     as the one-line summary of that row.
     """
     entities: list[dict[str, Any]] = []
-    for label, circuit in SCHEDULE_CIRCUITS:
-        for day, day_label in enumerate(SCHEDULE_DAYS):
+    for label, circuit in circuits:
+        for day, day_label in enumerate(days):
             for period in range(1, SCHEDULE_PERIODS + 1):
                 start = schedule_register(circuit, day, period, stop=False)
                 for part, address in (("start", start), ("stop", start + 1)):
                     entities.append(
                         {
                             "key": _schedule_key(circuit, day, period, part),
-                            "name": f"Schedule: {label} {day_label} P{period} {part.title()}",
+                            "name": schedule_entity_name(
+                                "Schedule:", label, day_label, f"P{period}", part.title()
+                            ),
                             "address": address,
                             "circuit": circuit,
                             "day": day,
                             "period": period,
                             "part": part,
                             "coordinator": "schedule",
-                            "device_group": GROUP_CONFIGURATION,
+                            "device_group": (groups or {}).get(circuit, GROUP_CONFIGURATION),
                         }
                     )
     return entities
@@ -622,4 +642,13 @@ def _schedule_time_entities() -> list[dict[str, Any]]:
 
 #: The boundaries of the weekly program as editable time entities.
 SCHEDULE_TIME_ENTITIES: Final[list[dict[str, Any]]] = _schedule_time_entities()
+
+#: The same for P330.7: both heating circuits, each on the device of its circuit.
+SCHEDULE_GROUPS_P330_7: Final[dict[int, str]] = {
+    1: GROUP_CIRCUIT_1,
+    2: GROUP_CIRCUIT_2,
+}
+SCHEDULE_TIME_ENTITIES_P330_7: Final[list[dict[str, Any]]] = _schedule_time_entities(
+    SCHEDULE_CIRCUITS_P330_7, groups=SCHEDULE_GROUPS_P330_7
+)
 

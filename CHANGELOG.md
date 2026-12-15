@@ -6,6 +6,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- **Weekly program on P330.7.** Both heating circuits get the seven day sensors and the 42 editable
+  time cells each, on the device of their circuit, and `danfoss_ecl310.import_weekly_program` accepts
+  circuit 1 or 2 for them. The registers are the ones of A247.1: heating circuit 1 starts at 3110 and
+  heating circuit 2 at 3210, which the controller's interface confirms (parameters 3120/3121 to
+  3170/3171, and 3220/3221 to 3270/3271).
+
+### Changed
+
+- The weekday order of a weekly program is a property of the application profile
+  (`schedule_days`). It stays Monday first, as the Danfoss communication description lists it; the
+  P330.7 interface labels the same registers one day later, which is still to be confirmed on the
+  controller.
+
 ## [1.4.0-beta.7] - 2026-12-07
 
 A documentation release for the weekly program, with one fix in the import service.
