@@ -8,6 +8,7 @@ circuits with M-Bus meters). Needs the `danfoss_ecl310` integration with applica
 | File | Purpose |
 |---|---|
 | `ecl310-p330-7-dashboard.yaml` | The dashboard, two views: **ECL 310** (circuits and meters; with the expert switch also heating curves, parameters, system) and **Hydraulik** (live hydraulic diagram) |
+| `ecl310-p330-7-weekly-program.yaml` | The weekly program of both heating circuits (integration 1.4.0-beta.8 or newer): per circuit an overview of the seven days and one card per weekday with the six editable time cells, plus buttons for `danfoss_ecl310.import_weekly_program` (check and write, circuits 1 and 2). Install it like the dashboard below; it needs no helpers or extra cards |
 | `ecl310-p330-7-helpers.yaml` | `input_boolean.expert_mode` (Standard/Expert switch) and two template sensors (actual - target flow) for the Hydraulik view. If you already use `dashboards/ecl310-helpers.yaml`, remove the `input_boolean` block - both dashboards share the switch |
 
 ## Install
