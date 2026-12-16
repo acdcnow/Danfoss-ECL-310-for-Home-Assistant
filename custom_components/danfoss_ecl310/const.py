@@ -74,6 +74,7 @@ CONF_APPLICATION: Final = "application"
 
 APPLICATION_A247_1: Final = "a247_1"
 APPLICATION_P330_7: Final = "p330_7"
+APPLICATION_A230_1: Final = "a230_1"
 DEFAULT_APPLICATION: Final = APPLICATION_A247_1
 
 #: Holding registers that identify the application key loaded on the controller

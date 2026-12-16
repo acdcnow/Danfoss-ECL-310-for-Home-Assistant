@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- **A230.1 profile** for a single weather-compensated heating circuit without DHW. The room setpoints
+  and the heat curve are writable; everything else, including the weekly programs, is read-only.
+
 ## [1.4.0-beta.8] - 2026-12-15
 
 Pre-release. The weekly program of P330.7 was read from the controller's interface but not yet
