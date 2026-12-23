@@ -1,7 +1,7 @@
 # Danfoss ECL 310
 
 Monitor and control a **Danfoss ECL 310** district heating controller over **Modbus TCP**, with the
-applications **A247.1** (default) and **P330.7**.
+applications **A247.1** (default), **P330.7** and **A230.1**.
 
 Reads temperatures, pump and valve states and operating modes, and writes the heating curve and
 setpoints back to the controller.
