@@ -3,7 +3,7 @@
 <!-- ha-marketplace:exclude-start -->
 [![Open this repository in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=acdcnow&repository=Danfoss-ECL-310-for-Home-Assistant&category=integration)
 [![Maintainer](https://img.shields.io/badge/maintainer-acdcnow-blue)](https://github.com/acdcnow)
-[![Version](https://img.shields.io/badge/version-1.4.0--beta.7-orange)]()
+[![Version](https://img.shields.io/badge/version-1.5.0-orange)]()
 <!-- ha-marketplace:exclude-end -->
 
 ![Danfoss ECL 310](custom_components/danfoss_ecl310/brand/logo.png)
@@ -250,13 +250,16 @@ either `heating` or `dhw`, `<day>` a weekday in lower case and `<period>` 1 to 3
 `configuration_` prefix is the device name, which Home Assistant puts in front of every entity ID; if
 you renamed the device, see [Device layout](#device-layout).
 
-All 84 cells live on the **Configuration** device. The day sensor next to them
+On A247.1 all 84 cells live on the **Configuration** device; the day sensor next to them
 (`sensor.configuration_schedule_heating_monday`) stays as the one-line summary of the row and carries
-`period_1` to `period_3` in its attributes.
+`period_1` to `period_3` in its attributes. On P330.7 each circuit's 42 cells and its day sensors
+live on that circuit's device, for example `time.heating_circuit_1_schedule_monday_p1_start` and
+`sensor.heating_circuit_1_schedule_monday`.
 
 #### Fill the table cell by cell
 
-1. Open **Settings** > **Devices & Services** > **Danfoss ECL 310** > **Configuration**.
+1. Open **Settings** > **Devices & Services** > **Danfoss ECL 310** > **Configuration** (on P330.7
+   the **Heating Circuit 1** or **Heating Circuit 2** device).
 2. Open a cell, for example *Schedule: Heating Monday P1 Stop*, and enter a time.
 3. The value is written at once and the block is read back, so the field shows what the controller
    took. The Monday sensor turns from `off` into `06:00-20:00` in the same moment.
@@ -388,10 +391,10 @@ so related values are not all on one page.
 | **Sensors** (A247.1) | Temperatures, modes, valve movement and limits |
 | **Pumps** (A247.1) | Pumps P1 to P3 and their manual modes |
 | **Master Circuit** (P330.7) | S3/S5, pump P1, valve M1 and the master limits |
-| **Heating Circuit 1 / 2** (P330.7) | Flow and return sensors, pump, valve, mode select, setpoints, heat curve and limits |
+| **Heating Circuit 1 / 2** (P330.7) | Flow and return sensors, pump, valve, mode select, setpoints, heat curve, limits and their weekly program (day sensors and 42 editable time cells) |
 | **Meters** (P330.7) | M-Bus meters 1 and 2 |
 | **Controls**, **Sensors**, **Pumps** (A230.1) | Setpoints and heat curve; temperatures, mode and valve M1; pump P1 and relay P2 |
-| **Configuration** | The polling interval entities, the weekly program (sensors and the 84 editable time cells) and the controller-wide switches |
+| **Configuration** | The polling interval entities, the A247.1 weekly program (sensors and the 84 editable time cells), the A230.1 weekly programs and the controller-wide switches |
 | **Diagnostics** | Limits, setpoint read-backs and system information |
 
 Disabling the controller disables its child devices with it.
@@ -407,8 +410,11 @@ The integration does not open a socket of its own. It asks Home Assistant's Modb
 unit on the controller (`async_get_unit`), so other Modbus integrations can share the same connection
 and every request uses unit 254.
 
-Three coordinators poll the controller at different intervals and each poll batches neighbouring
-registers into one Modbus request, up to 100 registers per block:
+Three coordinators poll the controller at adjustable intervals and each poll batches neighbouring
+registers into one Modbus request, up to 100 registers per block. A fourth, fixed-interval
+coordinator reads the weekly program: it lives in a register block Danfoss describes in the menus
+but not in the parameter list, so it is polled on its own and a controller that does not answer it
+cannot affect any other entity.
 
 | Coordinator | Default interval | Content |
 | --- | --- | --- |
@@ -416,10 +422,6 @@ registers into one Modbus request, up to 100 registers per block:
 | Temperature | 60 s | Sensor readings and temperature limits |
 | Settings | 600 s | Static configuration, system information and the rarely changed settings |
 | Schedule | 900 s | The weekly program of A247.1 and P330.7, when the controller answers it |
-
-A fourth, fixed-interval coordinator reads the weekly program: it lives in a register block Danfoss
-describes in the menus but not in the parameter list, so it is polled on its own and a controller that
-does not answer it cannot affect any other entity.
 
 The intervals can be changed at runtime through the `Interval: Status`, `Interval: Temperature` and
 `Interval: Settings` number entities.
@@ -431,14 +433,15 @@ and once when it recovers, instead of an error, so a controller that is switched
 does not fill the log. A register reference can span two consecutive registers, high word first,
 which is used for the P330.7 meters and serial number.
 
-Both profiles follow the Danfoss addressing rule that a parameter ID *n* is served at the zero-based
+All profiles follow the Danfoss addressing rule that a parameter ID *n* is served at the zero-based
 register *n - 1*.
 
 ## Dashboards
 
 Two ready-made Lovelace dashboards ship with the repository. Both use built-in cards only; the only
 additional card is [plotly-graph-card](https://github.com/dbuezas/lovelace-plotly-graph-card) for the
-heating-curve graphs.
+heating-curve graphs. The standard dashboard and the weekly-program table use A247.1 entity ids; the
+P330.7 dashboard uses its own. There is no ready-made dashboard for A230.1 yet.
 
 | Dashboard | For | Files |
 | --- | --- | --- |
@@ -570,20 +573,24 @@ Home Assistant version, the integration version and relevant debug logs.
 
 ## Release notes
 
-The current release is **1.4.0-beta.7**, published as a pre-release. It documents the weekly program
-from end to end - how the 84 cells are addressed, how to fill one, the dashboard card, the conventions
-for unused periods and midnight, and the Schedule helper import with a sample response, an automation
-and the cases it refuses - and re-reads the block after a failed import, so the table never shows the
-values from before it.
+The current release is **1.5.0**, the full release of the 1.4.0 series and the first stable release
+since 1.3.4. It completes the A247.1 register map and adds the switch platform, makes the weekly
+program editable on A247.1 and on both heating circuits of P330.7, and adds the **A230.1** profile
+for a single weather-compensated heating circuit without DHW.
 
-The previous release, **1.4.0-beta.6**, made the weekly program editable: 42 time entities per
-circuit turn the seven day sensors into a table of three comfort periods that is edited cell by cell,
-and the service `danfoss_ecl310.import_weekly_program` copies the timetable of a Schedule helper into
-a circuit in one step, with `dashboards/ecl310-weekly-program.yaml` laying the cells out as a table.
-Before that, **1.4.0-beta.5** closed the remaining gaps in the A247.1 register map: the optimisation
-block, pump and actuator protection, the extended return temperature limit, the DHW charging window,
-circulation and valve control loop, the heat curve Y limits, the summer and winter filters, the power
-failure duration and twelve OFF/ON parameters that are new switch entities.
+- **Weekly program.** Seven day sensors per circuit show the programmed comfort periods as a time
+  range; 42 time entities per circuit make the three comfort periods editable cell by cell, and
+  `danfoss_ecl310.import_weekly_program` copies the timetable of a Home Assistant Schedule helper
+  into a circuit in one step. `dashboards/ecl310-weekly-program.yaml` lays the 84 cells out as a
+  table. Both heating circuits of P330.7 expose their weekly program as well, on the device of
+  their circuit.
+- **A230.1.** Room setpoints and the heat curve are writable; everything else, including the weekly
+  programs, is read-only. The weekly programs are shown by the day sensors only.
+- **Switch platform and register map.** Twelve A247.1 parameters the controller stores as OFF or ON
+  are switch entities, and the remaining settings of the Danfoss application guide - optimisation,
+  pump and actuator protection, the extended return temperature limit, heat curve limits, summer
+  and winter filters, DHW charging window and valve loop, summer/winter changeover and the
+  antibacterial function - are exposed.
 
 Existing entity ids, unique ids and register addresses do not change. The complete history is in
 [CHANGELOG.md](CHANGELOG.md); published releases are on the

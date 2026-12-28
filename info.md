@@ -17,17 +17,21 @@ setpoints back to the controller.
   talk to the same controller.
 - **Entities on child devices.** The controller itself carries the identity; Controls, DHW Circuit,
   Sensors, Pumps, Configuration and Diagnostics each hold their own values, so entities are not all
-  piled onto one page. P330.7 entries get a device per circuit and one for the M-Bus meters.
+  piled onto one page. P330.7 entries get a device per circuit and one for the M-Bus meters; A230.1
+  entries use Controls, Sensors, Pumps, Configuration and Diagnostics.
 - **Setpoint control** for comfort and setback temperatures, the heat curve and, on A247.1, the
   optimisation, the pump and valve protection, the return temperature limit, the demand offsets, the
   frost protection, the DHW charging settings and valve loop, the summer/winter changeover and the DHW
   antibacterial function, written straight to the controller.
+- **A230.1 profile** for a single weather-compensated heating circuit without DHW: the room setpoints
+  and the heat curve are writable, everything else, including the weekly programs, is read-only.
 - **Switches** for the twelve A247.1 parameters the controller stores as OFF or ON, such as the
   blocking protection, the optimised stop and the circulation control.
-- **Weekly program** on A247.1: one sensor per weekday and circuit shows the programmed comfort periods
-  (`06:00-20:00`), and 42 time entities per circuit make the three comfort periods editable cell by
-  cell. The service `danfoss_ecl310.import_weekly_program` copies the timetable of a Home Assistant
-  Schedule helper into a circuit in one step.
+- **Weekly program** on A247.1 and P330.7: one sensor per weekday and circuit shows the programmed
+  comfort periods (`06:00-20:00`), and 42 time entities per circuit make the three comfort periods
+  editable cell by cell. The service `danfoss_ecl310.import_weekly_program` copies the timetable of a
+  Home Assistant Schedule helper into a circuit in one step. On A230.1 the programs are read-only
+  and shown by the day sensors only.
 - **Clear error reporting.** A rejected write raises a visible error, and a controller that stops
   answering marks its entities unavailable and logs one info line instead of an error.
 - **Localized** into English, German, French, Italian and Spanish.

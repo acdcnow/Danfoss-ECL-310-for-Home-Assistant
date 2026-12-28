@@ -6,10 +6,77 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-28
+
+The full release of the 1.4.0 series and the first stable release since 1.3.4. It completes the
+A247.1 register map, adds the switch platform, makes the weekly program editable on A247.1 and on
+both heating circuits of P330.7, and adds the **A230.1** application profile, which reads its weekly
+program through the day sensors. The detailed entries of the pre-release series are kept below.
+
 ### Added
 
 - **A230.1 profile** for a single weather-compensated heating circuit without DHW. The room setpoints
   and the heat curve are writable; everything else, including the weekly programs, is read-only.
+- **Weekly program on P330.7.** Both heating circuits get the seven day sensors and the 42 editable
+  time cells each, on the device of their circuit, and `danfoss_ecl310.import_weekly_program` accepts
+  circuit 1 or 2 for them. The registers are the ones of A247.1: heating circuit 1 starts at 3110 and
+  heating circuit 2 at 3210, which the controller's interface confirms (parameters 3120/3121 to
+  3170/3171, and 3220/3221 to 3270/3271).
+- **Editable weekly program on A247.1.** Seven day sensors show the comfort periods of each circuit
+  as a time range; 42 time entities per circuit make the three periods editable cell by cell, and
+  `danfoss_ecl310.import_weekly_program` copies the timetable of a Home Assistant Schedule helper
+  into a circuit in one step. `dashboards/ecl310-weekly-program.yaml` lays the 84 cells out as a
+  table.
+- **Switch platform.** Twelve A247.1 parameters the controller stores as OFF or ON, such as the
+  blocking protection of pump and valve, the optimised stop, pump off and the circulation control,
+  are switch entities.
+- **Completed A247.1 register map.** Optimisation, pump and actuator protection, the extended
+  return temperature limit, heat curve limits and parallel operation, summer and winter filters, the
+  summer/winter changeover, DHW charging window, circulation, valve control loop and the
+  antibacterial function, the demand offsets and the power failure duration.
+
+### Changed
+
+- The weekday order of a weekly program is a property of the application profile
+  (`schedule_days`). It stays Monday first, as the Danfoss communication description lists it. The
+  P330.7 web interface prints parameter numbers one weekday higher (Monday as 3120), but its day
+  names agree with these: changing its Monday cell changed Monday here.
+- **DHW settings have a device of their own.** Every DHW parameter now lives on the new **DHW
+  Circuit** device instead of sharing **Controls** with the heating circuit. Entity ids and unique
+  ids are unaffected; an existing entity moves to the new device.
+- **Rarely changed settings moved to the settings group.** They were polled every 30 s with the
+  status registers, which the additions would have made a long cycle. The fourteen setpoints that
+  are tuned while watching the flow temperature stay on the 30 s cycle, and the status group now
+  reads fewer blocks than before.
+
+### Fixed
+
+- `danfoss_ecl310.import_weekly_program` re-reads the weekly program after a failed write, so the
+  table shows what the controller actually holds instead of the values from before the import.
+- **A247.1 labels, ranges and decoding.** Registers `11181`/`11182` are the max./min. room
+  temperature influence, not return limits; the comfort and setback setpoints use the 5-40 °C room
+  range the controller accepts, and the pump frost protection and pump start temperatures use the
+  ranges of the Danfoss application guide VI.LG.S6.03.
+- **Negative setpoints were read as large positive values.** The writable setpoints are polled as
+  signed registers now, so a pump frost protection of -5 °C reads as -5 rather than 65531.
+
+### Pre-releases
+
+* `1.4.0-beta.1` (2026-12-06) - DHW demand offset, README rewrite.
+* `1.4.0-beta.2` - A247.1 register map extended, writable DHW charging settings, room-influence and
+  setpoint fixes.
+* `1.4.0-beta.3` - demand offset of the heating circuit, ranges and labels checked against
+  VI.LG.S6.03.
+* `1.4.0-beta.4` - summer/winter changeover, DHW antibacterial function, weekly program as day
+  sensors.
+* `1.4.0-beta.5` - switch platform, optimisation, pump and actuator protection, return limit, heat
+  curve limits, filters, DHW valve loop.
+* `1.4.0-beta.6` (2026-12-06) - editable weekly program: time platform, import service,
+  weekly-program dashboard.
+* `1.4.0-beta.7` (2026-12-07) - import re-reads the program after a failed write, documentation for
+  the weekly program.
+* `1.4.0-beta.8` (2026-12-15) - weekly program on both P330.7 heating circuits, weekday order as a
+  profile property.
 
 ## [1.4.0-beta.8] - 2026-12-15
 

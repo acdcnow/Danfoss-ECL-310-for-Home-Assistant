@@ -31,3 +31,8 @@ all curve points, limits, influences and manual modes per circuit, and the syste
 - **Hydraulik**: pipes coloured by pump state (red flow, blue return, grey when the pump is off), valve
   arrows while a valve moves, pumps, temperatures, meters. The actual flow turns orange when it is more
   than 5 K off target.
+
+The weekly program of P330.7 is not part of this dashboard. It lives on the **Heating Circuit 1** and
+**Heating Circuit 2** devices as `time.heating_circuit_1_schedule_*` and
+`time.heating_circuit_2_schedule_*` (42 cells each) and can be added with an entities card there; the
+weekly-program table in `dashboards/ecl310-weekly-program.yaml` is built for the A247.1 entity ids.

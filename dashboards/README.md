@@ -1,7 +1,9 @@
 # Dashboard
 
 A ready-to-use Lovelace dashboard for the `danfoss_ecl310` integration, built for the **sections**
-view (Home Assistant 2026.11 or newer, which the integration requires anyway).
+view (Home Assistant 2026.11 or newer, which the integration requires anyway). The dashboard and the
+weekly-program table in this folder are made for **application A247.1**; P330.7 has its own
+dashboard in [p330-7/](p330-7/README.md), and there is no dashboard for **A230.1** yet.
 
 Two views in one file, switched with a helper:
 
