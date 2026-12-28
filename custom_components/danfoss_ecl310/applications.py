@@ -25,11 +25,13 @@ from homeassistant.const import (
     UnitOfEnergy,
     UnitOfPower,
     UnitOfTemperature,
+    UnitOfTime,
     UnitOfVolume,
     UnitOfVolumeFlowRate,
 )
 
 from .const import (
+    APPLICATION_A230_1,
     APPLICATION_A247_1,
     APPLICATION_P330_7,
     DEFAULT_INTERVAL_SETTINGS,
@@ -580,8 +582,126 @@ APPLICATION_P330_7_PROFILE: Final = Application(
 )
 
 
+# --- A230.1 ---------------------------------------------------------------------
+# One weather-compensated heating circuit (pump P1, valve M1, sensors S1/S3/S5)
+# and no domestic hot water circuit. Relay P2 is not a circuit pump: it follows
+# Schedule 2 of the common controller settings.
+#
+# Registers follow the parameter table of the Danfoss A230 operating guide
+# (AQ163786479450, section 7.8, subtype 1) and were read back from a controller.
+# They mean the same as on A247.1, so those descriptions and keys are reused.
+
+
+def _a247_1(
+    configs: list[dict[str, Any]], *keys: str, **changes: Any
+) -> list[dict[str, Any]]:
+    """Take over A247.1 descriptions by key, in the order given."""
+    by_key = {config["key"]: config for config in configs}
+    return [{**by_key[key], **changes} for key in keys]
+
+
+_A230_1_STATUS: Final[list[dict[str, Any]]] = [
+    *_a247_1(SENSORS_STATUS, "mode_heating", "circuit_1_state", "pump_1"),
+    *_a247_1(SENSORS_STATUS, "pump_2", name="Mode: Relay P2 (Schedule 2)", icon="mdi:electric-switch"),
+    *_a247_1(SENSORS_STATUS, "valve_m1_opening", "valve_m1_closing", "manual_valve_m1", "manual_pump_1"),
+    *_a247_1(SENSORS_STATUS, "manual_pump_2", name="Mode: Manual Relay P2"),
+]
+
+_A230_1_TEMPERATURE: Final[list[dict[str, Any]]] = [
+    *_a247_1(
+        SENSORS_TEMPERATURE,
+        "temp_s1_outdoor",
+        "temp_s3_flow",
+        "temp_s5",
+        "flow_target_calc",
+        "temp_outdoor_acc",
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+    # Optional sensors, off by default: an unconnected input reads 192.00 °C.
+    _temperature("temp_s2_room", "Temp: Room (S2)", 10201, enabled_default=False),
+    _temperature("temp_s4_supply", "Temp: Supply (S4)", 10203, enabled_default=False),
+    _temperature("temp_eca_a", "Temp: Room (ECA A)", 10212, enabled_default=False, icon="mdi:remote"),
+    # Hundredths: raw 5190 where the return limit curve gives 51.90 °C.
+    _temperature("temp_return_limit_active", "Temp: Return Limit (Active)", 11254, icon="mdi:thermometer-chevron-down"),
+    *_a247_1(SENSORS_TEMPERATURE, "return_limit_day", "return_limit_night", "summer_cutout"),
+]
+
+_A230_1_SETTINGS: Final[list[dict[str, Any]]] = [
+    *_a247_1(
+        SENSORS_SETTINGS,
+        "limit_outdoor_min",
+        "limit_outdoor_max",
+        "limit_flow_min",
+        "limit_flow_max",
+        "target_flow_status",
+        "target_setback_status",
+        "pump_frost_status",
+        "pump_start_status",
+        "limit_return_temp",
+        "limit_return_x1",
+        "limit_return_y1",
+        "limit_return_x2",
+        "limit_return_y2",
+        "limit_return_influence_max",
+        "limit_return_influence_min",
+        "limit_return_adaptation",
+        "auto_saving",
+        "heat_up_boost",
+        "valve_xp",
+        "valve_tn",
+        "valve_runtime",
+        "valve_nz",
+    ),
+    # The A247.1 key ``limit_frost`` is the DHW circuit's 12093; this is 11093.
+    _diagnostic("limit_frost_heating", "Limit: Frost Protection", 11092),
+    # OFF is the value below the minimum: 0 for the ramp, 9 for the building factor.
+    _diagnostic("ramp_status", "Set: Ramp Function (Read)", 11012, unit=UnitOfTime.MINUTES, device_class=None, icon="mdi:chart-timeline-variant"),
+    _diagnostic("building_factor_status", "Set: Building Factor (Read)", 11013, unit=None, device_class=None, icon="mdi:home-thermometer-outline"),
+    _diagnostic("pump_run_on_status", "Set: Pump Run-on (Read)", 11039, unit=UnitOfTime.MINUTES, device_class=None, icon="mdi:pump"),
+    *(config for config in _P330_7_SETTINGS if config["key"].startswith("system_")),
+]
+
+#: The guide gives the slope a range of 0.1 to 4.0. It prints none for the curve
+#: points, so they use its 10 to 150 °C range for the flow temperature limits.
+_A230_1_NUMBERS: Final[list[dict[str, Any]]] = [
+    *_a247_1(NUMBER_ENTITIES, "conf_target_comfort", "conf_target_setback"),
+    *_a247_1(NUMBER_ENTITIES, "heat_curve_slope", max=4.0),
+    *_a247_1(
+        NUMBER_ENTITIES,
+        "heat_curve_m30",
+        "heat_curve_m15",
+        "heat_curve_m05",
+        "heat_curve_00",
+        "heat_curve_p05",
+        "heat_curve_p15",
+        min=10,
+        max=150,
+    ),
+]
+
+APPLICATION_A230_1_PROFILE: Final = Application(
+    key=APPLICATION_A230_1,
+    name="A230.1",
+    sensors_status=_A230_1_STATUS,
+    sensors_temperature=_A230_1_TEMPERATURE,
+    sensors_settings=_A230_1_SETTINGS,
+    numbers=_A230_1_NUMBERS,
+    movement_sensors=(
+        ("M1 Movement", "valve_m1_opening", "valve_m1_closing", GROUP_SENSORS),
+    ),
+    # Day sensors only: writing the weekly program is untested on A230.1.
+    schedules=(("Heating", 1), ("Relay P2", 2)),
+    expected_app_key=230,
+    expected_subtype=1,
+)
+
+
 #: Every selectable application, keyed by the value stored in the config entry.
 APPLICATIONS: Final[dict[str, Application]] = {
     profile.key: profile
-    for profile in (APPLICATION_A247_1_PROFILE, APPLICATION_P330_7_PROFILE)
+    for profile in (
+        APPLICATION_A247_1_PROFILE,
+        APPLICATION_P330_7_PROFILE,
+        APPLICATION_A230_1_PROFILE,
+    )
 }
