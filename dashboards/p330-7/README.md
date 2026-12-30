@@ -8,6 +8,7 @@ circuits with M-Bus meters). Needs the `danfoss_ecl310` integration with applica
 | File | Purpose |
 |---|---|
 | `ecl310-p330-7-dashboard.yaml` | The dashboard, two views: **ECL 310** (circuits and meters; with the expert switch also heating curves, parameters, system) and **Hydraulik** (live hydraulic diagram) |
+| `ecl310-p330-7-weekly-program.yaml` | The weekly program of both heating circuits (integration 1.4.0-beta.8 or newer): per circuit an overview of the seven days and one card per weekday with the six editable time cells, plus buttons for `danfoss_ecl310.import_weekly_program` (check and write, circuits 1 and 2). Install it like the dashboard below; it needs no helpers or extra cards |
 | `ecl310-p330-7-helpers.yaml` | `input_boolean.expert_mode` (Standard/Expert switch) and two template sensors (actual - target flow) for the Hydraulik view. If you already use `dashboards/ecl310-helpers.yaml`, remove the `input_boolean` block - both dashboards share the switch |
 
 ## Install
@@ -32,7 +33,6 @@ all curve points, limits, influences and manual modes per circuit, and the syste
   arrows while a valve moves, pumps, temperatures, meters. The actual flow turns orange when it is more
   than 5 K off target.
 
-The weekly program of P330.7 is not part of this dashboard. It lives on the **Heating Circuit 1** and
-**Heating Circuit 2** devices as `time.heating_circuit_1_schedule_*` and
-`time.heating_circuit_2_schedule_*` (42 cells each) and can be added with an entities card there; the
-weekly-program table in `dashboards/ecl310-weekly-program.yaml` is built for the A247.1 entity ids.
+The weekly program is not part of this dashboard. It has a file of its own,
+`ecl310-p330-7-weekly-program.yaml`: paste it as a separate dashboard, or copy its view into this one.
+Replace the device id and the schedule helpers in its import buttons before using them.

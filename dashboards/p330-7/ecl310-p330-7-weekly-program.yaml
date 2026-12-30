@@ -1,0 +1,374 @@
+# =============================================================================
+#  Danfoss ECL 310 - application P330.7 weekly program (sections view, HA 2026.11)
+# -----------------------------------------------------------------------------
+#  Needs : the danfoss_ecl310 integration (1.4.0-beta.8 or newer) with
+#          application "P330.7". The weekly program of both heating circuits is
+#          editable there: seven days, three comfort periods per day, a start
+#          and a stop for each.
+#  Entity ids assume the device name "ECL 1" (time.ecl_1_heating_circuit_1_...,
+#          sensor.ecl_1_heating_circuit_1_schedule_...). If your controller is
+#          named differently, replace every "ecl_1" with your own slug.
+#  Install: dashboard -> edit -> raw configuration editor -> paste -> save.
+#          Or copy the single view below into an existing dashboard.
+#
+#  Reading the table
+#  -----------------
+#  A period is unused when its start and stop are the same, for example 06:00
+#  and 06:00; the day sensor then says "off". 00:00 as a stop means midnight,
+#  so 00:00-00:00 is a period that runs all day. The controller holds three
+#  periods per day, and a period cannot cross midnight - split it in two.
+#  The day names are those of the controller's own interface (Monday first);
+#  its parameter numbers are printed one weekday higher, go by the names.
+# =============================================================================
+title: "ECL 310 Wochenprogramm"
+views:
+  - type: "sections"
+    path: "wochenprogramm"
+    title: "Wochenprogramm"
+    icon: "mdi:calendar-clock"
+    max_columns: 4
+    dense_section_placement: true
+    sections:
+      # -----------------------------------------------------------------------
+      # Heizkreis 1
+      - type: "grid"
+        column_span: 2
+        cards:
+          - type: "heading"
+            heading_style: "title"
+            heading: "Heizkreis 1"
+            icon: "mdi:radiator"
+          - type: "entities"
+            title: "Übersicht"
+            show_header_toggle: false
+            entities:
+              - entity: "sensor.ecl_1_heating_circuit_1_schedule_monday"
+                name: "Montag"
+              - entity: "sensor.ecl_1_heating_circuit_1_schedule_tuesday"
+                name: "Dienstag"
+              - entity: "sensor.ecl_1_heating_circuit_1_schedule_wednesday"
+                name: "Mittwoch"
+              - entity: "sensor.ecl_1_heating_circuit_1_schedule_thursday"
+                name: "Donnerstag"
+              - entity: "sensor.ecl_1_heating_circuit_1_schedule_friday"
+                name: "Freitag"
+              - entity: "sensor.ecl_1_heating_circuit_1_schedule_saturday"
+                name: "Samstag"
+              - entity: "sensor.ecl_1_heating_circuit_1_schedule_sunday"
+                name: "Sonntag"
+          - type: "entities"
+            title: "Montag"
+            show_header_toggle: false
+            entities:
+              - entity: "time.ecl_1_heating_circuit_1_schedule_monday_p1_start"
+                name: "Zeitraum 1 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_monday_p1_stop"
+                name: "Zeitraum 1 Stopp"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_monday_p2_start"
+                name: "Zeitraum 2 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_monday_p2_stop"
+                name: "Zeitraum 2 Stopp"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_monday_p3_start"
+                name: "Zeitraum 3 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_monday_p3_stop"
+                name: "Zeitraum 3 Stopp"
+          - type: "entities"
+            title: "Dienstag"
+            show_header_toggle: false
+            entities:
+              - entity: "time.ecl_1_heating_circuit_1_schedule_tuesday_p1_start"
+                name: "Zeitraum 1 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_tuesday_p1_stop"
+                name: "Zeitraum 1 Stopp"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_tuesday_p2_start"
+                name: "Zeitraum 2 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_tuesday_p2_stop"
+                name: "Zeitraum 2 Stopp"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_tuesday_p3_start"
+                name: "Zeitraum 3 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_tuesday_p3_stop"
+                name: "Zeitraum 3 Stopp"
+          - type: "entities"
+            title: "Mittwoch"
+            show_header_toggle: false
+            entities:
+              - entity: "time.ecl_1_heating_circuit_1_schedule_wednesday_p1_start"
+                name: "Zeitraum 1 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_wednesday_p1_stop"
+                name: "Zeitraum 1 Stopp"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_wednesday_p2_start"
+                name: "Zeitraum 2 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_wednesday_p2_stop"
+                name: "Zeitraum 2 Stopp"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_wednesday_p3_start"
+                name: "Zeitraum 3 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_wednesday_p3_stop"
+                name: "Zeitraum 3 Stopp"
+          - type: "entities"
+            title: "Donnerstag"
+            show_header_toggle: false
+            entities:
+              - entity: "time.ecl_1_heating_circuit_1_schedule_thursday_p1_start"
+                name: "Zeitraum 1 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_thursday_p1_stop"
+                name: "Zeitraum 1 Stopp"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_thursday_p2_start"
+                name: "Zeitraum 2 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_thursday_p2_stop"
+                name: "Zeitraum 2 Stopp"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_thursday_p3_start"
+                name: "Zeitraum 3 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_thursday_p3_stop"
+                name: "Zeitraum 3 Stopp"
+          - type: "entities"
+            title: "Freitag"
+            show_header_toggle: false
+            entities:
+              - entity: "time.ecl_1_heating_circuit_1_schedule_friday_p1_start"
+                name: "Zeitraum 1 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_friday_p1_stop"
+                name: "Zeitraum 1 Stopp"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_friday_p2_start"
+                name: "Zeitraum 2 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_friday_p2_stop"
+                name: "Zeitraum 2 Stopp"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_friday_p3_start"
+                name: "Zeitraum 3 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_friday_p3_stop"
+                name: "Zeitraum 3 Stopp"
+          - type: "entities"
+            title: "Samstag"
+            show_header_toggle: false
+            entities:
+              - entity: "time.ecl_1_heating_circuit_1_schedule_saturday_p1_start"
+                name: "Zeitraum 1 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_saturday_p1_stop"
+                name: "Zeitraum 1 Stopp"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_saturday_p2_start"
+                name: "Zeitraum 2 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_saturday_p2_stop"
+                name: "Zeitraum 2 Stopp"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_saturday_p3_start"
+                name: "Zeitraum 3 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_saturday_p3_stop"
+                name: "Zeitraum 3 Stopp"
+          - type: "entities"
+            title: "Sonntag"
+            show_header_toggle: false
+            entities:
+              - entity: "time.ecl_1_heating_circuit_1_schedule_sunday_p1_start"
+                name: "Zeitraum 1 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_sunday_p1_stop"
+                name: "Zeitraum 1 Stopp"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_sunday_p2_start"
+                name: "Zeitraum 2 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_sunday_p2_stop"
+                name: "Zeitraum 2 Stopp"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_sunday_p3_start"
+                name: "Zeitraum 3 Start"
+              - entity: "time.ecl_1_heating_circuit_1_schedule_sunday_p3_stop"
+                name: "Zeitraum 3 Stopp"
+      # -----------------------------------------------------------------------
+      # Heizkreis 2
+      - type: "grid"
+        column_span: 2
+        cards:
+          - type: "heading"
+            heading_style: "title"
+            heading: "Heizkreis 2"
+            icon: "mdi:radiator"
+          - type: "entities"
+            title: "Übersicht"
+            show_header_toggle: false
+            entities:
+              - entity: "sensor.ecl_1_heating_circuit_2_schedule_monday"
+                name: "Montag"
+              - entity: "sensor.ecl_1_heating_circuit_2_schedule_tuesday"
+                name: "Dienstag"
+              - entity: "sensor.ecl_1_heating_circuit_2_schedule_wednesday"
+                name: "Mittwoch"
+              - entity: "sensor.ecl_1_heating_circuit_2_schedule_thursday"
+                name: "Donnerstag"
+              - entity: "sensor.ecl_1_heating_circuit_2_schedule_friday"
+                name: "Freitag"
+              - entity: "sensor.ecl_1_heating_circuit_2_schedule_saturday"
+                name: "Samstag"
+              - entity: "sensor.ecl_1_heating_circuit_2_schedule_sunday"
+                name: "Sonntag"
+          - type: "entities"
+            title: "Montag"
+            show_header_toggle: false
+            entities:
+              - entity: "time.ecl_1_heating_circuit_2_schedule_monday_p1_start"
+                name: "Zeitraum 1 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_monday_p1_stop"
+                name: "Zeitraum 1 Stopp"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_monday_p2_start"
+                name: "Zeitraum 2 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_monday_p2_stop"
+                name: "Zeitraum 2 Stopp"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_monday_p3_start"
+                name: "Zeitraum 3 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_monday_p3_stop"
+                name: "Zeitraum 3 Stopp"
+          - type: "entities"
+            title: "Dienstag"
+            show_header_toggle: false
+            entities:
+              - entity: "time.ecl_1_heating_circuit_2_schedule_tuesday_p1_start"
+                name: "Zeitraum 1 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_tuesday_p1_stop"
+                name: "Zeitraum 1 Stopp"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_tuesday_p2_start"
+                name: "Zeitraum 2 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_tuesday_p2_stop"
+                name: "Zeitraum 2 Stopp"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_tuesday_p3_start"
+                name: "Zeitraum 3 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_tuesday_p3_stop"
+                name: "Zeitraum 3 Stopp"
+          - type: "entities"
+            title: "Mittwoch"
+            show_header_toggle: false
+            entities:
+              - entity: "time.ecl_1_heating_circuit_2_schedule_wednesday_p1_start"
+                name: "Zeitraum 1 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_wednesday_p1_stop"
+                name: "Zeitraum 1 Stopp"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_wednesday_p2_start"
+                name: "Zeitraum 2 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_wednesday_p2_stop"
+                name: "Zeitraum 2 Stopp"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_wednesday_p3_start"
+                name: "Zeitraum 3 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_wednesday_p3_stop"
+                name: "Zeitraum 3 Stopp"
+          - type: "entities"
+            title: "Donnerstag"
+            show_header_toggle: false
+            entities:
+              - entity: "time.ecl_1_heating_circuit_2_schedule_thursday_p1_start"
+                name: "Zeitraum 1 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_thursday_p1_stop"
+                name: "Zeitraum 1 Stopp"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_thursday_p2_start"
+                name: "Zeitraum 2 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_thursday_p2_stop"
+                name: "Zeitraum 2 Stopp"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_thursday_p3_start"
+                name: "Zeitraum 3 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_thursday_p3_stop"
+                name: "Zeitraum 3 Stopp"
+          - type: "entities"
+            title: "Freitag"
+            show_header_toggle: false
+            entities:
+              - entity: "time.ecl_1_heating_circuit_2_schedule_friday_p1_start"
+                name: "Zeitraum 1 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_friday_p1_stop"
+                name: "Zeitraum 1 Stopp"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_friday_p2_start"
+                name: "Zeitraum 2 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_friday_p2_stop"
+                name: "Zeitraum 2 Stopp"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_friday_p3_start"
+                name: "Zeitraum 3 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_friday_p3_stop"
+                name: "Zeitraum 3 Stopp"
+          - type: "entities"
+            title: "Samstag"
+            show_header_toggle: false
+            entities:
+              - entity: "time.ecl_1_heating_circuit_2_schedule_saturday_p1_start"
+                name: "Zeitraum 1 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_saturday_p1_stop"
+                name: "Zeitraum 1 Stopp"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_saturday_p2_start"
+                name: "Zeitraum 2 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_saturday_p2_stop"
+                name: "Zeitraum 2 Stopp"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_saturday_p3_start"
+                name: "Zeitraum 3 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_saturday_p3_stop"
+                name: "Zeitraum 3 Stopp"
+          - type: "entities"
+            title: "Sonntag"
+            show_header_toggle: false
+            entities:
+              - entity: "time.ecl_1_heating_circuit_2_schedule_sunday_p1_start"
+                name: "Zeitraum 1 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_sunday_p1_stop"
+                name: "Zeitraum 1 Stopp"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_sunday_p2_start"
+                name: "Zeitraum 2 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_sunday_p2_stop"
+                name: "Zeitraum 2 Stopp"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_sunday_p3_start"
+                name: "Zeitraum 3 Start"
+              - entity: "time.ecl_1_heating_circuit_2_schedule_sunday_p3_stop"
+                name: "Zeitraum 3 Stopp"
+      # -----------------------------------------------------------------------
+      # Zeitplan aus einem Home-Assistant-Helfer übernehmen
+      - type: "grid"
+        column_span: 4
+        cards:
+          - type: "heading"
+            heading_style: "title"
+            heading: "Aus einem Zeitplan-Helfer übernehmen"
+            icon: "mdi:content-duplicate"
+          - type: "markdown"
+            content: |
+              Der Helfer **Zeitplan** hat einen eigenen Wocheneditor. Der Dienst kopiert
+              seinen Zeitplan in einen Heizkreis des Reglers: bis zu drei Zeiträume pro Tag,
+              der Helfer wird nur gelesen, nie geschrieben.
+
+              1. Helfer anlegen unter **Einstellungen > Geräte & Dienste > Helfer > Zeitplan**.
+              2. `schedule.heizkreis_1`, `schedule.heizkreis_2` und `PUT_YOUR_DEVICE_ID_HERE`
+                 unten ersetzen (die Geräte-ID steht beim Gerät "ECL 1").
+              3. Mit **Prüfen** beginnen: Das liefert nur den Plan, geschrieben wird nichts.
+          - type: "button"
+            name: "Prüfen: schedule.heizkreis_1 gegen Heizkreis 1"
+            icon: "mdi:clipboard-check-outline"
+            tap_action:
+              action: "perform-action"
+              perform_action: "danfoss_ecl310.import_weekly_program"
+              target:
+                device_id: "PUT_YOUR_DEVICE_ID_HERE"
+              data:
+                source: "schedule.heizkreis_1"
+                circuit: 1
+                dry_run: true
+          - type: "button"
+            name: "Schreiben: schedule.heizkreis_1 in Heizkreis 1"
+            icon: "mdi:content-save-arrow-right"
+            tap_action:
+              action: "perform-action"
+              perform_action: "danfoss_ecl310.import_weekly_program"
+              target:
+                device_id: "PUT_YOUR_DEVICE_ID_HERE"
+              data:
+                source: "schedule.heizkreis_1"
+                circuit: 1
+          - type: "button"
+            name: "Prüfen: schedule.heizkreis_2 gegen Heizkreis 2"
+            icon: "mdi:clipboard-check-outline"
+            tap_action:
+              action: "perform-action"
+              perform_action: "danfoss_ecl310.import_weekly_program"
+              target:
+                device_id: "PUT_YOUR_DEVICE_ID_HERE"
+              data:
+                source: "schedule.heizkreis_2"
+                circuit: 2
+                dry_run: true
+          - type: "button"
+            name: "Schreiben: schedule.heizkreis_2 in Heizkreis 2"
+            icon: "mdi:content-save-arrow-right"
+            tap_action:
+              action: "perform-action"
+              perform_action: "danfoss_ecl310.import_weekly_program"
+              target:
+                device_id: "PUT_YOUR_DEVICE_ID_HERE"
+              data:
+                source: "schedule.heizkreis_2"
+                circuit: 2
