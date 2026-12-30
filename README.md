@@ -438,10 +438,10 @@ register *n - 1*.
 
 ## Dashboards
 
-Two ready-made Lovelace dashboards ship with the repository. Both use built-in cards only; the only
+The repository ships with ready-made Lovelace dashboards. They use built-in cards only; the only
 additional card is [plotly-graph-card](https://github.com/dbuezas/lovelace-plotly-graph-card) for the
-heating-curve graphs. The standard dashboard and the weekly-program table use A247.1 entity ids; the
-P330.7 dashboard uses its own. There is no ready-made dashboard for A230.1 yet.
+heating-curve graphs. A247.1 and P330.7 each have a dashboard and a weekly-program
+table with their own entity ids. There is no ready-made dashboard for A230.1 yet.
 
 | Dashboard | For | Files |
 | --- | --- | --- |
