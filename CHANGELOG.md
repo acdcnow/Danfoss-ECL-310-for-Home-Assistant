@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-31
+
+Adds translated entity and device names, a diagnostics download and controller recognition by serial
+number.
+
 ### Added
 
 - **Translated names for entities and devices.** On a Home Assistant system set to German, Spanish,
