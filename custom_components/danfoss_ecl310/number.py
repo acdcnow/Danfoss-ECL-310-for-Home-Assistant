@@ -81,6 +81,9 @@ class DanfossNumber(DanfossEntity, CoordinatorEntity[DanfossCoordinator], Number
         # Not every setpoint has a unit: the heat curve slope is dimensionless
         # and must not be labelled with degrees.
         self._attr_native_unit_of_measurement = config.get("unit")
+        self._attr_entity_category = config.get(
+            "entity_category", EntityCategory.CONFIG
+        )
 
     @property
     def native_value(self) -> float | None:

@@ -18,6 +18,7 @@ from modbus_connection import ModbusError
 
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
@@ -50,6 +51,8 @@ async def async_setup_entry(
 
 class DanfossSwitch(DanfossEntity, CoordinatorEntity[DanfossCoordinator], SwitchEntity):
     """An OFF/ON parameter held in a holding register."""
+
+    _attr_entity_category = EntityCategory.CONFIG
 
     def __init__(
         self,
