@@ -210,8 +210,9 @@ SENSORS_TEMPERATURE: Final[list[dict[str, Any]]] = [
     {"key": "flow_target_calc", "name": "Temp: Flow Target (Calc)", "addr": 11252, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "icon": "mdi:thermostat-auto", "precision": 2},
     # The return temperature limit the controller is applying right now (ECL
     # parameter 11255). It follows the return limit curve, so it belongs with the
-    # live readings rather than with the settings.
-    {"key": "temp_return_limit_active", "name": "Temp: Return Limit (Active)", "addr": 11254, "type": "input", "signed": True, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "icon": "mdi:thermometer-chevron-down"},
+    # live readings rather than with the settings. The controller reports it in
+    # hundredths of a degree, like the flow target and the sensor readings.
+    {"key": "temp_return_limit_active", "name": "Temp: Return Limit (Active)", "addr": 11254, "type": "input", "signed": True, "scale": 0.01, "unit": UnitOfTemperature.CELSIUS, "device_class": SensorDeviceClass.TEMPERATURE, "precision": 1, "icon": "mdi:thermometer-chevron-down"},
 
     # Room temperature influence on the flow temperature (parameters 11182 and
     # 11183). The keys keep their original names because they are part of the
@@ -412,11 +413,6 @@ NUMBER_ENTITIES: Final[list[dict[str, Any]]] = [
     # circuit keeps running, and is OFF at 0.
     {"name": "Set: Parallel Operation", "key": "conf_parallel_operation", "address": 11042, "min": 0, "max": 99, "step": 1, "icon": "mdi:call-split", "scale": 1, "unit": UnitOfTemperature.KELVIN, "coordinator": "settings"},
 
-    # The Y values bound the flow temperature the heat curve may calculate, so
-    # a steep curve cannot ask for more than the system can deliver.
-    {"name": "Curve: Lower Y Value", "key": "conf_curve_y_low", "address": 11608, "min": 10, "max": 120, "step": 1, "icon": "mdi:chart-bell-curve", "scale": 1, "unit": UnitOfTemperature.CELSIUS, "coordinator": "settings"},
-    {"name": "Curve: Upper Y Value", "key": "conf_curve_y_high", "address": 11609, "min": 10, "max": 120, "step": 1, "icon": "mdi:chart-bell-curve", "scale": 1, "unit": UnitOfTemperature.CELSIUS, "coordinator": "settings"},
-
     # --- Domestic hot water circuit ------------------------------------------
     # The differences are relative to the DHW setpoint: the charge difference
     # lifts the tank above it, the stop difference is how far past the setpoint
@@ -438,9 +434,9 @@ NUMBER_ENTITIES: Final[list[dict[str, Any]]] = [
     {"name": "Set: DHW Pump Start Temperature", "key": "conf_dhw_pump_start", "address": 12049, "min": 5, "max": 40, "step": 1, "icon": "mdi:pump", "scale": 1, "unit": UnitOfTemperature.CELSIUS, "device_group": GROUP_DHW, "coordinator": "settings"},
     {"name": "Set: DHW Circulation Delay", "key": "conf_dhw_circ_delay", "address": 12058, "min": 0, "max": 30, "step": 1, "icon": "mdi:timer-sand", "scale": 1, "unit": UnitOfTime.MINUTES, "device_group": GROUP_DHW, "coordinator": "settings"},
 
-    # Adaptation time and motor protection of the DHW circuit, mirroring the
-    # heating circuit, plus its own valve control loop.
-    {"name": "Set: DHW Adaptation Time", "key": "conf_dhw_adapt_time", "address": 12067, "min": 0, "max": 50, "step": 1, "icon": "mdi:timer-sand", "scale": 1, "unit": UnitOfTime.SECONDS, "device_group": GROUP_DHW, "coordinator": "settings"},
+    # Motor protection and valve control loop of the DHW circuit. The flow
+    # temperature adaptation time (parameter 12068) exists only on A247.3 and
+    # A347.2, so A247.1 does not expose it.
     {"name": "Set: Motor Protection (DHW)", "key": "conf_dhw_motor_protection", "address": 12173, "min": 0, "max": 59, "step": 1, "icon": "mdi:engine", "scale": 1, "unit": UnitOfTime.MINUTES, "device_group": GROUP_DHW, "coordinator": "settings"},
     {"name": "Set: DHW Valve Xp", "key": "conf_dhw_valve_xp", "address": 12183, "min": 5, "max": 250, "step": 1, "icon": "mdi:tune-variant", "scale": 1, "unit": UnitOfTemperature.KELVIN, "device_group": GROUP_DHW, "coordinator": "settings"},
     {"name": "Set: DHW Valve Tn", "key": "conf_dhw_valve_tn", "address": 12184, "min": 1, "max": 999, "step": 1, "icon": "mdi:tune-variant", "scale": 1, "unit": UnitOfTime.SECONDS, "device_group": GROUP_DHW, "coordinator": "settings"},

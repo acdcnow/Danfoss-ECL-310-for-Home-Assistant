@@ -21,7 +21,7 @@ from homeassistant.components.modbus import async_get_unit
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_PORT, Platform
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
@@ -32,6 +32,7 @@ except ImportError:  # Home Assistant 2026.11 has no unreachable variant
 
 from .applications import APPLICATIONS, Application
 from .const import (
+    APPLICATION_A247_1,
     CONF_APPLICATION,
     DEFAULT_APPLICATION,
     DEFAULT_INTERVAL_SCHEDULE,
@@ -55,6 +56,17 @@ PLATFORMS: Final[list[Platform]] = [
     Platform.SWITCH,
     Platform.TIME,
 ]
+
+#: Number unique-id suffixes removed from A247.1 in 1.5.1. Their parameters
+#: belong to other applications (A347.x and A247.3/A347.2), so a controller
+#: running A247.1 never answered them.
+_OBSOLETE_A247_NUMBER_SUFFIXES: Final[frozenset[str]] = frozenset(
+    {
+        "number_11608",
+        "number_11609",
+        "number_12067",
+    }
+)
 
 
 def _writable_refs(application: Application, group: str) -> list[RegisterRef]:
@@ -87,6 +99,19 @@ def get_application(entry: ConfigEntry) -> Application:
     ``application`` value and are, by definition, A247.1.
     """
     return APPLICATIONS[entry.data.get(CONF_APPLICATION, DEFAULT_APPLICATION)]
+
+
+def _async_remove_obsolete_entities(
+    hass: HomeAssistant, entry: ConfigEntry
+) -> None:
+    """Remove registry entries for parameters absent from A247.1."""
+    registry = er.async_get(hass)
+    obsolete = {
+        f"{entry.entry_id}_{suffix}" for suffix in _OBSOLETE_A247_NUMBER_SUFFIXES
+    }
+    for entity_entry in er.async_entries_for_config_entry(registry, entry.entry_id):
+        if entity_entry.unique_id in obsolete:
+            registry.async_remove(entity_entry.entity_id)
 
 
 def _schedule_refs(application: Application) -> list[RegisterRef]:
@@ -187,6 +212,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: DanfossConfigEntry) -> N
     )
     device = DanfossEcl310(unit)
     application = get_application(entry)
+    if application.key == APPLICATION_A247_1:
+        _async_remove_obsolete_entities(hass, entry)
 
     coordinators: dict[str, DanfossCoordinator] = {}
     for name, configs, interval in application.sensor_groups:
