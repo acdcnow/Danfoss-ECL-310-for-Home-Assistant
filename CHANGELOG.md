@@ -8,11 +8,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
-- **Translated names for entities and devices.** On a Home Assistant system set to German, Spanish,
-  French or Italian, the entities and the devices of all three applications now have names in that
-  language, for example *Grenze: Vorlauf max.* on *Heizkreis 1* in German.
-  Entity ids stay English in every language: existing entities keep the id they have, and new ones
-  are named after the English text, so the dashboards in this repository keep matching.
 - **Setup finds the application by itself.** It reads the application from the controller and asks
   for it only if the controller does not report one. An application without a profile is named, with
   a link to request it. The name includes the letter and the version, for example P330.7 V03.
@@ -20,6 +15,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   application than the one the entry was set up for. Nothing is changed automatically.
 - **Help texts and clearer errors during setup.** Each field is explained, and a failed connection
   says whether there was no connection, no answer in time or an answer from another device.
+
+## [1.8.0] - 2026-12-31
+
+Adds translated entity and device names, a diagnostics download and controller recognition by serial
+number.
+
+### Added
+
+- **Translated names for entities and devices.** On a Home Assistant system set to German, Spanish,
+  French or Italian, the entities and the devices of all three applications now have names in that
+  language, for example *Grenze: Vorlauf max.* on *Heizkreis 1* in German.
+  Entity ids stay English in every language: existing entities keep the id they have, and new ones
+  are named after the English text, so the dashboards in this repository keep matching.
 - **Diagnostics download.** It lists the raw value of every register the integration reads. The IP
   address, the name and the serial number are left out.
 - **Tests run on GitHub** for every push and pull request.

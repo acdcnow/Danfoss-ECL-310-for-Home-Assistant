@@ -3,7 +3,7 @@
 <!-- ha-marketplace:exclude-start -->
 [![Open this repository in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=acdcnow&repository=Danfoss-ECL-310-for-Home-Assistant&category=integration)
 [![Maintainer](https://img.shields.io/badge/maintainer-acdcnow-blue)](https://github.com/acdcnow)
-[![Version](https://img.shields.io/badge/version-1.7.0-orange)]()
+[![Version](https://img.shields.io/badge/version-1.8.0-orange)]()
 <!-- ha-marketplace:exclude-end -->
 
 ![Danfoss ECL 310](custom_components/danfoss_ecl310/brand/logo.png)
@@ -646,26 +646,33 @@ diagnostics file, or your Home Assistant and integration version, and relevant d
 
 ## Release notes
 
-The current release is **1.7.0**, which splits the overloaded Configuration device into topic
-devices without renaming or renumbering any entity.
+The current release is **1.8.0**, which adds translated entity and device names, a diagnostics
+download and controller recognition by serial number.
 
-- **A247.1 Configuration split.** Configuration had 155 entities, nearly all of them weekly-program
-  cells. The weekly programs now live on dedicated child devices: **Heating Schedule** (49),
-  **DHW Schedule** (49) and **Circulation Pump P3 Schedule** (49), each with its seven day sensors
-  and 42 editable time cells. The three polling sliders moved to **Polling Intervals** (3), leaving
-  only the four controller-wide switches and the power-failure duration (5 entities) on
-  **Configuration**.
-- **A230.1 schedules split too.** The read-only day sensors moved to **Heating Schedule** and
-  **Relay P2 Schedule**.
-- **No entity was renamed.** Entity names, unique IDs and entity IDs stay exactly as before;
-  existing installs keep their registry entries, and fresh installs keep the established
-  `configuration_...` entity IDs for schedules and polling.
+- **Translated names for entities and devices.** On a Home Assistant system set to German, Spanish,
+  French or Italian, the entities and devices of all three applications show names in that language,
+  for example *Grenze: Vorlauf max.* on *Heizkreis 1*. Entity IDs stay English in every language,
+  so the bundled dashboards keep matching.
+- **Diagnostics download.** **Settings > Devices & Services > Danfoss ECL 310 > Download
+  diagnostics** lists the raw value of every register the integration reads. The IP address, the
+  name and the serial number are left out.
+- **Settings are listed under Configuration.** All numbers except comfort and setback, the switches
+  and the weekly-program times are grouped there; entity IDs do not change.
+- **A controller is recognised by its serial number** instead of its IP address. Adding a known
+  controller under a new address updates its entry, and existing entries switch over on the next
+  start without touching entities, IDs or history.
+- **Sensors that repeat a number** (for example `Set: Comfort (Read)`) are disabled on new
+  installations; existing installations keep them.
+- **Tests run on GitHub** for every push and pull request.
 
-The previous release, **1.6.1**, fixed unconnected temperature inputs showing 192.0 °C instead of
-unknown. **1.6.0** added the weekly program of the A247.1 DHW circulation pump P3: circuit 3 in the
-parameter block 3310 ff. (registers 3309-3374) with seven weekday sensors and 42 editable time
-entities named `Schedule: Circulation Pump P3 ...`, accepted by
-`danfoss_ecl310.import_weekly_program` as `circuit: 3`, and laid out in
+The previous release, **1.7.0**, split the overloaded Configuration device into topic devices
+without renaming or renumbering any entity: the weekly programs moved to **Heating Schedule**,
+**DHW Schedule** and **Circulation Pump P3 Schedule**, the polling sliders to **Polling
+Intervals**, and the A230.1 day sensors to their own schedule devices. **1.6.1** fixed unconnected
+temperature inputs showing 192.0 °C instead of unknown. **1.6.0** added the weekly program of the
+A247.1 DHW circulation pump P3: circuit 3 in the parameter block 3310 ff. (registers 3309-3374)
+with seven weekday sensors and 42 editable time entities named `Schedule: Circulation Pump P3 ...`,
+accepted by `danfoss_ecl310.import_weekly_program` as `circuit: 3`, and laid out in
 `dashboards/ecl310-weekly-program.yaml` as 126 editable time cells across heating, DHW and P3.
 **1.5.1** fixed the A247.1 return limit scaling and removed three unsupported entities (issue #13),
 and bundled the P330.7 weekly-program dashboard from PR #14. **1.5.0** was the full release of the
