@@ -6,6 +6,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-31
+
+Splits the overloaded Configuration device into topic-based child devices without renaming any
+entity.
+
+### Changed
+
+- **A247.1 Configuration split.** Configuration carried 155 entities. The weekly programs now live
+  on **Heating Schedule** (7 day sensors + 42 time cells), **DHW Schedule** (49) and **Circulation
+  Pump P3 Schedule** (49). The three polling sliders moved to **Polling Intervals**, leaving only
+  the four controller-wide switches and the power failure duration (5 entities) on **Configuration**.
+- **A230.1 schedules moved to schedule devices.** The read-only day sensors now live on **Heating
+  Schedule** and **Relay P2 Schedule**.
+- **Entity names, entity IDs and unique IDs unchanged.** The moved entities keep their entity names
+  (for example `Schedule: Heating Monday P1 Start`, `Interval: Status`) and explicit
+  `configuration_...` entity IDs, so existing installations keep their registry entries and fresh
+  installations keep the established IDs for dashboards and automations.
+
 ## [1.6.1] - 2026-12-31
 
 Bug-fix release for unconnected temperature inputs.

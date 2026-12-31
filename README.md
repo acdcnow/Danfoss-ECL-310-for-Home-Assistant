@@ -3,7 +3,7 @@
 <!-- ha-marketplace:exclude-start -->
 [![Open this repository in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=acdcnow&repository=Danfoss-ECL-310-for-Home-Assistant&category=integration)
 [![Maintainer](https://img.shields.io/badge/maintainer-acdcnow-blue)](https://github.com/acdcnow)
-[![Version](https://img.shields.io/badge/version-1.6.1-orange)]()
+[![Version](https://img.shields.io/badge/version-1.7.0-orange)]()
 <!-- ha-marketplace:exclude-end -->
 
 ![Danfoss ECL 310](custom_components/danfoss_ecl310/brand/logo.png)
@@ -20,8 +20,9 @@ district heating controller over Modbus TCP. Three applications are supported, *
 - **Independent polling groups.** Status, temperature and settings data are polled at separate,
   adjustable intervals.
 - **Entities grouped by function.** The controller carries the identity; Controls, Sensors, Pumps,
-  Configuration and Diagnostics each hold their own entities. P330.7 adds a device per circuit and
-  one for the M-Bus meters.
+  the schedule devices, Polling Intervals, Configuration and Diagnostics each hold their own
+  entities, so the Configuration page is not flooded by 155 weekly-program and polling entities.
+  P330.7 adds a device per circuit and one for the M-Bus meters.
 - **Bidirectional.** Temperatures, operating modes, circuit states, pump and valve states, limits and
   system information are read; setpoints, the heat curve, the DHW charging settings, the weekly
   program and, on P330.7, the operating mode are written back to the controller.
@@ -248,6 +249,12 @@ The programs sit at parameters 3110 ff. (circuit 1), 3210 ff. (circuit 2) and 33
 the `circuit` field of `import_weekly_program` is 1, 2 or 3 on A247.1 (heating, DHW, circulation
 pump P3) and 1 or 2 on P330.7 (heating circuits 1 and 2).
 
+On **A247.1** each weekly program has a schedule device of its own: **Heating Schedule**,
+**DHW Schedule** and **Circulation Pump P3 Schedule**. Each carries the seven day sensors and the
+42 editable time cells of its circuit. The entity names (`Schedule: Heating Monday ...`),
+unique IDs and `configuration_...` entity IDs stay unchanged; only the child device they belong to
+changes, so existing dashboards and automations keep working.
+
 The weekday order of the registers follows the Danfoss communication description, which starts the
 week on Monday at 3110 (3120 is Tuesday, 3170 Sunday). On one P330.7 the controller's web interface
 labels the same cells with parameter numbers one weekday higher (Monday shown as 3120/3121), but the
@@ -258,11 +265,12 @@ in `applications.py`.
 
 The pattern is `time.configuration_schedule_<circuit>_<day>_p<period>_<start|stop>`, with `<circuit>`
 `heating`, `dhw` or `circulation_pump_p3`, `<day>` a weekday in lower case and `<period>` 1 to 3. The
-`configuration_` prefix is the device name, which Home Assistant puts in front of every entity ID; if
-you renamed the device, see [Device layout](#device-layout).
+`configuration_` prefix is kept explicitly on A247.1 even though the schedules now live on their own
+schedule devices, so the entity IDs stay stable; if you renamed the entity, see
+[Device layout](#device-layout).
 
-On A247.1 all 126 cells live on the **Configuration** device; the day sensor next to them
-(`sensor.configuration_schedule_heating_monday`, and likewise `..._dhw_...` and
+On A247.1 all 126 cells live on the three schedule devices; the day sensor next to them on the same
+device (`sensor.configuration_schedule_heating_monday`, and likewise `..._dhw_...` and
 `..._circulation_pump_p3_monday`) stays as the one-line summary of the row and carries `period_1` to
 `period_3` in its attributes. On P330.7 each circuit's 42 cells and its day sensors live on that
 circuit's device, for example `time.heating_circuit_1_schedule_monday_p1_start` and
@@ -270,8 +278,9 @@ circuit's device, for example `time.heating_circuit_1_schedule_monday_p1_start` 
 
 #### Fill the table cell by cell
 
-1. Open **Settings** > **Devices & Services** > **Danfoss ECL 310** > **Configuration** (on P330.7
-   the **Heating Circuit 1** or **Heating Circuit 2** device).
+1. Open **Settings** > **Devices & Services** > **Danfoss ECL 310** and pick the schedule device:
+   **Heating Schedule**, **DHW Schedule** or **Circulation Pump P3 Schedule** on A247.1, or the
+   **Heating Circuit 1** / **Heating Circuit 2** device on P330.7.
 2. Open a cell, for example *Schedule: Heating Monday P1 Stop*, and enter a time.
 3. The value is written at once and the block is read back, so the field shows what the controller
    took. The Monday sensor turns from `off` into `06:00-20:00` in the same moment.
@@ -410,7 +419,12 @@ so related values are not all on one page.
 | **Heating Circuit 1 / 2** (P330.7) | Flow and return sensors, pump, valve, mode select, setpoints, heat curve, limits and their weekly program (day sensors and 42 editable time cells) |
 | **Meters** (P330.7) | M-Bus meters 1 and 2 |
 | **Controls**, **Sensors**, **Pumps** (A230.1) | Setpoints and heat curve; temperatures, mode and valve M1; pump P1 and relay P2 |
-| **Configuration** | The polling interval entities, the A247.1 weekly program (21 sensors and the 126 editable time cells), the A230.1 weekly programs and the controller-wide switches |
+| **Heating Schedule** (A247.1, A230.1) | The heating weekly program: 7 day sensors; on A247.1 also the 42 editable time cells |
+| **DHW Schedule** (A247.1) | The DHW weekly program: 7 day sensors and 42 editable time cells |
+| **Circulation Pump P3 Schedule** (A247.1) | The `Schedule circ. P` program of the DHW circulation pump P3: 7 day sensors and 42 editable time cells |
+| **Relay P2 Schedule** (A230.1) | The read-only day sensors of the Relay P2 weekly program |
+| **Polling Intervals** | The three polling interval sliders (status, temperature, settings) |
+| **Configuration** | The controller-wide switches (broadcast setpoint, continue application, screed drying) and the power failure duration |
 | **Diagnostics** | Limits, setpoint read-backs and system information |
 
 Disabling the controller disables its child devices with it.
@@ -418,7 +432,10 @@ Disabling the controller disables its child devices with it.
 Entity IDs and unique IDs are stored the first time an entity is registered, so existing installs
 keep exactly the IDs they have. On a fresh install the device name becomes part of newly generated
 entity IDs, for example `number.controls_set_target_comfort`, because Home Assistant prefixes the
-device name for entities that use it.
+device name for entities that use it. The weekly-program and polling entities are the exception:
+their `configuration_...` entity IDs are kept explicitly on fresh installs as well (for example
+`time.configuration_schedule_heating_monday_p1_start` and
+`number.configuration_interval_status`), and their entity names and unique IDs are unchanged.
 
 ## How it works
 
@@ -590,16 +607,25 @@ Home Assistant version, the integration version and relevant debug logs.
 
 ## Release notes
 
-The current release is **1.6.1**, a bug-fix release for unconnected temperature inputs.
+The current release is **1.7.0**, which splits the overloaded Configuration device into topic
+devices without renaming or renumbering any entity.
 
-- **No more 192.0 °C for unconnected sensors.** The controller reports the 192.00 °C "no sensor"
-  marker on an unconnected temperature input (its own display shows `--`). Such readings are now
-  decoded as unknown, so `sensor.sensors_temp_room_eca_a` (`Temp: Room (ECA A)`) and the other
-  optional temperature inputs no longer show a bogus value when nothing is connected.
+- **A247.1 Configuration split.** Configuration had 155 entities, nearly all of them weekly-program
+  cells. The weekly programs now live on dedicated child devices: **Heating Schedule** (49),
+  **DHW Schedule** (49) and **Circulation Pump P3 Schedule** (49), each with its seven day sensors
+  and 42 editable time cells. The three polling sliders moved to **Polling Intervals** (3), leaving
+  only the four controller-wide switches and the power-failure duration (5 entities) on
+  **Configuration**.
+- **A230.1 schedules split too.** The read-only day sensors moved to **Heating Schedule** and
+  **Relay P2 Schedule**.
+- **No entity was renamed.** Entity names, unique IDs and entity IDs stay exactly as before;
+  existing installs keep their registry entries, and fresh installs keep the established
+  `configuration_...` entity IDs for schedules and polling.
 
-The previous release, **1.6.0**, added the weekly program of the A247.1 DHW circulation pump P3:
-circuit 3 in the parameter block 3310 ff. (registers 3309-3374) with seven weekday sensors and 42
-editable time entities named `Schedule: Circulation Pump P3 ...`, accepted by
+The previous release, **1.6.1**, fixed unconnected temperature inputs showing 192.0 °C instead of
+unknown. **1.6.0** added the weekly program of the A247.1 DHW circulation pump P3: circuit 3 in the
+parameter block 3310 ff. (registers 3309-3374) with seven weekday sensors and 42 editable time
+entities named `Schedule: Circulation Pump P3 ...`, accepted by
 `danfoss_ecl310.import_weekly_program` as `circuit: 3`, and laid out in
 `dashboards/ecl310-weekly-program.yaml` as 126 editable time cells across heating, DHW and P3.
 **1.5.1** fixed the A247.1 return limit scaling and removed three unsupported entities (issue #13),
