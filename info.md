@@ -27,7 +27,8 @@ setpoints back to the controller.
   and the heat curve are writable, everything else, including the weekly programs, is read-only.
 - **Switches** for the twelve A247.1 parameters the controller stores as OFF or ON, such as the
   blocking protection, the optimised stop and the circulation control.
-- **Weekly program** on A247.1 and P330.7: one sensor per weekday and circuit shows the programmed
+- **Weekly program** on A247.1 and P330.7: on A247.1 heating, DHW and the DHW circulation pump P3,
+  and on P330.7 both heating circuits. One sensor per weekday and circuit shows the programmed
   comfort periods (`06:00-20:00`), and 42 time entities per circuit make the three comfort periods
   editable cell by cell. The service `danfoss_ecl310.import_weekly_program` copies the timetable of a
   Home Assistant Schedule helper into a circuit in one step. On A230.1 the programs are read-only

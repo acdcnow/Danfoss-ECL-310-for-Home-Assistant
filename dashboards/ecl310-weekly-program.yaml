@@ -33,7 +33,7 @@ type: sections
 max_columns: 4
 dense_section_placement: true
 title: Wochenprogramm
-subtitle: Heizung und Warmwasser nach Zeitplan
+subtitle: Heizung, Warmwasser und Zirkulationspumpe P3 nach Zeitplan
 path: wochenprogramm
 icon: mdi:calendar-clock
 
@@ -266,6 +266,121 @@ sections:
           - entity: time.configuration_schedule_dhw_sunday_p3_start
             name: P3 start
           - entity: time.configuration_schedule_dhw_sunday_p3_stop
+            name: P3 stop
+
+  # ---------------------------------------------------------------------------
+  # Circulation pump P3 (circuit 3)
+  - type: grid
+    column_span: 2
+    cards:
+      - type: heading
+        heading: Circulation pump P3
+        heading_style: title
+        icon: mdi:water-pump
+      - type: entities
+        title: Monday
+        entities:
+          - entity: time.configuration_schedule_circulation_pump_p3_monday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_circulation_pump_p3_monday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_circulation_pump_p3_monday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_circulation_pump_p3_monday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_circulation_pump_p3_monday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_circulation_pump_p3_monday_p3_stop
+            name: P3 stop
+      - type: entities
+        title: Tuesday
+        entities:
+          - entity: time.configuration_schedule_circulation_pump_p3_tuesday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_circulation_pump_p3_tuesday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_circulation_pump_p3_tuesday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_circulation_pump_p3_tuesday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_circulation_pump_p3_tuesday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_circulation_pump_p3_tuesday_p3_stop
+            name: P3 stop
+      - type: entities
+        title: Wednesday
+        entities:
+          - entity: time.configuration_schedule_circulation_pump_p3_wednesday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_circulation_pump_p3_wednesday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_circulation_pump_p3_wednesday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_circulation_pump_p3_wednesday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_circulation_pump_p3_wednesday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_circulation_pump_p3_wednesday_p3_stop
+            name: P3 stop
+      - type: entities
+        title: Thursday
+        entities:
+          - entity: time.configuration_schedule_circulation_pump_p3_thursday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_circulation_pump_p3_thursday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_circulation_pump_p3_thursday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_circulation_pump_p3_thursday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_circulation_pump_p3_thursday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_circulation_pump_p3_thursday_p3_stop
+            name: P3 stop
+      - type: entities
+        title: Friday
+        entities:
+          - entity: time.configuration_schedule_circulation_pump_p3_friday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_circulation_pump_p3_friday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_circulation_pump_p3_friday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_circulation_pump_p3_friday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_circulation_pump_p3_friday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_circulation_pump_p3_friday_p3_stop
+            name: P3 stop
+      - type: entities
+        title: Saturday
+        entities:
+          - entity: time.configuration_schedule_circulation_pump_p3_saturday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_circulation_pump_p3_saturday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_circulation_pump_p3_saturday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_circulation_pump_p3_saturday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_circulation_pump_p3_saturday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_circulation_pump_p3_saturday_p3_stop
+            name: P3 stop
+      - type: entities
+        title: Sunday
+        entities:
+          - entity: time.configuration_schedule_circulation_pump_p3_sunday_p1_start
+            name: P1 start
+          - entity: time.configuration_schedule_circulation_pump_p3_sunday_p1_stop
+            name: P1 stop
+          - entity: time.configuration_schedule_circulation_pump_p3_sunday_p2_start
+            name: P2 start
+          - entity: time.configuration_schedule_circulation_pump_p3_sunday_p2_stop
+            name: P2 stop
+          - entity: time.configuration_schedule_circulation_pump_p3_sunday_p3_start
+            name: P3 start
+          - entity: time.configuration_schedule_circulation_pump_p3_sunday_p3_stop
             name: P3 stop
 
   # ---------------------------------------------------------------------------

@@ -129,7 +129,7 @@
         },
         "circuit": {
           "name": "Circuit",
-          "description": "1 copies into heating, 2 into DHW."
+          "description": "1 copies into heating, 2 into DHW, 3 into the DHW circulation pump P3 (A247.1)."
         },
         "dry_run": {
           "name": "Dry run",

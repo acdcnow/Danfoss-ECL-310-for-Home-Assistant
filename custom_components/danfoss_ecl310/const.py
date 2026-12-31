@@ -545,9 +545,12 @@ SCHEDULE_DAYS: Final[tuple[str, ...]] = (
 )
 
 #: Circuits that carry a weekly program, as (label, circuit number).
+#: A247.1 also schedules the DHW circulation pump P3 (``Schedule circ. P``) at
+#: circuit 3, parameter 3310 ff.
 SCHEDULE_CIRCUITS: Final[tuple[tuple[str, int], ...]] = (
     ("Heating", 1),
     ("DHW", 2),
+    ("Circulation Pump P3", 3),
 )
 
 #: P330.7 has two heating circuits and no hot water circuit. Their programs sit at

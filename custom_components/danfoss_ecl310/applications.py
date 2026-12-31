@@ -111,7 +111,7 @@ class Application:
 
 
 # --- A247.1 ---------------------------------------------------------------------
-# The original register map, unchanged. It lives in ``const.py``.
+# The original register map lives in ``const.py``.
 APPLICATION_A247_1_PROFILE: Final = Application(
     key=APPLICATION_A247_1,
     name="A247.1",

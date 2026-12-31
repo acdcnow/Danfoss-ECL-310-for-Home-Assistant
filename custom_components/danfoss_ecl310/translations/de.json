@@ -129,7 +129,7 @@
         },
         "circuit": {
           "name": "Kreis",
-          "description": "1 schreibt in die Heizung, 2 in die Warmwasserbereitung."
+          "description": "1 schreibt in die Heizung, 2 in die Warmwasserbereitung, 3 in die Warmwasser-Zirkulationspumpe P3 (A247.1)."
         },
         "dry_run": {
           "name": "Probelauf",

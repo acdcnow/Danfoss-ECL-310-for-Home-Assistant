@@ -129,7 +129,7 @@
         },
         "circuit": {
           "name": "Circuit",
-          "description": "1 écrit dans le chauffage, 2 dans l'eau chaude sanitaire."
+          "description": "1 écrit dans le chauffage, 2 dans l'eau chaude sanitaire, 3 dans la pompe de circulation ECS P3 (A247.1)."
         },
         "dry_run": {
           "name": "Simulation",
