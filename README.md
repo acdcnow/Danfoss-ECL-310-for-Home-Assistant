@@ -3,7 +3,7 @@
 <!-- ha-marketplace:exclude-start -->
 [![Open this repository in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=acdcnow&repository=Danfoss-ECL-310-for-Home-Assistant&category=integration)
 [![Maintainer](https://img.shields.io/badge/maintainer-acdcnow-blue)](https://github.com/acdcnow)
-[![Version](https://img.shields.io/badge/version-1.6.0-orange)]()
+[![Version](https://img.shields.io/badge/version-1.6.1-orange)]()
 <!-- ha-marketplace:exclude-end -->
 
 ![Danfoss ECL 310](custom_components/danfoss_ecl310/brand/logo.png)
@@ -65,7 +65,8 @@ Application notes:
   sensors only; writing them with `import_weekly_program` has not been tested on this application. The
   optional sensors S2, S4 and the ECA room unit are disabled by default.
 - The optional P330.7 room sensors S13/S14 and the ECA 30 room unit are disabled by default. An
-  unconnected sensor reads about 192 °C, which the controller's own display shows as `--`.
+  unconnected temperature input reports the controller's 192.00 °C "no sensor" marker, which its
+  own display shows as `--`; Home Assistant shows such a sensor as `unknown` instead of 192.0 °C.
 - Valve movement is reported by the controller as pulses of about a second, so at the default polling
   interval the movement sensors mostly read `stop`. This applies to both applications.
 - On A247.1, registers `11179`/`11180` are the room temperature setpoints of the heating circuit, not
@@ -134,9 +135,10 @@ own device.
 - **Measurements.** A247.1 reads outdoor S1, DHW return S2, flow S3, DHW flow S4, heating return S5,
   upper DHW storage S6, the calculated flow target, the return limit the controller is currently
   applying, the accumulated outdoor temperature, the reference place and, disabled by default, the
-  room temperature of an ECA 30 room unit. P330.7 reads outdoor S1, master flow and return S3/S5,
-  circuit 1 flow and return S4/S6, circuit 2 flow and return S9/S7, both flow targets, the accumulated
-  outdoor temperature and the optional room sensors.
+  room temperature of an ECA 30 room unit (unknown while no room unit is connected). P330.7 reads
+  outdoor S1, master flow and return S3/S5, circuit 1 flow and return S4/S6, circuit 2 flow and
+  return S9/S7, both flow targets, the accumulated outdoor temperature and the optional room
+  sensors.
 - **Operating modes and circuit states** of the heating and DHW circuits. The mode says how a circuit
   is run, the state says where it sits in its weekly program (setback, pre-comfort, comfort,
   pre-setback). On P330.7 each heating circuit has its own mode sensor.
@@ -588,23 +590,24 @@ Home Assistant version, the integration version and relevant debug logs.
 
 ## Release notes
 
-The current release is **1.6.0**, which adds the weekly program of the A247.1 DHW circulation pump
-P3 and updates the bundled A247.1 dashboard to show all three circuits.
+The current release is **1.6.1**, a bug-fix release for unconnected temperature inputs.
 
-- **A247.1 circulation pump P3 weekly program.** The controller's `Schedule circ. P` menu is
-  exposed as circuit 3 in the parameter block 3310 ff. (registers 3309-3374): seven weekday sensors
-  and 42 editable time entities, named `Schedule: Circulation Pump P3 ...`, on the **Configuration**
-  device. `danfoss_ecl310.import_weekly_program` accepts `circuit: 3` for A247.1; P330.7 and A230.1
-  keep their two circuits.
-- **A247.1 weekly-program dashboard.** `dashboards/ecl310-weekly-program.yaml` now lays out all
-  three circuits - heating, DHW and circulation pump P3 - in 126 editable time cells.
+- **No more 192.0 °C for unconnected sensors.** The controller reports the 192.00 °C "no sensor"
+  marker on an unconnected temperature input (its own display shows `--`). Such readings are now
+  decoded as unknown, so `sensor.sensors_temp_room_eca_a` (`Temp: Room (ECA A)`) and the other
+  optional temperature inputs no longer show a bogus value when nothing is connected.
 
-The previous release, **1.5.1**, fixed the A247.1 return limit scaling and removed three
-unsupported entities (issue #13), and bundled the P330.7 weekly-program dashboard from PR #14.
-**1.5.0** was the full release of the 1.4.0 series and the first stable release since 1.3.4: it
-completed the A247.1 register map, added the switch platform, made the weekly program editable on
-A247.1 and on both heating circuits of P330.7, and added the **A230.1** profile for a single
-weather-compensated heating circuit without DHW.
+The previous release, **1.6.0**, added the weekly program of the A247.1 DHW circulation pump P3:
+circuit 3 in the parameter block 3310 ff. (registers 3309-3374) with seven weekday sensors and 42
+editable time entities named `Schedule: Circulation Pump P3 ...`, accepted by
+`danfoss_ecl310.import_weekly_program` as `circuit: 3`, and laid out in
+`dashboards/ecl310-weekly-program.yaml` as 126 editable time cells across heating, DHW and P3.
+**1.5.1** fixed the A247.1 return limit scaling and removed three unsupported entities (issue #13),
+and bundled the P330.7 weekly-program dashboard from PR #14. **1.5.0** was the full release of the
+1.4.0 series and the first stable release since 1.3.4: it completed the A247.1 register map, added
+the switch platform, made the weekly program editable on A247.1 and on both heating circuits of
+P330.7, and added the **A230.1** profile for a single weather-compensated heating circuit without
+DHW.
 
 The remaining entities keep their entity ids and unique ids. The complete history is in
 [CHANGELOG.md](CHANGELOG.md); published releases are on the

@@ -6,6 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-31
+
+Bug-fix release for unconnected temperature inputs.
+
+### Fixed
+
+- **Unconnected temperature sensors showed 192.0 °C instead of no value.** Danfoss temperature
+  inputs report the universal 192.00 °C "no sensor" marker when nothing is wired to them - the
+  controller's own display shows `--`. Sensors now decode that raw value (`19200`) to `None`, so
+  Home Assistant shows them as unknown instead of a bogus temperature. This fixes in particular
+  `sensor.sensors_temp_room_eca_a` (`Temp: Room (ECA A)`), which has no ECA room unit connected on
+  A247.1, and applies to the optional temperature inputs of all three profiles.
+
 ## [1.6.0] - 2026-12-31
 
 Adds the weekly program of the A247.1 DHW circulation pump P3.
