@@ -13,6 +13,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   language, for example *Grenze: Vorlauf max.* on *Heizkreis 1* in German.
   Entity ids stay English in every language: existing entities keep the id they have, and new ones
   are named after the English text, so the dashboards in this repository keep matching.
+- **Setup finds the application by itself.** It reads the application from the controller and asks
+  for it only if the controller does not report one. An application without a profile is named, with
+  a link to request it.
+- **Help texts and clearer errors during setup.** Each field is explained, and a failed connection
+  says whether there was no connection, no answer in time or an answer from another device.
 - **Diagnostics download.** It lists the raw value of every register the integration reads. The IP
   address, the name and the serial number are left out.
 - **Tests run on GitHub** for every push and pull request.

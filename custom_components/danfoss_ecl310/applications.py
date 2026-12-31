@@ -84,10 +84,12 @@ class Application:
     schedule_times: list[dict[str, Any]] = field(default_factory=list)
     movement_sensors: tuple[tuple[str, str, str, str], ...] = MOVEMENT_SENSORS
     #: Value of register 2060 / 2061 the controller reports for this
-    #: application. ``None`` means "do not check", which keeps the behaviour of
-    #: the original A247.1 setup untouched.
+    #: application. ``None`` means unknown.
     expected_app_key: int | None = None
     expected_subtype: int | None = None
+    #: Whether a controller that reports other values is refused. A247.1 is also
+    #: used for related applications that have no profile of their own.
+    strict: bool = True
     #: Writable choices, one select entity each (see ``select.py``). Empty by default,
     #: so a profile without any keeps exactly the entities it had.
     selects: tuple[dict[str, Any], ...] = ()
@@ -124,6 +126,11 @@ class Application:
 APPLICATION_A247_1_PROFILE: Final = Application(
     key=APPLICATION_A247_1,
     name="A247.1",
+    # Taken from the naming of the applications, not read from a controller. Only
+    # the suggestion during setup relies on it.
+    expected_app_key=247,
+    expected_subtype=1,
+    strict=False,
     sensors_status=SENSORS_STATUS,
     sensors_temperature=SENSORS_TEMPERATURE,
     sensors_settings=SENSORS_SETTINGS,
@@ -716,3 +723,28 @@ APPLICATIONS: Final[dict[str, Application]] = {
         APPLICATION_A230_1_PROFILE,
     )
 }
+
+
+def detect_application(app_key: int | None, subtype: int | None) -> Application | None:
+    """Return the profile of the application a controller reports."""
+    if app_key is None or subtype is None:
+        return None
+    for application in APPLICATIONS.values():
+        if (application.expected_app_key, application.expected_subtype) == (
+            app_key,
+            subtype,
+        ):
+            return application
+    return None
+
+
+def is_unsupported(app_key: int | None, subtype: int | None) -> bool:
+    """Return whether a controller reports an application without a profile.
+
+    A register that did not answer proves nothing.
+    """
+    return (
+        app_key is not None
+        and subtype is not None
+        and detect_application(app_key, subtype) is None
+    )

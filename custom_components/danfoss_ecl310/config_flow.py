@@ -2,10 +2,16 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 import logging
 from typing import Any, Final
 
-from modbus_connection import ModbusError, ModbusTcpParams
+from modbus_connection import (
+    ModbusConnectionError,
+    ModbusError,
+    ModbusTcpParams,
+    ModbusTimeoutError,
+)
 import voluptuous as vol
 
 from homeassistant.components.modbus import async_get_temporary_unit
@@ -21,7 +27,12 @@ from homeassistant.helpers.selector import (
     SelectSelectorMode,
 )
 
-from .applications import APPLICATIONS
+from .applications import (
+    APPLICATIONS,
+    Application,
+    detect_application,
+    is_unsupported,
+)
 from .const import (
     APP_KEY_REGISTER,
     APP_SUBTYPE_REGISTER,
@@ -43,6 +54,10 @@ from .device import (
 _LOGGER = logging.getLogger(__name__)
 
 CONF_NAME: Final = "name"
+
+ISSUE_URL: Final = (
+    "https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant/issues"
+)
 
 #: The operating mode of the heating circuit proves the controller answers on
 #: the given host and port. The application key and subtype identify the loaded
@@ -81,9 +96,11 @@ def _application_matches(application_key: str, probed: dict[str, int | None]) ->
 
     Only a value the controller actually reported can contradict the selection:
     a register that did not answer never blocks the setup, and an application
-    that declares no expected key (A247.1) is not checked at all.
+    that is not strict (A247.1) is not checked at all.
     """
     application = APPLICATIONS[application_key]
+    if not application.strict:
+        return True
     for expected, actual in (
         (application.expected_app_key, probed.get("app_key")),
         (application.expected_subtype, probed.get("app_subtype")),
@@ -93,10 +110,44 @@ def _application_matches(application_key: str, probed: dict[str, int | None]) ->
     return True
 
 
+def _connection_error(err: Exception) -> str:
+    """Return the key of the message that explains a failed probe."""
+    if isinstance(err, ModbusTimeoutError):
+        return "timeout"
+    if isinstance(err, ModbusConnectionError):
+        return "cannot_connect"
+    if isinstance(err, ModbusError):
+        return "no_ecl"
+    # Home Assistant holds the device open with other link settings.
+    return "device_in_use"
+
+
+def _application_schema(applications: Iterable[Application]) -> vol.Schema:
+    """Build the form that asks for the application."""
+    return vol.Schema(
+        {
+            vol.Required(CONF_APPLICATION, default=DEFAULT_APPLICATION): SelectSelector(
+                SelectSelectorConfig(
+                    options=[
+                        SelectOptionDict(value=application.key, label=application.name)
+                        for application in applications
+                    ],
+                    mode=SelectSelectorMode.DROPDOWN,
+                )
+            )
+        }
+    )
+
+
 class DanfossEcl310ConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle setting up a Danfoss ECL 310 from the UI."""
 
     VERSION = 1
+
+    def __init__(self) -> None:
+        """Set up the data the steps hand on to each other."""
+        self._data: dict[str, Any] = {}
+        self._probed: dict[str, int | None] = {}
 
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
@@ -113,8 +164,9 @@ class DanfossEcl310ConfigFlow(ConfigFlow, domain=DOMAIN):
 
             try:
                 probed = await _async_probe(self.hass, user_input)
-            except (ModbusError, HomeAssistantError):
-                errors["base"] = "cannot_connect"
+            except (ModbusError, HomeAssistantError) as err:
+                _LOGGER.debug("Probing the controller failed: %s", err)
+                errors["base"] = _connection_error(err)
             except Exception:
                 _LOGGER.exception("Unexpected error while probing the controller")
                 errors["base"] = "unknown"
@@ -125,12 +177,14 @@ class DanfossEcl310ConfigFlow(ConfigFlow, domain=DOMAIN):
                     serial_unique_id(probed) or user_input[CONF_HOST]
                 )
                 self._abort_if_unique_id_configured(updates=address)
-                if _application_matches(user_input[CONF_APPLICATION], probed):
-                    return self.async_create_entry(
-                        title=user_input.get(CONF_NAME) or self._default_name(),
-                        data=user_input,
-                    )
-                errors[CONF_APPLICATION] = "application_mismatch"
+                self._data = user_input
+                self._probed = probed
+                app_key, subtype = probed.get("app_key"), probed.get("app_subtype")
+                if detect_application(app_key, subtype) is not None:
+                    return await self.async_step_detected()
+                if is_unsupported(app_key, subtype):
+                    return await self.async_step_unsupported()
+                return await self.async_step_application()
 
         return self.async_show_form(
             step_id="user",
@@ -138,6 +192,63 @@ class DanfossEcl310ConfigFlow(ConfigFlow, domain=DOMAIN):
                 self._user_schema(), user_input
             ),
             errors=errors,
+        )
+
+    async def async_step_detected(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Confirm the application the controller reports."""
+        application = detect_application(
+            self._probed.get("app_key"), self._probed.get("app_subtype")
+        )
+        assert application is not None
+        if user_input is not None:
+            return self._async_create(application.key)
+        return self.async_show_form(
+            step_id="detected",
+            data_schema=vol.Schema({}),
+            description_placeholders={"application": application.name},
+        )
+
+    async def async_step_application(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Ask for the application when the controller did not report one."""
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            if _application_matches(user_input[CONF_APPLICATION], self._probed):
+                return self._async_create(user_input[CONF_APPLICATION])
+            errors[CONF_APPLICATION] = "application_mismatch"
+        return self.async_show_form(
+            step_id="application",
+            data_schema=_application_schema(APPLICATIONS.values()),
+            errors=errors,
+        )
+
+    async def async_step_unsupported(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Explain that the application has no profile and offer the closest one."""
+        if user_input is not None:
+            return self._async_create(user_input[CONF_APPLICATION])
+        return self.async_show_form(
+            step_id="unsupported",
+            data_schema=_application_schema(
+                application
+                for application in APPLICATIONS.values()
+                if not application.strict
+            ),
+            description_placeholders={
+                "reported": f"{self._probed['app_key']}.{self._probed['app_subtype']}",
+                "issue_url": ISSUE_URL,
+            },
+        )
+
+    def _async_create(self, application_key: str) -> ConfigFlowResult:
+        """Create the entry with the chosen application."""
+        return self.async_create_entry(
+            title=self._data.get(CONF_NAME) or self._default_name(),
+            data={**self._data, CONF_APPLICATION: application_key},
         )
 
     async def async_step_reconfigure(
@@ -150,8 +261,9 @@ class DanfossEcl310ConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             try:
                 probed = await _async_probe(self.hass, user_input)
-            except (ModbusError, HomeAssistantError):
-                errors["base"] = "cannot_connect"
+            except (ModbusError, HomeAssistantError) as err:
+                _LOGGER.debug("Probing the controller failed: %s", err)
+                errors["base"] = _connection_error(err)
             except Exception:
                 _LOGGER.exception("Unexpected error while probing the controller")
                 errors["base"] = "unknown"
@@ -196,17 +308,6 @@ class DanfossEcl310ConfigFlow(ConfigFlow, domain=DOMAIN):
             {
                 vol.Required(CONF_HOST): str,
                 vol.Required(CONF_PORT, default=DEFAULT_PORT): cv.port,
-                vol.Required(
-                    CONF_APPLICATION, default=DEFAULT_APPLICATION
-                ): SelectSelector(
-                    SelectSelectorConfig(
-                        options=[
-                            SelectOptionDict(value=key, label=application.name)
-                            for key, application in APPLICATIONS.items()
-                        ],
-                        mode=SelectSelectorMode.DROPDOWN,
-                    )
-                ),
                 vol.Optional(CONF_NAME, default=self._default_name()): str,
             }
         )

@@ -48,14 +48,14 @@ unit is not part of the setup form.
 | **P330.7** | A master circuit with two heating circuits, no DHW | 91 sensors, 14 weekly-program sensors, 3 valve movement sensors, 4 number entities, 2 select entities, 84 weekly-program time entities, 3 polling interval entities |
 | **A230.1** | One heating circuit, no DHW | 54 register sensors, 14 weekly-program sensors, 1 valve movement sensor, 9 number entities, 3 polling interval entities |
 
-A247.1 is the default. An entry created before the application became selectable carries no
+An entry created before the application became selectable carries no
 application value and is treated as A247.1, so existing installs need no migration and keep their
 entity IDs.
 
-When P330.7 or A230.1 is selected, setup reads the application key (register 2060) and the subtype (register
-2061) and refuses a controller that reports different values. The application is fixed for the life
-of an entry, because the entities are created from its register map: reconfigure changes the address
-only, and refuses a controller that runs another application.
+Setup reads the application key (register 2060) and the subtype (register 2061) and suggests the
+matching profile. P330.7 and A230.1 are refused on a controller that reports different values. The
+application is fixed for the life of an entry, because the entities are created from its register
+map: reconfigure changes the address only, and refuses a controller that runs another application.
 
 Application notes:
 
@@ -120,12 +120,18 @@ The Marketplace is part of Home Assistant 2026.11 and newer.
 
 1. Go to **Settings** > **Devices & Services**.
 2. Choose **Add integration** and search for **Danfoss ECL 310**.
-3. Enter the IP address and port of the controller.
-4. Select the application loaded on the controller (default A247.1).
-5. Optionally change the name, then submit.
+3. Enter the IP address of the controller. It is shown on the controller under **Menu** > **System** >
+   **Ethernet**. Give the controller a fixed address in your router so it does not change.
+4. Optionally change the name, then submit.
+5. Confirm the application the integration found on the controller.
 
-The connection is verified before the entry is created, so a wrong address is reported as
-*Failed to connect* instead of creating a broken device. To point an existing entry at a new address,
+If the controller does not report its application, select the one it shows on the display. If there is
+no profile for it yet, setup says so and offers A247.1 as the closest one. Some values are missing or
+wrong then, so do not change settings from Home Assistant, and open an issue with the diagnostics
+file.
+
+The connection is verified before the entry is created. If it fails, the form says whether there was
+no connection, no answer in time or an answer that does not fit an ECL 310. To point an existing entry at a new address,
 use **Reconfigure** on the integration's menu. Several controllers can be added; each appears as its
 own device. A controller is recognised by its serial number, so adding a known one again under a new
 address updates its entry instead of creating a second one.

@@ -4,9 +4,12 @@
       "already_configured": "L'appareil est déjà configuré"
     },
     "error": {
-      "cannot_connect": "Échec de la connexion",
+      "cannot_connect": "Aucune connexion à cette adresse. Vérifiez l'adresse IP et le port, et que le régulateur est sur le réseau.",
       "application_mismatch": "Le régulateur utilise une autre application que celle sélectionnée",
-      "unknown": "Erreur inattendue"
+      "unknown": "Erreur inattendue",
+      "timeout": "Pas de réponse à temps. Vérifiez l'adresse IP. Si elle est correcte, un autre programme utilise peut-être la connexion Modbus du régulateur.",
+      "no_ecl": "L'appareil a répondu, mais pas comme un ECL 310. Vérifiez que l'adresse IP est bien celle du régulateur.",
+      "device_in_use": "Home Assistant utilise déjà cet appareil avec d'autres réglages Modbus. Supprimez d'abord son entrée de la configuration Modbus."
     },
     "step": {
       "user": {
@@ -15,8 +18,36 @@
         "data": {
           "host": "Adresse IP",
           "port": "Port",
-          "application": "Application",
           "name": "Nom (ex. ECL 1)"
+        },
+        "data_description": {
+          "host": "Affichée sur le régulateur sous Menu > System > Ethernet. Attribuez-lui une adresse fixe dans le routeur pour qu'elle ne change pas.",
+          "port": "Le régulateur utilise 502. Ne le modifiez que si votre réseau redirige un autre port.",
+          "name": "Nom de l'appareil et début des ID d'entité. Les tableaux de bord fournis attendent le nom indiqué dans leurs instructions."
+        }
+      },
+      "detected": {
+        "title": "Application {application} détectée",
+        "description": "Le régulateur utilise l'application {application}. Ses entités sont créées lors de la validation."
+      },
+      "application": {
+        "title": "Sélectionner l'application",
+        "description": "Le régulateur a répondu, mais n'a pas indiqué son application. Sélectionnez celle affichée à l'écran. Elle ne peut pas être modifiée ensuite.",
+        "data": {
+          "application": "Application"
+        },
+        "data_description": {
+          "application": "Le régulateur affiche le nom de son application à l'écran, par exemple A247.1."
+        }
+      },
+      "unsupported": {
+        "title": "L'application {reported} n'est pas encore prise en charge",
+        "description": "Le régulateur indique l'application {reported}, pour laquelle il n'existe pas de profil. Vous pouvez continuer avec le profil le plus proche. Certaines valeurs seront absentes ou fausses, ne modifiez donc aucun réglage depuis Home Assistant.\n\nPour que l'application soit prise en charge, ouvrez un [ticket]({issue_url}) et joignez le fichier de diagnostic de l'intégration.",
+        "data": {
+          "application": "Application"
+        },
+        "data_description": {
+          "application": "Le régulateur affiche le nom de son application à l'écran, par exemple A247.1."
         }
       },
       "reconfigure": {
@@ -25,6 +56,10 @@
         "data": {
           "host": "Adresse IP",
           "port": "Port"
+        },
+        "data_description": {
+          "host": "Affichée sur le régulateur sous Menu > System > Ethernet. Attribuez-lui une adresse fixe dans le routeur pour qu'elle ne change pas.",
+          "port": "Le régulateur utilise 502. Ne le modifiez que si votre réseau redirige un autre port."
         }
       }
     }

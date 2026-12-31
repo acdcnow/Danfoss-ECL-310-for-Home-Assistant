@@ -4,9 +4,12 @@
       "already_configured": "Device is already configured"
     },
     "error": {
-      "cannot_connect": "Failed to connect",
+      "cannot_connect": "No connection to this address. Check the IP address and the port, and that the controller is on the network.",
       "application_mismatch": "The controller runs a different application than the one selected",
-      "unknown": "Unexpected error"
+      "unknown": "Unexpected error",
+      "timeout": "No answer in time. Check the IP address. If it is correct, another program may be using the Modbus connection of the controller.",
+      "no_ecl": "The device answered, but not like an ECL 310. Check that the IP address belongs to the controller.",
+      "device_in_use": "Home Assistant already uses this device with other Modbus settings. Remove its entry from the Modbus configuration first."
     },
     "step": {
       "user": {
@@ -15,8 +18,36 @@
         "data": {
           "host": "IP address",
           "port": "Port",
-          "application": "Application",
           "name": "Name (e.g. ECL 1)"
+        },
+        "data_description": {
+          "host": "Shown on the controller under Menu > System > Ethernet. Give the controller a fixed address in your router so it does not change.",
+          "port": "The controller uses 502. Change it only if your network forwards another port.",
+          "name": "Used for the device and at the start of the entity IDs. The dashboards that come with the integration expect the name given in their instructions."
+        }
+      },
+      "detected": {
+        "title": "Application {application} found",
+        "description": "The controller runs application {application}. Its entities are created when you submit."
+      },
+      "application": {
+        "title": "Select the application",
+        "description": "The controller answered but did not report its application. Select the one it shows on the display. It cannot be changed later.",
+        "data": {
+          "application": "Application"
+        },
+        "data_description": {
+          "application": "The controller shows the name of its application, for example A247.1, on the display."
+        }
+      },
+      "unsupported": {
+        "title": "Application {reported} is not supported yet",
+        "description": "The controller reports application {reported}, and there is no profile for it. You can continue with the closest profile. Some values will be missing or wrong then, so do not change any settings from Home Assistant.\n\nTo get the application supported, open an [issue]({issue_url}) and attach the diagnostics file of the integration.",
+        "data": {
+          "application": "Application"
+        },
+        "data_description": {
+          "application": "The controller shows the name of its application, for example A247.1, on the display."
         }
       },
       "reconfigure": {
@@ -25,6 +56,10 @@
         "data": {
           "host": "IP address",
           "port": "Port"
+        },
+        "data_description": {
+          "host": "Shown on the controller under Menu > System > Ethernet. Give the controller a fixed address in your router so it does not change.",
+          "port": "The controller uses 502. Change it only if your network forwards another port."
         }
       }
     }
