@@ -4,12 +4,12 @@
 #  The editable table of the weekly program, one card per weekday, six cells
 #  per card: start and stop of the three comfort periods.
 #
-#  BEFORE PASTING: Home Assistant builds an entity id from the device name and
-#  the entity name, so the ids below read
+#  BEFORE PASTING: the ids below read
 #      time.configuration_schedule_heating_monday_p1_start
-#  while the weekly program sits on the device called "Configuration". If you
-#  renamed that device, replace the prefix - the entity picker in the UI shows
-#  the real ids, or filter by "Configuration".
+#  The weekly program now sits on the schedule devices "Heating Schedule",
+#  "DHW Schedule" and "Circulation Pump P3 Schedule" (since 1.7.0), but the
+#  entity ids keep their original Configuration prefix on purpose. The entity
+#  picker in the UI shows the real ids, or filter by "Schedule".
 #
 #  How to install
 #  --------------

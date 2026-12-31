@@ -46,6 +46,8 @@ from .const import (
     SCHEDULE_CIRCUITS,
     SCHEDULE_CIRCUITS_P330_7,
     SCHEDULE_DAYS,
+    SCHEDULE_GROUPS_A230_1,
+    SCHEDULE_GROUPS_A247_1,
     SCHEDULE_GROUPS_P330_7,
     SCHEDULE_TIME_ENTITIES_P330_7,
     SENSORS_SETTINGS,
@@ -122,6 +124,7 @@ APPLICATION_A247_1_PROFILE: Final = Application(
     switches=SWITCH_ENTITIES,
     schedule_times=SCHEDULE_TIME_ENTITIES,
     schedules=SCHEDULE_CIRCUITS,
+    schedule_groups=SCHEDULE_GROUPS_A247_1,
 )
 
 
@@ -691,6 +694,7 @@ APPLICATION_A230_1_PROFILE: Final = Application(
     ),
     # Day sensors only: writing the weekly program is untested on A230.1.
     schedules=(("Heating", 1), ("Relay P2", 2)),
+    schedule_groups=SCHEDULE_GROUPS_A230_1,
     expected_app_key=230,
     expected_subtype=1,
 )

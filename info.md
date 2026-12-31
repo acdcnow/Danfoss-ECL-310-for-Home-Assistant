@@ -16,9 +16,12 @@ setpoints back to the controller.
   integration, so this integration never opens a competing socket and other Modbus integrations can
   talk to the same controller.
 - **Entities on child devices.** The controller itself carries the identity; Controls, DHW Circuit,
-  Sensors, Pumps, Configuration and Diagnostics each hold their own values, so entities are not all
-  piled onto one page. P330.7 entries get a device per circuit and one for the M-Bus meters; A230.1
-  entries use Controls, Sensors, Pumps, Configuration and Diagnostics.
+  Sensors, Pumps, the schedule devices (Heating Schedule, DHW Schedule, Circulation Pump P3
+  Schedule), Polling Intervals, Configuration and Diagnostics each hold their own values, so
+  entities are not all piled onto one page. P330.7 entries get a device per circuit and one for the
+  M-Bus meters; A230.1 entries use Controls, Sensors, Pumps, Heating Schedule, Relay P2 Schedule,
+  Polling Intervals, Configuration and Diagnostics. Moving the schedule and polling entities to
+  their own devices does not rename them or change their entity IDs.
 - **Setpoint control** for comfort and setback temperatures, the heat curve and, on A247.1, the
   optimisation, the pump and valve protection, the return temperature limit, the demand offsets, the
   frost protection, the DHW charging settings and valve loop, the summer/winter changeover and the DHW

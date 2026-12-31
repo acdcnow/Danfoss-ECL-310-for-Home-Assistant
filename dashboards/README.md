@@ -57,7 +57,7 @@ device name for entities that use it), so the prefix is the group rather than th
 | Controls | `controls_` | `set_target_comfort`, `set_target_setback`, `curve_slope` and the six `curve_*` inputs |
 | Sensors | `sensors_` | temperatures, operating modes, valve travel, movement, return and summer limits |
 | Pumps | `pumps_` | `mode_pump_p1..p3`, `mode_manual_pump_p1..p3` |
-| Configuration | `configuration_` | `interval_status`, `interval_temp` |
+| Polling Intervals / schedule devices | `configuration_` | `interval_status`, `interval_temp` (the entity IDs keep the original Configuration prefix) |
 | Diagnostics | `diagnostics_` | the limits, the setpoint read-backs and the system information |
 
 Two things to keep in mind while replacing:

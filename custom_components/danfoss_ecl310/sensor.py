@@ -16,6 +16,7 @@ from .const import (
     decode_sensor_value,
     device_group_for_sensor,
     schedule_entity_name,
+    schedule_legacy_entity_id,
     schedule_period_keys,
 )
 from .weekly import describe
@@ -122,6 +123,9 @@ class DanfossScheduleSensor(CoordinatorEntity[DanfossCoordinator], SensorEntity)
         self._attr_name = schedule_entity_name(
             "Schedule:", label, application.schedule_days[day]
         )
+        if label:
+            # Keep the entity id the entity had on the Configuration device.
+            self.entity_id = schedule_legacy_entity_id("sensor", self._attr_name)
         self._attr_unique_id = f"{entry.entry_id}_sched_c{circuit}_d{day}"
         self._attr_device_info = runtime.device_info[
             application.schedule_groups.get(circuit, GROUP_CONFIGURATION)

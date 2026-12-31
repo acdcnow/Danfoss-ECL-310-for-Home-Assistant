@@ -10,8 +10,9 @@ from danfoss_ecl310.applications import (
     APPLICATION_P330_7_PROFILE,
 )
 from danfoss_ecl310.const import (
-    GROUP_CONFIGURATION,
+    GROUP_SCHEDULE_CIRCULATION,
     SCHEDULE_TIME_ENTITIES,
+    schedule_legacy_entity_id,
     schedule_register,
     schedule_registers,
 )
@@ -51,8 +52,12 @@ def test_p3_time_entity_matches_existing_schedule_naming() -> None:
     entry = _by_key(SCHEDULE_TIME_ENTITIES, "sched_c3_d0_p1_start")
 
     assert entry["name"] == "Schedule: Circulation Pump P3 Monday P1 Start"
+    assert entry["entity_id"] == (
+        "time.configuration_schedule_circulation_pump_p3_monday_p1_start"
+    )
+    assert entry["entity_id"] == schedule_legacy_entity_id("time", entry["name"])
     assert entry["address"] == 3309
-    assert entry["device_group"] == GROUP_CONFIGURATION
+    assert entry["device_group"] == GROUP_SCHEDULE_CIRCULATION
 
 
 def test_other_applications_keep_their_schedule_circuits() -> None:

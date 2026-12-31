@@ -78,6 +78,8 @@ class DanfossScheduleTime(CoordinatorEntity[DanfossCoordinator], TimeEntity):
         )[config["period"] - 1]
 
         self._attr_name = config["name"]
+        if entity_id := config.get("entity_id"):
+            self.entity_id = entity_id
         self._attr_unique_id = f"{entry.entry_id}_time_{config['address']}"
         self._attr_device_info = runtime.device_info[
             config.get("device_group", GROUP_CONFIGURATION)
