@@ -268,7 +268,7 @@
         },
         "circuit": {
           "name": "Circuito",
-          "description": "1 scrive nel riscaldamento, 2 nell'acqua calda sanitaria."
+          "description": "1 scrive nel riscaldamento, 2 nell'acqua calda sanitaria, 3 nella pompa di circolazione ACS P3 (A247.1)."
         },
         "dry_run": {
           "name": "Simulazione",

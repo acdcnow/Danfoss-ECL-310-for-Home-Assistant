@@ -51,17 +51,19 @@ class DanfossEntity(Entity):
         *,
         translation_key: str | None = None,
         translation_placeholders: Mapping[str, str] | None = None,
+        entity_id: str | None = None,
     ) -> None:
         """Set the device, the translated name and the English entity id.
 
         Home Assistant only uses the entity id when it registers an entity for
-        the first time. An entity it already knows keeps the id it has.
+        the first time. An entity it already knows keeps the id it has. Pass
+        ``entity_id`` where the id differs from the device and the name.
         """
         self._attr_device_info = entry.runtime_data.device_info[group]
         self._attr_translation_key = translation_key or translation_key_for(name)
         if translation_placeholders is not None:
             self._attr_translation_placeholders = translation_placeholders
-        self.entity_id = (
+        self.entity_id = entity_id or (
             f"{platform}.{slugify(f'{entry.title} {GROUP_NAMES[group]} {name}')}"
         )
 

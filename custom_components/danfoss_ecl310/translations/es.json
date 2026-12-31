@@ -268,7 +268,7 @@
         },
         "circuit": {
           "name": "Circuito",
-          "description": "1 escribe en calefacción, 2 en ACS."
+          "description": "1 escribe en calefacción, 2 en ACS, 3 en la bomba de circulación de ACS P3 (A247.1)."
         },
         "dry_run": {
           "name": "Simulación",

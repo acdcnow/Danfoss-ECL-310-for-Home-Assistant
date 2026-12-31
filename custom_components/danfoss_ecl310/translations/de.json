@@ -83,6 +83,21 @@
     "dhw": {
       "name": "Warmwasserkreis"
     },
+    "schedule_heating": {
+      "name": "Zeitplan Heizung"
+    },
+    "schedule_dhw": {
+      "name": "Zeitplan Warmwasser"
+    },
+    "schedule_circulation": {
+      "name": "Zeitplan Zirkulationspumpe P3"
+    },
+    "schedule_relay_p2": {
+      "name": "Zeitplan Relais P2"
+    },
+    "polling": {
+      "name": "Abfrageintervalle"
+    },
     "configuration": {
       "name": "Konfiguration"
     },
@@ -598,6 +613,27 @@
           "1": "Ein"
         }
       },
+      "schedule_circulation_pump_p3_friday": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Freitag"
+      },
+      "schedule_circulation_pump_p3_monday": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Montag"
+      },
+      "schedule_circulation_pump_p3_saturday": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Samstag"
+      },
+      "schedule_circulation_pump_p3_sunday": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Sonntag"
+      },
+      "schedule_circulation_pump_p3_thursday": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Donnerstag"
+      },
+      "schedule_circulation_pump_p3_tuesday": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Dienstag"
+      },
+      "schedule_circulation_pump_p3_wednesday": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Mittwoch"
+      },
       "schedule_dhw_friday": {
         "name": "Zeitplan: Warmwasser Freitag"
       },
@@ -869,6 +905,48 @@
       }
     },
     "time": {
+      "schedule_circulation_pump_p3_friday_start": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Freitag P{period} Start"
+      },
+      "schedule_circulation_pump_p3_friday_stop": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Freitag P{period} Ende"
+      },
+      "schedule_circulation_pump_p3_monday_start": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Montag P{period} Start"
+      },
+      "schedule_circulation_pump_p3_monday_stop": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Montag P{period} Ende"
+      },
+      "schedule_circulation_pump_p3_saturday_start": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Samstag P{period} Start"
+      },
+      "schedule_circulation_pump_p3_saturday_stop": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Samstag P{period} Ende"
+      },
+      "schedule_circulation_pump_p3_sunday_start": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Sonntag P{period} Start"
+      },
+      "schedule_circulation_pump_p3_sunday_stop": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Sonntag P{period} Ende"
+      },
+      "schedule_circulation_pump_p3_thursday_start": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Donnerstag P{period} Start"
+      },
+      "schedule_circulation_pump_p3_thursday_stop": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Donnerstag P{period} Ende"
+      },
+      "schedule_circulation_pump_p3_tuesday_start": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Dienstag P{period} Start"
+      },
+      "schedule_circulation_pump_p3_tuesday_stop": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Dienstag P{period} Ende"
+      },
+      "schedule_circulation_pump_p3_wednesday_start": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Mittwoch P{period} Start"
+      },
+      "schedule_circulation_pump_p3_wednesday_stop": {
+        "name": "Zeitplan: Zirkulationspumpe P3 Mittwoch P{period} Ende"
+      },
       "schedule_dhw_friday_start": {
         "name": "Zeitplan: Warmwasser Freitag P{period} Start"
       },
@@ -1008,7 +1086,7 @@
         },
         "circuit": {
           "name": "Kreis",
-          "description": "Nummer des Kreises: 1 ist die Heizung oder Heizkreis 1, 2 das Warmwasser oder bei der P330.7 Heizkreis 2."
+          "description": "Nummer des Kreises: 1 ist die Heizung oder Heizkreis 1, 2 das Warmwasser oder bei der P330.7 Heizkreis 2, 3 die Warmwasser-Zirkulationspumpe P3 (A247.1)."
         },
         "dry_run": {
           "name": "Probelauf",

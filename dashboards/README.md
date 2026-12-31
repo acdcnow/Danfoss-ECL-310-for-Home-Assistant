@@ -21,7 +21,7 @@ Two views in one file, switched with a helper:
 | File | Purpose |
 | --- | --- |
 | `ecl310-dashboard.yaml` | the dashboard view - paste this into the dashboard |
-| `ecl310-weekly-program.yaml` | the weekly program as a table of 84 editable time cells, one card per weekday, plus buttons for `danfoss_ecl310.import_weekly_program` |
+| `ecl310-weekly-program.yaml` | the weekly program as a table of 126 editable time cells across heating, DHW and the circulation pump P3, one card per weekday, plus buttons for `danfoss_ecl310.import_weekly_program` |
 | `ecl310-helpers.yaml` | Home Assistant package with the **one** helper the dashboard needs: `input_boolean.expert_mode`, the switch between the two views |
 | `preview/index.html` | offline preview of the dashboard - open it in a browser, no Home Assistant needed |
 | `preview/fetch_icons.py` | regenerates `preview/icons.js` (Material Design Icons used by the preview) |
@@ -57,7 +57,7 @@ device name for entities that use it), so the prefix is the group rather than th
 | Controls | `controls_` | `set_target_comfort`, `set_target_setback`, `curve_slope` and the six `curve_*` inputs |
 | Sensors | `sensors_` | temperatures, operating modes, valve travel, movement, return and summer limits |
 | Pumps | `pumps_` | `mode_pump_p1..p3`, `mode_manual_pump_p1..p3` |
-| Configuration | `configuration_` | `interval_status`, `interval_temp` |
+| Polling Intervals / schedule devices | `configuration_` | `interval_status`, `interval_temp` (the entity IDs keep the original Configuration prefix) |
 | Diagnostics | `diagnostics_` | the limits, the setpoint read-backs and the system information |
 
 Two things to keep in mind while replacing:

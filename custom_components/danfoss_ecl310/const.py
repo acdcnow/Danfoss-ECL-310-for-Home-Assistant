@@ -56,6 +56,7 @@ from typing import Any, Final
 
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.const import EntityCategory, UnitOfTemperature, UnitOfTime
+from homeassistant.util import slugify
 
 DOMAIN: Final = "danfoss_ecl310"
 
@@ -92,6 +93,37 @@ DEFAULT_INTERVAL_SETTINGS: Final = 600
 #: Ceiling for a single block read, below the protocol limit of 125 registers.
 MAX_BLOCK_LENGTH: Final = 100
 
+#: Raw value an unconnected temperature input reports. The controller's own
+#: display shows ``--`` for the 192.00 °C marker.
+NO_SENSOR_RAW: Final = 19200
+
+
+def decode_sensor_value(config: Mapping[str, Any], raw: int | None) -> Any:
+    """Decode one raw register for a sensor.
+
+    Unconnected temperature inputs report 192.00 °C. That is the controller's
+    "no sensor" marker, not a reading, so it becomes ``None`` (unknown in Home
+    Assistant) just like the ``--`` on the controller's display.
+    """
+    if raw is None:
+        return None
+    if (
+        config.get("device_class") == SensorDeviceClass.TEMPERATURE
+        and raw == NO_SENSOR_RAW
+    ):
+        return None
+    if (value_fn := config.get("value_fn")) is not None:
+        return value_fn(raw)
+    scale = config.get("scale", 1)
+    value: int | float = raw * scale if scale != 1 else raw
+    if config.get("trans_key") is not None:
+        # The state translations are keyed by the plain status code
+        # ("0", "1", ...), so an integral float must not become "0.0".
+        if isinstance(value, float) and value.is_integer():
+            value = int(value)
+        return str(value)
+    return value
+
 
 # --- Entity grouping ------------------------------------------------------------
 # The entities are spread over several devices: one for the controller itself and
@@ -112,6 +144,14 @@ GROUP_CIRCUIT_2: Final = "circuit_2"
 #: settings are kept apart from the heating circuit's, so the two sets of
 #: sliders do not share one page.
 GROUP_DHW: Final = "dhw"
+#: Weekly programs and polling intervals used to share the Configuration
+#: device. They now have topic devices of their own; the entities keep their
+#: names, unique ids and ``configuration_`` entity ids.
+GROUP_SCHEDULE_HEATING: Final = "schedule_heating"
+GROUP_SCHEDULE_DHW: Final = "schedule_dhw"
+GROUP_SCHEDULE_CIRCULATION: Final = "schedule_circulation"
+GROUP_SCHEDULE_RELAY_P2: Final = "schedule_relay_p2"
+GROUP_POLLING: Final = "polling"
 GROUP_CONFIGURATION: Final = "configuration"
 GROUP_DIAGNOSTICS: Final = "diagnostics"
 
@@ -127,6 +167,11 @@ GROUP_NAMES: Final[dict[str, str]] = {
     GROUP_CIRCUIT_1: "Heating Circuit 1",
     GROUP_CIRCUIT_2: "Heating Circuit 2",
     GROUP_DHW: "DHW Circuit",
+    GROUP_SCHEDULE_HEATING: "Heating Schedule",
+    GROUP_SCHEDULE_DHW: "DHW Schedule",
+    GROUP_SCHEDULE_CIRCULATION: "Circulation Pump P3 Schedule",
+    GROUP_SCHEDULE_RELAY_P2: "Relay P2 Schedule",
+    GROUP_POLLING: "Polling Intervals",
     GROUP_CONFIGURATION: "Configuration",
     GROUP_DIAGNOSTICS: "Diagnostics",
 }
@@ -508,10 +553,13 @@ SWITCH_ENTITIES: Final[list[dict[str, Any]]] = [
 # inconsistent: it is part of the entity's unique id, and changing it would
 # orphan the interval entities of existing installs.
 INTERVAL_ENTITIES: Final[list[dict[str, Any]]] = [
-    {"key": "interval_fast", "name": "Interval: Status", "coordinator": "status", "default": DEFAULT_INTERVAL_STATUS, "icon": "mdi:timer-refresh", "category": EntityCategory.CONFIG, "min": 15, "max": 600, "step": 5},
-    {"key": "interval_temp", "name": "Interval: Temperature", "coordinator": "temperature", "default": DEFAULT_INTERVAL_TEMPERATURE, "icon": "mdi:timer-refresh", "category": EntityCategory.CONFIG, "min": 15, "max": 600, "step": 5},
+    # ``entity_id`` is the id these sliders had on the Configuration device.
+    # Keeping it explicit preserves the id now that they live on the Polling
+    # Intervals device.
+    {"key": "interval_fast", "name": "Interval: Status", "entity_id": "number.configuration_interval_status", "device_group": GROUP_POLLING, "coordinator": "status", "default": DEFAULT_INTERVAL_STATUS, "icon": "mdi:timer-refresh", "category": EntityCategory.CONFIG, "min": 15, "max": 600, "step": 5},
+    {"key": "interval_temp", "name": "Interval: Temperature", "entity_id": "number.configuration_interval_temperature", "device_group": GROUP_POLLING, "coordinator": "temperature", "default": DEFAULT_INTERVAL_TEMPERATURE, "icon": "mdi:timer-refresh", "category": EntityCategory.CONFIG, "min": 15, "max": 600, "step": 5},
     # Settings change rarely, so the ceiling is an hour rather than 10 minutes.
-    {"key": "interval_settings", "name": "Interval: Settings", "coordinator": "settings", "default": DEFAULT_INTERVAL_SETTINGS, "icon": "mdi:timer-refresh", "category": EntityCategory.CONFIG, "min": 60, "max": 3600, "step": 30},
+    {"key": "interval_settings", "name": "Interval: Settings", "entity_id": "number.configuration_interval_settings", "device_group": GROUP_POLLING, "coordinator": "settings", "default": DEFAULT_INTERVAL_SETTINGS, "icon": "mdi:timer-refresh", "category": EntityCategory.CONFIG, "min": 60, "max": 3600, "step": 30},
 ]
 
 
@@ -549,9 +597,12 @@ SCHEDULE_DAYS: Final[tuple[str, ...]] = (
 )
 
 #: Circuits that carry a weekly program, as (label, circuit number).
+#: A247.1 also schedules the DHW circulation pump P3 (``Schedule circ. P``) at
+#: circuit 3, parameter 3310 ff.
 SCHEDULE_CIRCUITS: Final[tuple[tuple[str, int], ...]] = (
     ("Heating", 1),
     ("DHW", 2),
+    ("Circulation Pump P3", 3),
 )
 
 #: P330.7 has two heating circuits and no hot water circuit. Their programs sit at
@@ -606,10 +657,16 @@ def schedule_entity_name(*parts: str) -> str:
     return " ".join(part for part in parts if part)
 
 
+def schedule_legacy_entity_id(domain: str, name: str) -> str:
+    """Return the entity id the entity had while on the Configuration device."""
+    return f"{domain}.configuration_{slugify(name)}"
+
+
 def _schedule_time_entities(
     circuits: tuple[tuple[str, int], ...] = SCHEDULE_CIRCUITS,
     days: tuple[str, ...] = SCHEDULE_DAYS,
     groups: Mapping[int, str] | None = None,
+    preserve_configuration_id: bool = False,
 ) -> list[dict[str, Any]]:
     """Return one entry per start and stop of the weekly program.
 
@@ -623,33 +680,53 @@ def _schedule_time_entities(
             for period in range(1, SCHEDULE_PERIODS + 1):
                 start = schedule_register(circuit, day, period, stop=False)
                 for part, address in (("start", start), ("stop", start + 1)):
-                    entities.append(
-                        {
-                            "key": _schedule_key(circuit, day, period, part),
-                            "name": schedule_entity_name(
-                                "Schedule:", label, day_label, f"P{period}", part.title()
-                            ),
-                            # One key for the three periods; the period number
-                            # is a placeholder of the translation.
-                            "translation_key": "_".join(
-                                word.lower()
-                                for word in ("schedule", label, day_label, part)
-                                if word
-                            ),
-                            "address": address,
-                            "circuit": circuit,
-                            "day": day,
-                            "period": period,
-                            "part": part,
-                            "coordinator": "schedule",
-                            "device_group": (groups or {}).get(circuit, GROUP_CONFIGURATION),
-                        }
+                    name = schedule_entity_name(
+                        "Schedule:", label, day_label, f"P{period}", part.title()
                     )
+                    config: dict[str, Any] = {
+                        "key": _schedule_key(circuit, day, period, part),
+                        "name": name,
+                        # One key for the three periods; the period number is a
+                        # placeholder of the translation.
+                        "translation_key": "_".join(
+                            word.lower().replace(" ", "_")
+                            for word in ("schedule", label, day_label, part)
+                            if word
+                        ),
+                        "address": address,
+                        "circuit": circuit,
+                        "day": day,
+                        "period": period,
+                        "part": part,
+                        "coordinator": "schedule",
+                        "device_group": (groups or {}).get(circuit, GROUP_CONFIGURATION),
+                    }
+                    if preserve_configuration_id:
+                        config["entity_id"] = schedule_legacy_entity_id(
+                            "time", name
+                        )
+                    entities.append(config)
     return entities
 
 
+#: A247.1 puts each weekly program on a schedule device of its own.
+SCHEDULE_GROUPS_A247_1: Final[dict[int, str]] = {
+    1: GROUP_SCHEDULE_HEATING,
+    2: GROUP_SCHEDULE_DHW,
+    3: GROUP_SCHEDULE_CIRCULATION,
+}
+
+#: A230.1 has the heating program and the Relay P2 program, day sensors only.
+SCHEDULE_GROUPS_A230_1: Final[dict[int, str]] = {
+    1: GROUP_SCHEDULE_HEATING,
+    2: GROUP_SCHEDULE_RELAY_P2,
+}
+
 #: The boundaries of the weekly program as editable time entities.
-SCHEDULE_TIME_ENTITIES: Final[list[dict[str, Any]]] = _schedule_time_entities()
+SCHEDULE_TIME_ENTITIES: Final[list[dict[str, Any]]] = _schedule_time_entities(
+    groups=SCHEDULE_GROUPS_A247_1,
+    preserve_configuration_id=True,
+)
 
 #: The same for P330.7: both heating circuits, each on the device of its circuit.
 SCHEDULE_GROUPS_P330_7: Final[dict[int, str]] = {

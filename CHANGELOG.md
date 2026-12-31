@@ -25,6 +25,54 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   circuit 2. Corrected in English and German.
 - Three French state texts had lost their accents (`R?duit`, `Pr?confort`, `Pr?r?duit`).
 
+## [1.7.0] - 2026-12-31
+
+Splits the overloaded Configuration device into topic-based child devices without renaming any
+entity.
+
+### Changed
+
+- **A247.1 Configuration split.** Configuration carried 155 entities. The weekly programs now live
+  on **Heating Schedule** (7 day sensors + 42 time cells), **DHW Schedule** (49) and **Circulation
+  Pump P3 Schedule** (49). The three polling sliders moved to **Polling Intervals**, leaving only
+  the four controller-wide switches and the power failure duration (5 entities) on **Configuration**.
+- **A230.1 schedules moved to schedule devices.** The read-only day sensors now live on **Heating
+  Schedule** and **Relay P2 Schedule**.
+- **Entity names, entity IDs and unique IDs unchanged.** The moved entities keep their entity names
+  (for example `Schedule: Heating Monday P1 Start`, `Interval: Status`) and explicit
+  `configuration_...` entity IDs, so existing installations keep their registry entries and fresh
+  installations keep the established IDs for dashboards and automations.
+
+## [1.6.1] - 2026-12-31
+
+Bug-fix release for unconnected temperature inputs.
+
+### Fixed
+
+- **Unconnected temperature sensors showed 192.0 °C instead of no value.** Danfoss temperature
+  inputs report the universal 192.00 °C "no sensor" marker when nothing is wired to them - the
+  controller's own display shows `--`. Sensors now decode that raw value (`19200`) to `None`, so
+  Home Assistant shows them as unknown instead of a bogus temperature. This fixes in particular
+  `sensor.sensors_temp_room_eca_a` (`Temp: Room (ECA A)`), which has no ECA room unit connected on
+  A247.1, and applies to the optional temperature inputs of all three profiles.
+
+## [1.6.0] - 2026-12-31
+
+Adds the weekly program of the A247.1 DHW circulation pump P3.
+
+### Added
+
+- **A247.1 circulation pump P3 weekly program.** The controller's `Schedule circ. P` menu is exposed
+  as circuit 3 in the parameter block 3310 ff. (registers 3309-3374). A247.1 now creates seven
+  weekday sensors and 42 editable time entities for `Circulation Pump P3` on the **Configuration**
+  device, and `danfoss_ecl310.import_weekly_program` accepts `circuit: 3`. P330.7 and A230.1 keep
+  their two circuits.
+
+### Documentation
+
+- Updated the README, the bundled `dashboards/ecl310-weekly-program.yaml` and its notes for the
+  third circuit (126 editable time cells on A247.1).
+
 ## [1.5.1] - 2026-12-31
 
 Bug-fix release for issue #13, bundling the P330.7 weekly-program dashboard from PR #14.

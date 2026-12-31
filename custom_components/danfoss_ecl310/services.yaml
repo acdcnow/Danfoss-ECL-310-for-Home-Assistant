@@ -19,6 +19,8 @@ import_weekly_program:
               value: "1"
             - label: DHW (circuit 2; heating circuit 2 on P330.7)
               value: "2"
+            - label: DHW circulation pump P3 (circuit 3; A247.1)
+              value: "3"
     dry_run:
       required: false
       default: false

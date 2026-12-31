@@ -84,6 +84,7 @@ class DanfossScheduleTime(
             config["name"],
             translation_key=config["translation_key"],
             translation_placeholders={"period": str(config["period"])},
+            entity_id=config.get("entity_id"),
         )
         self._attr_unique_id = f"{entry.entry_id}_time_{config['address']}"
 

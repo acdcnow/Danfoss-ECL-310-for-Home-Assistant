@@ -1,7 +1,7 @@
 {
   "domain": "danfoss_ecl310",
   "name": "Danfoss ECL 310",
-  "version": "1.5.1",
+  "version": "1.7.0",
   "categories": ["climate.thermostats_heating"],
   "connectivity": ["modbus"],
   "documentation": "https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant",

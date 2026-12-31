@@ -83,6 +83,21 @@
     "dhw": {
       "name": "DHW Circuit"
     },
+    "schedule_heating": {
+      "name": "Heating Schedule"
+    },
+    "schedule_dhw": {
+      "name": "DHW Schedule"
+    },
+    "schedule_circulation": {
+      "name": "Circulation Pump P3 Schedule"
+    },
+    "schedule_relay_p2": {
+      "name": "Relay P2 Schedule"
+    },
+    "polling": {
+      "name": "Polling Intervals"
+    },
     "configuration": {
       "name": "Configuration"
     },
@@ -598,6 +613,27 @@
           "1": "On"
         }
       },
+      "schedule_circulation_pump_p3_friday": {
+        "name": "Schedule: Circulation Pump P3 Friday"
+      },
+      "schedule_circulation_pump_p3_monday": {
+        "name": "Schedule: Circulation Pump P3 Monday"
+      },
+      "schedule_circulation_pump_p3_saturday": {
+        "name": "Schedule: Circulation Pump P3 Saturday"
+      },
+      "schedule_circulation_pump_p3_sunday": {
+        "name": "Schedule: Circulation Pump P3 Sunday"
+      },
+      "schedule_circulation_pump_p3_thursday": {
+        "name": "Schedule: Circulation Pump P3 Thursday"
+      },
+      "schedule_circulation_pump_p3_tuesday": {
+        "name": "Schedule: Circulation Pump P3 Tuesday"
+      },
+      "schedule_circulation_pump_p3_wednesday": {
+        "name": "Schedule: Circulation Pump P3 Wednesday"
+      },
       "schedule_dhw_friday": {
         "name": "Schedule: DHW Friday"
       },
@@ -869,6 +905,48 @@
       }
     },
     "time": {
+      "schedule_circulation_pump_p3_friday_start": {
+        "name": "Schedule: Circulation Pump P3 Friday P{period} Start"
+      },
+      "schedule_circulation_pump_p3_friday_stop": {
+        "name": "Schedule: Circulation Pump P3 Friday P{period} Stop"
+      },
+      "schedule_circulation_pump_p3_monday_start": {
+        "name": "Schedule: Circulation Pump P3 Monday P{period} Start"
+      },
+      "schedule_circulation_pump_p3_monday_stop": {
+        "name": "Schedule: Circulation Pump P3 Monday P{period} Stop"
+      },
+      "schedule_circulation_pump_p3_saturday_start": {
+        "name": "Schedule: Circulation Pump P3 Saturday P{period} Start"
+      },
+      "schedule_circulation_pump_p3_saturday_stop": {
+        "name": "Schedule: Circulation Pump P3 Saturday P{period} Stop"
+      },
+      "schedule_circulation_pump_p3_sunday_start": {
+        "name": "Schedule: Circulation Pump P3 Sunday P{period} Start"
+      },
+      "schedule_circulation_pump_p3_sunday_stop": {
+        "name": "Schedule: Circulation Pump P3 Sunday P{period} Stop"
+      },
+      "schedule_circulation_pump_p3_thursday_start": {
+        "name": "Schedule: Circulation Pump P3 Thursday P{period} Start"
+      },
+      "schedule_circulation_pump_p3_thursday_stop": {
+        "name": "Schedule: Circulation Pump P3 Thursday P{period} Stop"
+      },
+      "schedule_circulation_pump_p3_tuesday_start": {
+        "name": "Schedule: Circulation Pump P3 Tuesday P{period} Start"
+      },
+      "schedule_circulation_pump_p3_tuesday_stop": {
+        "name": "Schedule: Circulation Pump P3 Tuesday P{period} Stop"
+      },
+      "schedule_circulation_pump_p3_wednesday_start": {
+        "name": "Schedule: Circulation Pump P3 Wednesday P{period} Start"
+      },
+      "schedule_circulation_pump_p3_wednesday_stop": {
+        "name": "Schedule: Circulation Pump P3 Wednesday P{period} Stop"
+      },
       "schedule_dhw_friday_start": {
         "name": "Schedule: DHW Friday P{period} Start"
       },
@@ -1008,7 +1086,7 @@
         },
         "circuit": {
           "name": "Circuit",
-          "description": "Number of the circuit: 1 is heating or heating circuit 1, 2 is DHW or, on P330.7, heating circuit 2."
+          "description": "Number of the circuit: 1 is heating or heating circuit 1, 2 is DHW or, on P330.7, heating circuit 2, 3 is the DHW circulation pump P3 (A247.1)."
         },
         "dry_run": {
           "name": "Dry run",

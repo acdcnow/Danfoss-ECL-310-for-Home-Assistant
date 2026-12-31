@@ -13,8 +13,10 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from . import DanfossCoordinator, DanfossRuntimeData
 from .const import (
     GROUP_CONFIGURATION,
+    decode_sensor_value,
     device_group_for_sensor,
     schedule_entity_name,
+    schedule_legacy_entity_id,
     schedule_period_keys,
 )
 from .entity import DanfossEntity
@@ -68,9 +70,6 @@ class DanfossSensor(DanfossEntity, CoordinatorEntity[DanfossCoordinator], Sensor
 
         self._config = config
         self._key = config["key"]
-        self._scale = config.get("scale", 1)
-        #: A status code is shown through the state translations.
-        self._is_code = config.get("trans_key") is not None
 
         self._identify("sensor", entry, device_group, config["name"])
         self._attr_unique_id = f"{entry.entry_id}_{self._key}"
@@ -88,22 +87,7 @@ class DanfossSensor(DanfossEntity, CoordinatorEntity[DanfossCoordinator], Sensor
     def native_value(self) -> Any:
         """Return the register value, scaled and decoded."""
         raw = self.coordinator.data.get(self._key)
-        if raw is None:
-            return None
-
-        if (value_fn := self._config.get("value_fn")) is not None:
-            return value_fn(raw)
-
-        value: int | float = raw * self._scale if self._scale != 1 else raw
-
-        if self._is_code:
-            # The state translations are keyed by the plain status code
-            # ("0", "1", ...), so an integral float must not become "0.0".
-            if isinstance(value, float) and value.is_integer():
-                value = int(value)
-            return str(value)
-
-        return value
+        return decode_sensor_value(self._config, raw)
 
 
 class DanfossScheduleSensor(
@@ -133,11 +117,14 @@ class DanfossScheduleSensor(
         self._keys = schedule_period_keys(circuit, day)
 
         application = runtime.application
+        name = schedule_entity_name("Schedule:", label, application.schedule_days[day])
         self._identify(
             "sensor",
             entry,
             application.schedule_groups.get(circuit, GROUP_CONFIGURATION),
-            schedule_entity_name("Schedule:", label, application.schedule_days[day]),
+            name,
+            # Keep the entity id the entity had on the Configuration device.
+            entity_id=schedule_legacy_entity_id("sensor", name) if label else None,
         )
         self._attr_unique_id = f"{entry.entry_id}_sched_c{circuit}_d{day}"
 

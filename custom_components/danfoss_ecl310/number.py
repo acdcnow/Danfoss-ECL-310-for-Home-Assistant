@@ -21,7 +21,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import DanfossCoordinator, DanfossRuntimeData
-from .const import DOMAIN, GROUP_CONFIGURATION, GROUP_CONTROLS, INTERVAL_ENTITIES
+from .const import DOMAIN, GROUP_CONTROLS, GROUP_POLLING, INTERVAL_ENTITIES
 from .device import DanfossEcl310
 from .entity import DanfossEntity
 
@@ -125,7 +125,13 @@ class DanfossIntervalNumber(DanfossEntity, RestoreNumber):
         self._coordinator = coordinator
         self._default_val = config["default"]
 
-        self._identify("number", entry, GROUP_CONFIGURATION, config["name"])
+        self._identify(
+            "number",
+            entry,
+            config.get("device_group", GROUP_POLLING),
+            config["name"],
+            entity_id=config.get("entity_id"),
+        )
         self._attr_unique_id = f"{entry.entry_id}_interval_{config['key']}"
         self._attr_native_min_value = config["min"]
         self._attr_native_max_value = config["max"]
