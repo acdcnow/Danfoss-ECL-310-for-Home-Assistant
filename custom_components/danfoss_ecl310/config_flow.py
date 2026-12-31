@@ -60,14 +60,13 @@ ISSUE_URL: Final = (
 )
 
 #: The operating mode of the heating circuit proves the controller answers on
-#: the given host and port. The application registers identify the loaded
-#: application, so a wrong selection can be caught during setup. The serial number
-#: recognises a controller whose address has changed.
-PROBE_REFS: Final[tuple[RegisterRef, ...]] = (
-    RegisterRef(key="mode_heating", address=4200, space=INPUT),
-    *APPLICATION_REFS,
-    SERIAL_REF,
-)
+#: the given host and port.
+ANSWER_REF: Final = RegisterRef(key="mode_heating", address=4200, space=INPUT)
+
+#: The application registers identify the loaded application, so a wrong selection
+#: can be caught during setup. The serial number recognises a controller whose
+#: address has changed.
+IDENTITY_REFS: Final[tuple[RegisterRef, ...]] = (*APPLICATION_REFS, SERIAL_REF)
 
 
 async def _async_probe(
@@ -81,13 +80,22 @@ async def _async_probe(
     and :class:`HomeAssistantError` when an existing entry already uses the same
     device over different link settings. Returns the probed values; a register
     the controller did not answer is ``None``.
+
+    One register is read first, so an address nobody answers on is reported after
+    a single timeout.
     """
     async with async_get_temporary_unit(
         hass,
         ModbusTcpParams(host=data[CONF_HOST], port=data[CONF_PORT]),
         DEFAULT_UNIT_ID,
     ) as unit:
-        return await DanfossEcl310(unit).async_read_group(PROBE_REFS)
+        device = DanfossEcl310(unit)
+        probed = await device.async_read_group([ANSWER_REF])
+        try:
+            probed |= await device.async_read_group(IDENTITY_REFS)
+        except ModbusError as err:
+            _LOGGER.debug("The controller does not report its identity: %s", err)
+        return probed
 
 
 def _application_matches(application_key: str, probed: dict[str, int | None]) -> bool:
