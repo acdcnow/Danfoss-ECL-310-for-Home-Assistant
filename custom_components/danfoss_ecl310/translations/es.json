@@ -58,9 +58,233 @@
       "message": "Indica un dispositivo en la llamada al servicio; esta integración tiene más de un controlador."
     }
   },
+  "device": {
+    "controls": {
+      "name": "Mando"
+    },
+    "sensors": {
+      "name": "Sensores"
+    },
+    "pumps": {
+      "name": "Bombas"
+    },
+    "meters": {
+      "name": "Contadores"
+    },
+    "master": {
+      "name": "Circuito principal"
+    },
+    "circuit_1": {
+      "name": "Circuito de calefacción 1"
+    },
+    "circuit_2": {
+      "name": "Circuito de calefacción 2"
+    },
+    "dhw": {
+      "name": "Circuito de ACS"
+    },
+    "schedule_heating": {
+      "name": "Programa de calefacción"
+    },
+    "schedule_dhw": {
+      "name": "Programa de ACS"
+    },
+    "schedule_circulation": {
+      "name": "Programa de la bomba de circulación P3"
+    },
+    "schedule_relay_p2": {
+      "name": "Programa del relé P2"
+    },
+    "polling": {
+      "name": "Intervalos de consulta"
+    },
+    "configuration": {
+      "name": "Configuración"
+    },
+    "diagnostics": {
+      "name": "Diagnóstico"
+    }
+  },
   "entity": {
+    "number": {
+      "curve_0_c": {
+        "name": "Curva: 0 °C"
+      },
+      "curve_minus_15_c": {
+        "name": "Curva: -15 °C"
+      },
+      "curve_minus_30_c": {
+        "name": "Curva: -30 °C"
+      },
+      "curve_minus_5_c": {
+        "name": "Curva: -5 °C"
+      },
+      "curve_plus_15_c": {
+        "name": "Curva: +15 °C"
+      },
+      "curve_plus_5_c": {
+        "name": "Curva: +5 °C"
+      },
+      "curve_slope": {
+        "name": "Curva: pendiente"
+      },
+      "interval_settings": {
+        "name": "Intervalo: ajustes"
+      },
+      "interval_status": {
+        "name": "Intervalo: estado"
+      },
+      "interval_temperature": {
+        "name": "Intervalo: temperaturas"
+      },
+      "set_adaptation_time": {
+        "name": "Ajuste: tiempo de adaptación"
+      },
+      "set_building_factor": {
+        "name": "Ajuste: factor del edificio"
+      },
+      "set_charge_difference": {
+        "name": "Ajuste: diferencia de carga"
+      },
+      "set_circ_pump_frost_protection": {
+        "name": "Ajuste: protección contra heladas de la bomba de circulación"
+      },
+      "set_comfort": {
+        "name": "Ajuste: temperatura de confort"
+      },
+      "set_demand_offset_dhw": {
+        "name": "Ajuste: aumento de demanda (ACS)"
+      },
+      "set_demand_offset_heating": {
+        "name": "Ajuste: aumento de demanda (calefacción)"
+      },
+      "set_dhw_blocking_time": {
+        "name": "Ajuste: tiempo de bloqueo de ACS"
+      },
+      "set_dhw_circulation_delay": {
+        "name": "Ajuste: retardo de circulación de ACS"
+      },
+      "set_dhw_pump_start_temperature": {
+        "name": "Ajuste: temperatura de arranque de la bomba de ACS"
+      },
+      "set_dhw_valve_neutral_zone": {
+        "name": "Ajuste: zona neutra de la válvula de ACS (Nz)"
+      },
+      "set_dhw_valve_runtime": {
+        "name": "Ajuste: tiempo de recorrido de la válvula de ACS"
+      },
+      "set_dhw_valve_tn": {
+        "name": "Ajuste: tiempo integral de la válvula de ACS (Tn)"
+      },
+      "set_dhw_valve_xp": {
+        "name": "Ajuste: banda proporcional de la válvula de ACS (Xp)"
+      },
+      "set_disinfection_duration": {
+        "name": "Ajuste: duración de la desinfección"
+      },
+      "set_disinfection_start": {
+        "name": "Ajuste: inicio de la desinfección"
+      },
+      "set_disinfection_temperature": {
+        "name": "Ajuste: temperatura de desinfección"
+      },
+      "set_disinfection_weekdays": {
+        "name": "Ajuste: días de desinfección"
+      },
+      "set_frost_protection_heating": {
+        "name": "Ajuste: protección contra heladas (calefacción)"
+      },
+      "set_max_charge_temperature": {
+        "name": "Ajuste: temperatura de carga máx."
+      },
+      "set_max_dhw_time": {
+        "name": "Ajuste: tiempo máx. de carga de ACS"
+      },
+      "set_min_impulse_dhw": {
+        "name": "Ajuste: impulso mín. (ACS)"
+      },
+      "set_min_impulse_heating": {
+        "name": "Ajuste: impulso mín. (calefacción)"
+      },
+      "set_motor_protection_dhw": {
+        "name": "Ajuste: protección del motor (ACS)"
+      },
+      "set_motor_protection_heating": {
+        "name": "Ajuste: protección del motor (calefacción)"
+      },
+      "set_parallel_operation": {
+        "name": "Ajuste: funcionamiento en paralelo"
+      },
+      "set_power_failure_duration": {
+        "name": "Ajuste: duración del corte de corriente"
+      },
+      "set_pump_frost_protection": {
+        "name": "Ajuste: protección contra heladas de la bomba"
+      },
+      "set_pump_run_on": {
+        "name": "Ajuste: marcha residual de la bomba"
+      },
+      "set_pump_start_temperature": {
+        "name": "Ajuste: temperatura de arranque de la bomba"
+      },
+      "set_ramp_function": {
+        "name": "Ajuste: función de rampa"
+      },
+      "set_return_limit_delay": {
+        "name": "Ajuste: retardo de la limitación de retorno"
+      },
+      "set_return_limit_lower_difference": {
+        "name": "Ajuste: diferencia inferior de la limitación de retorno"
+      },
+      "set_return_limit_lowest_temperature": {
+        "name": "Ajuste: temperatura mínima de la limitación de retorno"
+      },
+      "set_return_limit_upper_difference": {
+        "name": "Ajuste: diferencia superior de la limitación de retorno"
+      },
+      "set_return_temperature_dhw": {
+        "name": "Ajuste: temperatura de retorno (ACS)"
+      },
+      "set_setback": {
+        "name": "Ajuste: temperatura reducida"
+      },
+      "set_start_difference": {
+        "name": "Ajuste: diferencia de arranque"
+      },
+      "set_stop_difference": {
+        "name": "Ajuste: diferencia de parada"
+      },
+      "set_summer_filter": {
+        "name": "Ajuste: filtro de verano"
+      },
+      "set_summer_start_day": {
+        "name": "Ajuste: día de inicio del verano"
+      },
+      "set_summer_start_month": {
+        "name": "Ajuste: mes de inicio del verano"
+      },
+      "set_target_comfort": {
+        "name": "Ajuste: temperatura de confort"
+      },
+      "set_target_setback": {
+        "name": "Ajuste: temperatura reducida"
+      },
+      "set_winter_cut_out": {
+        "name": "Ajuste: corte de invierno"
+      },
+      "set_winter_filter": {
+        "name": "Ajuste: filtro de invierno"
+      },
+      "set_winter_start_day": {
+        "name": "Ajuste: día de inicio del invierno"
+      },
+      "set_winter_start_month": {
+        "name": "Ajuste: mes de inicio del invierno"
+      }
+    },
     "select": {
       "mode_operating_mode_select": {
+        "name": "Modo: modo de funcionamiento (selección)",
         "state": {
           "schedule": "Programa",
           "comfort": "Confort",
@@ -70,7 +294,80 @@
       }
     },
     "sensor": {
+      "curve_0_c": {
+        "name": "Curva: 0 °C"
+      },
+      "curve_minus_15_c": {
+        "name": "Curva: -15 °C"
+      },
+      "curve_minus_30_c": {
+        "name": "Curva: -30 °C"
+      },
+      "curve_minus_5_c": {
+        "name": "Curva: -5 °C"
+      },
+      "curve_plus_15_c": {
+        "name": "Curva: +15 °C"
+      },
+      "curve_plus_5_c": {
+        "name": "Curva: +5 °C"
+      },
+      "curve_slope": {
+        "name": "Curva: pendiente"
+      },
+      "limit_flow_max": {
+        "name": "Límite: impulsión máx."
+      },
+      "limit_flow_min": {
+        "name": "Límite: impulsión mín."
+      },
+      "limit_frost_protection": {
+        "name": "Límite: protección contra heladas"
+      },
+      "limit_max_outdoor": {
+        "name": "Límite: exterior máx."
+      },
+      "limit_min_outdoor": {
+        "name": "Límite: exterior mín."
+      },
+      "limit_return_curve_x1_outdoor": {
+        "name": "Límite: curva de retorno X1 (exterior)"
+      },
+      "limit_return_curve_x2_outdoor": {
+        "name": "Límite: curva de retorno X2 (exterior)"
+      },
+      "limit_return_curve_y1_return": {
+        "name": "Límite: curva de retorno Y1 (retorno)"
+      },
+      "limit_return_curve_y2_return": {
+        "name": "Límite: curva de retorno Y2 (retorno)"
+      },
+      "limit_return_influence_max": {
+        "name": "Límite: influencia del retorno máx."
+      },
+      "limit_return_influence_max_dhw": {
+        "name": "Límite: influencia del retorno máx. (ACS)"
+      },
+      "limit_return_influence_min": {
+        "name": "Límite: influencia del retorno mín."
+      },
+      "limit_return_influence_min_dhw": {
+        "name": "Límite: influencia del retorno mín. (ACS)"
+      },
+      "limit_return_temperature": {
+        "name": "Límite: temperatura de retorno"
+      },
+      "limit_room_influence_max": {
+        "name": "Límite: influencia ambiente máx."
+      },
+      "limit_room_influence_min": {
+        "name": "Límite: influencia ambiente mín."
+      },
+      "limit_summer_cutout": {
+        "name": "Límite: corte de verano"
+      },
       "m1_movement": {
+        "name": "Movimiento M1",
         "state": {
           "opening": "Abriendo",
           "closing": "Cerrando",
@@ -78,6 +375,7 @@
         }
       },
       "m2_movement": {
+        "name": "Movimiento M2",
         "state": {
           "opening": "Abriendo",
           "closing": "Cerrando",
@@ -85,13 +383,51 @@
         }
       },
       "m3_movement": {
+        "name": "Movimiento M3",
         "state": {
           "opening": "Abriendo",
           "closing": "Cerrando",
           "stop": "Stop"
         }
       },
+      "meter_1_energy": {
+        "name": "Contador 1: energía"
+      },
+      "meter_1_flow": {
+        "name": "Contador 1: caudal"
+      },
+      "meter_1_power": {
+        "name": "Contador 1: potencia"
+      },
+      "meter_1_return_temperature": {
+        "name": "Contador 1: temperatura de retorno"
+      },
+      "meter_1_supply_temperature": {
+        "name": "Contador 1: temperatura de impulsión"
+      },
+      "meter_1_volume": {
+        "name": "Contador 1: volumen"
+      },
+      "meter_2_energy": {
+        "name": "Contador 2: energía"
+      },
+      "meter_2_flow": {
+        "name": "Contador 2: caudal"
+      },
+      "meter_2_power": {
+        "name": "Contador 2: potencia"
+      },
+      "meter_2_return_temperature": {
+        "name": "Contador 2: temperatura de retorno"
+      },
+      "meter_2_supply_temperature": {
+        "name": "Contador 2: temperatura de impulsión"
+      },
+      "meter_2_volume": {
+        "name": "Contador 2: volumen"
+      },
       "mode_dhw": {
+        "name": "Modo: ACS",
         "state": {
           "0": "Espera",
           "1": "Programa",
@@ -102,12 +438,14 @@
         }
       },
       "mode_dhw_priority": {
+        "name": "Modo: prioridad de ACS",
         "state": {
           "0": "Apagado",
           "1": "Encendido"
         }
       },
       "mode_dhw_state": {
+        "name": "Modo: estado de ACS",
         "state": {
           "0": "Reducido",
           "1": "Preconfort",
@@ -116,6 +454,7 @@
         }
       },
       "mode_heating": {
+        "name": "Modo: calefacción",
         "state": {
           "0": "Espera",
           "1": "Programa",
@@ -126,6 +465,7 @@
         }
       },
       "mode_heating_state": {
+        "name": "Modo: estado de calefacción",
         "state": {
           "0": "Reducido",
           "1": "Preconfort",
@@ -134,6 +474,7 @@
         }
       },
       "mode_manual_pump_p1": {
+        "name": "Modo: bomba P1 manual",
         "state": {
           "0": "Auto",
           "1": "Encendido Manual",
@@ -141,6 +482,7 @@
         }
       },
       "mode_manual_pump_p2": {
+        "name": "Modo: bomba P2 manual",
         "state": {
           "0": "Auto",
           "1": "Encendido Manual",
@@ -148,6 +490,7 @@
         }
       },
       "mode_manual_pump_p3": {
+        "name": "Modo: bomba P3 manual",
         "state": {
           "0": "Auto",
           "1": "Encendido Manual",
@@ -155,6 +498,7 @@
         }
       },
       "mode_manual_relay_p2": {
+        "name": "Modo: relé P2 manual",
         "state": {
           "0": "Auto",
           "1": "Encendido Manual",
@@ -162,6 +506,7 @@
         }
       },
       "mode_manual_valve_m1": {
+        "name": "Modo: válvula M1 manual",
         "state": {
           "0": "Auto",
           "1": "Stop",
@@ -170,6 +515,7 @@
         }
       },
       "mode_manual_valve_m2": {
+        "name": "Modo: válvula M2 manual",
         "state": {
           "0": "Auto",
           "1": "Stop",
@@ -178,6 +524,7 @@
         }
       },
       "mode_manual_valve_m3": {
+        "name": "Modo: válvula M3 manual",
         "state": {
           "0": "Auto",
           "1": "Stop",
@@ -186,6 +533,7 @@
         }
       },
       "mode_operating_mode": {
+        "name": "Modo: modo de funcionamiento",
         "state": {
           "0": "Espera",
           "1": "Programa",
@@ -196,64 +544,534 @@
         }
       },
       "mode_pump_p1": {
+        "name": "Modo: bomba P1",
         "state": {
           "0": "Apagado",
           "1": "Encendido"
         }
       },
       "mode_pump_p2": {
+        "name": "Modo: bomba P2",
         "state": {
           "0": "Apagado",
           "1": "Encendido"
         }
       },
       "mode_pump_p3": {
+        "name": "Modo: bomba P3",
         "state": {
           "0": "Apagado",
           "1": "Encendido"
         }
       },
       "mode_relay_p2_schedule_2": {
+        "name": "Modo: relé P2 (programa 2)",
         "state": {
           "0": "Apagado",
           "1": "Encendido"
         }
       },
       "mode_valve_m1_closing": {
+        "name": "Modo: válvula M1 cerrando",
         "state": {
           "0": "Apagado",
           "1": "Encendido"
         }
       },
       "mode_valve_m1_opening": {
+        "name": "Modo: válvula M1 abriendo",
         "state": {
           "0": "Apagado",
           "1": "Encendido"
         }
       },
       "mode_valve_m2_closing": {
+        "name": "Modo: válvula M2 cerrando",
         "state": {
           "0": "Apagado",
           "1": "Encendido"
         }
       },
       "mode_valve_m2_opening": {
+        "name": "Modo: válvula M2 abriendo",
         "state": {
           "0": "Apagado",
           "1": "Encendido"
         }
       },
       "mode_valve_m3_closing": {
+        "name": "Modo: válvula M3 cerrando",
         "state": {
           "0": "Apagado",
           "1": "Encendido"
         }
       },
       "mode_valve_m3_opening": {
+        "name": "Modo: válvula M3 abriendo",
         "state": {
           "0": "Apagado",
           "1": "Encendido"
         }
+      },
+      "schedule_circulation_pump_p3_friday": {
+        "name": "Programa: bomba de circulación P3 viernes"
+      },
+      "schedule_circulation_pump_p3_monday": {
+        "name": "Programa: bomba de circulación P3 lunes"
+      },
+      "schedule_circulation_pump_p3_saturday": {
+        "name": "Programa: bomba de circulación P3 sábado"
+      },
+      "schedule_circulation_pump_p3_sunday": {
+        "name": "Programa: bomba de circulación P3 domingo"
+      },
+      "schedule_circulation_pump_p3_thursday": {
+        "name": "Programa: bomba de circulación P3 jueves"
+      },
+      "schedule_circulation_pump_p3_tuesday": {
+        "name": "Programa: bomba de circulación P3 martes"
+      },
+      "schedule_circulation_pump_p3_wednesday": {
+        "name": "Programa: bomba de circulación P3 miércoles"
+      },
+      "schedule_dhw_friday": {
+        "name": "Programa: ACS viernes"
+      },
+      "schedule_dhw_monday": {
+        "name": "Programa: ACS lunes"
+      },
+      "schedule_dhw_saturday": {
+        "name": "Programa: ACS sábado"
+      },
+      "schedule_dhw_sunday": {
+        "name": "Programa: ACS domingo"
+      },
+      "schedule_dhw_thursday": {
+        "name": "Programa: ACS jueves"
+      },
+      "schedule_dhw_tuesday": {
+        "name": "Programa: ACS martes"
+      },
+      "schedule_dhw_wednesday": {
+        "name": "Programa: ACS miércoles"
+      },
+      "schedule_friday": {
+        "name": "Programa: viernes"
+      },
+      "schedule_heating_friday": {
+        "name": "Programa: calefacción viernes"
+      },
+      "schedule_heating_monday": {
+        "name": "Programa: calefacción lunes"
+      },
+      "schedule_heating_saturday": {
+        "name": "Programa: calefacción sábado"
+      },
+      "schedule_heating_sunday": {
+        "name": "Programa: calefacción domingo"
+      },
+      "schedule_heating_thursday": {
+        "name": "Programa: calefacción jueves"
+      },
+      "schedule_heating_tuesday": {
+        "name": "Programa: calefacción martes"
+      },
+      "schedule_heating_wednesday": {
+        "name": "Programa: calefacción miércoles"
+      },
+      "schedule_monday": {
+        "name": "Programa: lunes"
+      },
+      "schedule_relay_p2_friday": {
+        "name": "Programa: relé P2 viernes"
+      },
+      "schedule_relay_p2_monday": {
+        "name": "Programa: relé P2 lunes"
+      },
+      "schedule_relay_p2_saturday": {
+        "name": "Programa: relé P2 sábado"
+      },
+      "schedule_relay_p2_sunday": {
+        "name": "Programa: relé P2 domingo"
+      },
+      "schedule_relay_p2_thursday": {
+        "name": "Programa: relé P2 jueves"
+      },
+      "schedule_relay_p2_tuesday": {
+        "name": "Programa: relé P2 martes"
+      },
+      "schedule_relay_p2_wednesday": {
+        "name": "Programa: relé P2 miércoles"
+      },
+      "schedule_saturday": {
+        "name": "Programa: sábado"
+      },
+      "schedule_sunday": {
+        "name": "Programa: domingo"
+      },
+      "schedule_thursday": {
+        "name": "Programa: jueves"
+      },
+      "schedule_tuesday": {
+        "name": "Programa: martes"
+      },
+      "schedule_wednesday": {
+        "name": "Programa: miércoles"
+      },
+      "set_auto_saving": {
+        "name": "Ajuste: ahorro automático"
+      },
+      "set_building_factor_read": {
+        "name": "Ajuste: factor del edificio (leído)"
+      },
+      "set_circ_pump_frost_protection_read": {
+        "name": "Ajuste: protección contra heladas de la bomba de circulación (leída)"
+      },
+      "set_comfort_read": {
+        "name": "Ajuste: temperatura de confort (leída)"
+      },
+      "set_comfort_target_read": {
+        "name": "Ajuste: temperatura de confort (leída)"
+      },
+      "set_demand_offset_dhw_read": {
+        "name": "Ajuste: aumento de demanda (ACS, leído)"
+      },
+      "set_dhw_normal_read": {
+        "name": "Ajuste: temperatura de confort de ACS (leída)"
+      },
+      "set_dhw_setback_read": {
+        "name": "Ajuste: temperatura reducida de ACS (leída)"
+      },
+      "set_heat_up_boost": {
+        "name": "Ajuste: refuerzo de calentamiento"
+      },
+      "set_pump_frost_protection_read": {
+        "name": "Ajuste: protección contra heladas de la bomba (leída)"
+      },
+      "set_pump_run_on_read": {
+        "name": "Ajuste: marcha residual de la bomba (leída)"
+      },
+      "set_pump_start_temperature_read": {
+        "name": "Ajuste: temperatura de arranque de la bomba (leída)"
+      },
+      "set_ramp_function_read": {
+        "name": "Ajuste: función de rampa (leída)"
+      },
+      "set_return_adaptation_time": {
+        "name": "Ajuste: tiempo de adaptación del retorno"
+      },
+      "set_return_adaptation_time_dhw": {
+        "name": "Ajuste: tiempo de adaptación del retorno (ACS)"
+      },
+      "set_setback_read": {
+        "name": "Ajuste: temperatura reducida (leída)"
+      },
+      "set_setback_target_read": {
+        "name": "Ajuste: temperatura reducida (leída)"
+      },
+      "set_valve_neutral_zone": {
+        "name": "Ajuste: zona neutra de la válvula (Nz)"
+      },
+      "set_valve_runtime": {
+        "name": "Ajuste: tiempo de recorrido de la válvula"
+      },
+      "set_valve_tn": {
+        "name": "Ajuste: tiempo integral de la válvula (Tn)"
+      },
+      "set_valve_xp": {
+        "name": "Ajuste: banda proporcional de la válvula (Xp)"
+      },
+      "system_application_key": {
+        "name": "Sistema: clave de la aplicación"
+      },
+      "system_application_subtype": {
+        "name": "Sistema: subtipo de la aplicación"
+      },
+      "system_application_version": {
+        "name": "Sistema: versión de la aplicación"
+      },
+      "system_firmware": {
+        "name": "Sistema: firmware"
+      },
+      "system_hardware_revision": {
+        "name": "Sistema: revisión de hardware"
+      },
+      "system_modbus_address": {
+        "name": "Sistema: dirección Modbus"
+      },
+      "system_serial_number": {
+        "name": "Sistema: número de serie"
+      },
+      "temp_dhw_flow_s4": {
+        "name": "Temp.: impulsión de ACS (S4)"
+      },
+      "temp_dhw_return_s2": {
+        "name": "Temp.: retorno de ACS (S2)"
+      },
+      "temp_dhw_storage_upper_s6": {
+        "name": "Temp.: acumulador de ACS superior (S6)"
+      },
+      "temp_flow_s3": {
+        "name": "Temp.: impulsión (S3)"
+      },
+      "temp_flow_s4": {
+        "name": "Temp.: impulsión (S4)"
+      },
+      "temp_flow_s9": {
+        "name": "Temp.: impulsión (S9)"
+      },
+      "temp_flow_target": {
+        "name": "Temp.: consigna de impulsión"
+      },
+      "temp_flow_target_calc": {
+        "name": "Temp.: consigna de impulsión (calculada)"
+      },
+      "temp_heating_return_s5": {
+        "name": "Temp.: retorno de calefacción (S5)"
+      },
+      "temp_outdoor_acc": {
+        "name": "Temp.: exterior (amortiguada)"
+      },
+      "temp_outdoor_s1": {
+        "name": "Temp.: exterior (S1)"
+      },
+      "temp_reference_place": {
+        "name": "Temp.: lugar de referencia"
+      },
+      "temp_return_limit_active": {
+        "name": "Temp.: límite de retorno (activo)"
+      },
+      "temp_return_s5": {
+        "name": "Temp.: retorno (S5)"
+      },
+      "temp_return_s6": {
+        "name": "Temp.: retorno (S6)"
+      },
+      "temp_return_s7": {
+        "name": "Temp.: retorno (S7)"
+      },
+      "temp_room_eca_a": {
+        "name": "Temp.: ambiente (ECA A)"
+      },
+      "temp_room_s13": {
+        "name": "Temp.: ambiente (S13)"
+      },
+      "temp_room_s14": {
+        "name": "Temp.: ambiente (S14)"
+      },
+      "temp_room_s2": {
+        "name": "Temp.: ambiente (S2)"
+      },
+      "temp_supply_s4": {
+        "name": "Temp.: suministro (S4)"
+      }
+    },
+    "switch": {
+      "switch_blocking_protection_p": {
+        "name": "Interruptor: protección antibloqueo bomba"
+      },
+      "switch_blocking_protection_v": {
+        "name": "Interruptor: protección antibloqueo válvula"
+      },
+      "switch_broadcast_setpoint_dhw": {
+        "name": "Interruptor: enviar consigna (ACS)"
+      },
+      "switch_broadcast_setpoint_heating": {
+        "name": "Interruptor: enviar consigna (calefacción)"
+      },
+      "switch_circulation_pump_control": {
+        "name": "Interruptor: control de la bomba de circulación"
+      },
+      "switch_circulation_temperature_control": {
+        "name": "Interruptor: control de la temperatura de circulación"
+      },
+      "switch_continue_application": {
+        "name": "Interruptor: continuar aplicación"
+      },
+      "switch_optimised_stop": {
+        "name": "Interruptor: parada optimizada"
+      },
+      "switch_priority_return_limit": {
+        "name": "Interruptor: prioridad (limitación de retorno)"
+      },
+      "switch_pump_demand_heating": {
+        "name": "Interruptor: demanda de bomba (calefacción)"
+      },
+      "switch_pump_off_heating": {
+        "name": "Interruptor: bomba apagada (calefacción)"
+      },
+      "switch_screed_drying": {
+        "name": "Interruptor: secado de solado"
+      }
+    },
+    "time": {
+      "schedule_circulation_pump_p3_friday_start": {
+        "name": "Programa: bomba de circulación P3 viernes P{period} inicio"
+      },
+      "schedule_circulation_pump_p3_friday_stop": {
+        "name": "Programa: bomba de circulación P3 viernes P{period} fin"
+      },
+      "schedule_circulation_pump_p3_monday_start": {
+        "name": "Programa: bomba de circulación P3 lunes P{period} inicio"
+      },
+      "schedule_circulation_pump_p3_monday_stop": {
+        "name": "Programa: bomba de circulación P3 lunes P{period} fin"
+      },
+      "schedule_circulation_pump_p3_saturday_start": {
+        "name": "Programa: bomba de circulación P3 sábado P{period} inicio"
+      },
+      "schedule_circulation_pump_p3_saturday_stop": {
+        "name": "Programa: bomba de circulación P3 sábado P{period} fin"
+      },
+      "schedule_circulation_pump_p3_sunday_start": {
+        "name": "Programa: bomba de circulación P3 domingo P{period} inicio"
+      },
+      "schedule_circulation_pump_p3_sunday_stop": {
+        "name": "Programa: bomba de circulación P3 domingo P{period} fin"
+      },
+      "schedule_circulation_pump_p3_thursday_start": {
+        "name": "Programa: bomba de circulación P3 jueves P{period} inicio"
+      },
+      "schedule_circulation_pump_p3_thursday_stop": {
+        "name": "Programa: bomba de circulación P3 jueves P{period} fin"
+      },
+      "schedule_circulation_pump_p3_tuesday_start": {
+        "name": "Programa: bomba de circulación P3 martes P{period} inicio"
+      },
+      "schedule_circulation_pump_p3_tuesday_stop": {
+        "name": "Programa: bomba de circulación P3 martes P{period} fin"
+      },
+      "schedule_circulation_pump_p3_wednesday_start": {
+        "name": "Programa: bomba de circulación P3 miércoles P{period} inicio"
+      },
+      "schedule_circulation_pump_p3_wednesday_stop": {
+        "name": "Programa: bomba de circulación P3 miércoles P{period} fin"
+      },
+      "schedule_dhw_friday_start": {
+        "name": "Programa: ACS viernes P{period} inicio"
+      },
+      "schedule_dhw_friday_stop": {
+        "name": "Programa: ACS viernes P{period} fin"
+      },
+      "schedule_dhw_monday_start": {
+        "name": "Programa: ACS lunes P{period} inicio"
+      },
+      "schedule_dhw_monday_stop": {
+        "name": "Programa: ACS lunes P{period} fin"
+      },
+      "schedule_dhw_saturday_start": {
+        "name": "Programa: ACS sábado P{period} inicio"
+      },
+      "schedule_dhw_saturday_stop": {
+        "name": "Programa: ACS sábado P{period} fin"
+      },
+      "schedule_dhw_sunday_start": {
+        "name": "Programa: ACS domingo P{period} inicio"
+      },
+      "schedule_dhw_sunday_stop": {
+        "name": "Programa: ACS domingo P{period} fin"
+      },
+      "schedule_dhw_thursday_start": {
+        "name": "Programa: ACS jueves P{period} inicio"
+      },
+      "schedule_dhw_thursday_stop": {
+        "name": "Programa: ACS jueves P{period} fin"
+      },
+      "schedule_dhw_tuesday_start": {
+        "name": "Programa: ACS martes P{period} inicio"
+      },
+      "schedule_dhw_tuesday_stop": {
+        "name": "Programa: ACS martes P{period} fin"
+      },
+      "schedule_dhw_wednesday_start": {
+        "name": "Programa: ACS miércoles P{period} inicio"
+      },
+      "schedule_dhw_wednesday_stop": {
+        "name": "Programa: ACS miércoles P{period} fin"
+      },
+      "schedule_friday_start": {
+        "name": "Programa: viernes P{period} inicio"
+      },
+      "schedule_friday_stop": {
+        "name": "Programa: viernes P{period} fin"
+      },
+      "schedule_heating_friday_start": {
+        "name": "Programa: calefacción viernes P{period} inicio"
+      },
+      "schedule_heating_friday_stop": {
+        "name": "Programa: calefacción viernes P{period} fin"
+      },
+      "schedule_heating_monday_start": {
+        "name": "Programa: calefacción lunes P{period} inicio"
+      },
+      "schedule_heating_monday_stop": {
+        "name": "Programa: calefacción lunes P{period} fin"
+      },
+      "schedule_heating_saturday_start": {
+        "name": "Programa: calefacción sábado P{period} inicio"
+      },
+      "schedule_heating_saturday_stop": {
+        "name": "Programa: calefacción sábado P{period} fin"
+      },
+      "schedule_heating_sunday_start": {
+        "name": "Programa: calefacción domingo P{period} inicio"
+      },
+      "schedule_heating_sunday_stop": {
+        "name": "Programa: calefacción domingo P{period} fin"
+      },
+      "schedule_heating_thursday_start": {
+        "name": "Programa: calefacción jueves P{period} inicio"
+      },
+      "schedule_heating_thursday_stop": {
+        "name": "Programa: calefacción jueves P{period} fin"
+      },
+      "schedule_heating_tuesday_start": {
+        "name": "Programa: calefacción martes P{period} inicio"
+      },
+      "schedule_heating_tuesday_stop": {
+        "name": "Programa: calefacción martes P{period} fin"
+      },
+      "schedule_heating_wednesday_start": {
+        "name": "Programa: calefacción miércoles P{period} inicio"
+      },
+      "schedule_heating_wednesday_stop": {
+        "name": "Programa: calefacción miércoles P{period} fin"
+      },
+      "schedule_monday_start": {
+        "name": "Programa: lunes P{period} inicio"
+      },
+      "schedule_monday_stop": {
+        "name": "Programa: lunes P{period} fin"
+      },
+      "schedule_saturday_start": {
+        "name": "Programa: sábado P{period} inicio"
+      },
+      "schedule_saturday_stop": {
+        "name": "Programa: sábado P{period} fin"
+      },
+      "schedule_sunday_start": {
+        "name": "Programa: domingo P{period} inicio"
+      },
+      "schedule_sunday_stop": {
+        "name": "Programa: domingo P{period} fin"
+      },
+      "schedule_thursday_start": {
+        "name": "Programa: jueves P{period} inicio"
+      },
+      "schedule_thursday_stop": {
+        "name": "Programa: jueves P{period} fin"
+      },
+      "schedule_tuesday_start": {
+        "name": "Programa: martes P{period} inicio"
+      },
+      "schedule_tuesday_stop": {
+        "name": "Programa: martes P{period} fin"
+      },
+      "schedule_wednesday_start": {
+        "name": "Programa: miércoles P{period} inicio"
+      },
+      "schedule_wednesday_stop": {
+        "name": "Programa: miércoles P{period} fin"
       }
     }
   },

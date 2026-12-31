@@ -518,7 +518,7 @@ signed turns a serial number of 50000 into -15536.
 
 The displayed name comes from the translation files. The key is derived from the English name -
 `Limit: Flow Max` becomes `limit_flow_max` - so a new entity also needs an entry under
-`entity.<platform>` in `strings.json`, `translations/en.json` and `translations/de.json`.
+`entity.<platform>` in `strings.json` and in every file in `translations/`.
 `tests/test_translations.py` reports a missing one.
 
 Status registers can use a `trans_key` to show text instead of a number. The texts go into the
@@ -582,8 +582,8 @@ logger:
 
 ## Translations
 
-The integration is available in English (default), German, Spanish, French and Italian. The names of
-the entities and devices are translated into German; the other languages show the English names.
+The integration is available in English (default), German, Spanish, French and Italian. This
+includes the names of the entities and devices.
 
 Dialogs, states and messages follow the language of the Home Assistant user profile. The names of
 entities and devices follow the language of the Home Assistant system (*Settings > System > General*).
@@ -592,9 +592,8 @@ entities and devices follow the language of the Home Assistant system (*Settings
 on this page work regardless of the language. An existing installation keeps the entity IDs it has,
 and a name you gave an entity or a device yourself is never replaced.
 
-To translate the names into another language, copy the `name` lines from
-`translations/en.json` into the file of that language, next to the `state` texts that are already
-there.
+To add a language, copy `translations/en.json` to `translations/<language>.json` and translate the
+texts. A name that is missing in a language is shown in English.
 
 ## Project layout
 

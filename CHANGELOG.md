@@ -8,9 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
-- **German names for entities and devices.** On a Home Assistant system set to German, the entities
-  and the devices of all three applications now have German names, for example *Grenze: Vorlauf max.*
-  on *Heizkreis 1*. The other languages keep showing the English names until they are translated.
+- **Translated names for entities and devices.** On a Home Assistant system set to German, Spanish,
+  French or Italian, the entities and the devices of all three applications now have names in that
+  language, for example *Grenze: Vorlauf max.* on *Heizkreis 1* in German.
   Entity ids stay English in every language: existing entities keep the id they have, and new ones
   are named after the English text, so the dashboards in this repository keep matching.
 

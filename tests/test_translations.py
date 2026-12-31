@@ -65,13 +65,15 @@ def test_english_names_match_the_definitions() -> None:
         assert entities[platform][key]["name"].format(**placeholders) == name
 
 
-def test_german_names_every_entity_and_device() -> None:
-    english = _load("strings.json")
-    german = _load("translations/de.json")
-
-    for platform, _name, key, placeholders, _has_states in _entities():
-        assert german["entity"][platform][key]["name"].format(**placeholders)
-    assert german["device"].keys() == english["device"].keys() == GROUP_NAMES.keys()
+def test_every_language_names_every_entity_and_device() -> None:
+    for language in LANGUAGES:
+        translation = _load(f"translations/{language}.json")
+        for platform, _name, key, placeholders, _has_states in _entities():
+            name = translation["entity"][platform][key]["name"]
+            for placeholder in placeholders:
+                assert f"{{{placeholder}}}" in name
+            assert name.format(**placeholders)
+        assert translation["device"].keys() == GROUP_NAMES.keys()
 
 
 def test_status_codes_have_texts_in_every_language() -> None:
