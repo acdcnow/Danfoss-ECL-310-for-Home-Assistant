@@ -93,6 +93,12 @@
       "message": "Wähle im Dienstaufruf ein Gerät; diese Integration hat mehr als einen Regler."
     }
   },
+  "issues": {
+    "application_mismatch": {
+      "title": "{name} ist für eine andere Applikation eingerichtet",
+      "description": "Der Regler meldet die Applikation {reported}, {name} ist aber für {selected} eingerichtet. Werte können falsch sein, und eine Änderung kann am Regler eine andere Einstellung treffen.\n\nÄndere über Home Assistant keine Einstellungen von {name}. Wurde die Applikation absichtlich gewechselt, lösche den Eintrag {name} und füge den Regler neu hinzu."
+    }
+  },
   "device": {
     "controls": {
       "name": "Bedienung"

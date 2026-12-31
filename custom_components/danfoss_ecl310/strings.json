@@ -93,6 +93,12 @@
       "message": "Address the controller with a device in the service call; this integration has more than one."
     }
   },
+  "issues": {
+    "application_mismatch": {
+      "title": "{name} is set up for another application",
+      "description": "The controller reports application {reported}, but {name} is set up for {selected}. Values can be wrong, and a change can affect a different setting on the controller.\n\nDo not change any settings of {name} from Home Assistant. If the application was changed on purpose, delete the entry of {name} and add the controller again."
+    }
+  },
   "device": {
     "controls": {
       "name": "Controls"

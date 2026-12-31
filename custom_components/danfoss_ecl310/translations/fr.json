@@ -93,6 +93,12 @@
       "message": "Ciblez un appareil dans l'appel de service ; cette intégration compte plusieurs régulateurs."
     }
   },
+  "issues": {
+    "application_mismatch": {
+      "title": "{name} est configuré pour une autre application",
+      "description": "Le régulateur indique l'application {reported}, mais {name} est configuré pour {selected}. Les valeurs peuvent être fausses et une modification peut toucher un autre réglage du régulateur.\n\nNe modifiez aucun réglage de {name} depuis Home Assistant. Si l'application a été changée volontairement, supprimez l'entrée {name} et ajoutez de nouveau le régulateur."
+    }
+  },
   "device": {
     "controls": {
       "name": "Commandes"

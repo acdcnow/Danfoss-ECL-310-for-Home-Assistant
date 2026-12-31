@@ -93,6 +93,12 @@
       "message": "Indica un dispositivo en la llamada al servicio; esta integración tiene más de un controlador."
     }
   },
+  "issues": {
+    "application_mismatch": {
+      "title": "{name} está configurado para otra aplicación",
+      "description": "El controlador indica la aplicación {reported}, pero {name} está configurado para {selected}. Los valores pueden ser incorrectos y un cambio puede afectar a otro ajuste del controlador.\n\nNo cambie ajustes de {name} desde Home Assistant. Si la aplicación se cambió a propósito, elimine la entrada {name} y vuelva a añadir el controlador."
+    }
+  },
   "device": {
     "controls": {
       "name": "Mando"

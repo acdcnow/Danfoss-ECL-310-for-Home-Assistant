@@ -93,6 +93,12 @@
       "message": "Indica un dispositivo nella chiamata al servizio; questa integrazione ha più di un regolatore."
     }
   },
+  "issues": {
+    "application_mismatch": {
+      "title": "{name} è configurato per un'altra applicazione",
+      "description": "Il regolatore comunica l'applicazione {reported}, ma {name} è configurato per {selected}. I valori possono essere errati e una modifica può interessare un'altra impostazione del regolatore.\n\nNon modificare impostazioni di {name} da Home Assistant. Se l'applicazione è stata cambiata di proposito, elimina la voce {name} e aggiungi di nuovo il regolatore."
+    }
+  },
   "device": {
     "controls": {
       "name": "Comandi"

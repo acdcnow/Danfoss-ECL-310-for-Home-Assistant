@@ -30,12 +30,12 @@ from homeassistant.helpers.selector import (
 from .applications import (
     APPLICATIONS,
     Application,
+    ReportedApplication,
+    application_fits,
     detect_application,
-    is_unsupported,
+    reported_application,
 )
 from .const import (
-    APP_KEY_REGISTER,
-    APP_SUBTYPE_REGISTER,
     CONF_APPLICATION,
     DEFAULT_APPLICATION,
     DEFAULT_PORT,
@@ -43,7 +43,7 @@ from .const import (
     DOMAIN,
 )
 from .device import (
-    HOLDING,
+    APPLICATION_REFS,
     INPUT,
     SERIAL_REF,
     DanfossEcl310,
@@ -60,13 +60,12 @@ ISSUE_URL: Final = (
 )
 
 #: The operating mode of the heating circuit proves the controller answers on
-#: the given host and port. The application key and subtype identify the loaded
+#: the given host and port. The application registers identify the loaded
 #: application, so a wrong selection can be caught during setup. The serial number
 #: recognises a controller whose address has changed.
 PROBE_REFS: Final[tuple[RegisterRef, ...]] = (
     RegisterRef(key="mode_heating", address=4200, space=INPUT),
-    RegisterRef(key="app_key", address=APP_KEY_REGISTER, space=HOLDING),
-    RegisterRef(key="app_subtype", address=APP_SUBTYPE_REGISTER, space=HOLDING),
+    *APPLICATION_REFS,
     SERIAL_REF,
 )
 
@@ -94,20 +93,12 @@ async def _async_probe(
 def _application_matches(application_key: str, probed: dict[str, int | None]) -> bool:
     """Return whether the controller runs the selected application.
 
-    Only a value the controller actually reported can contradict the selection:
-    a register that did not answer never blocks the setup, and an application
-    that is not strict (A247.1) is not checked at all.
+    Only what the controller actually reported can contradict the selection: a
+    register that did not answer never blocks the setup.
     """
-    application = APPLICATIONS[application_key]
-    if not application.strict:
-        return True
-    for expected, actual in (
-        (application.expected_app_key, probed.get("app_key")),
-        (application.expected_subtype, probed.get("app_subtype")),
-    ):
-        if expected is not None and actual is not None and actual != expected:
-            return False
-    return True
+    return application_fits(
+        APPLICATIONS[application_key], reported_application(probed)
+    )
 
 
 def _connection_error(err: Exception) -> str:
@@ -148,6 +139,7 @@ class DanfossEcl310ConfigFlow(ConfigFlow, domain=DOMAIN):
         """Set up the data the steps hand on to each other."""
         self._data: dict[str, Any] = {}
         self._probed: dict[str, int | None] = {}
+        self._reported: ReportedApplication | None = None
 
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
@@ -179,12 +171,12 @@ class DanfossEcl310ConfigFlow(ConfigFlow, domain=DOMAIN):
                 self._abort_if_unique_id_configured(updates=address)
                 self._data = user_input
                 self._probed = probed
-                app_key, subtype = probed.get("app_key"), probed.get("app_subtype")
-                if detect_application(app_key, subtype) is not None:
-                    return await self.async_step_detected()
-                if is_unsupported(app_key, subtype):
+                self._reported = reported_application(probed)
+                if self._reported is None:
+                    return await self.async_step_application()
+                if detect_application(self._reported) is None:
                     return await self.async_step_unsupported()
-                return await self.async_step_application()
+                return await self.async_step_detected()
 
         return self.async_show_form(
             step_id="user",
@@ -198,16 +190,14 @@ class DanfossEcl310ConfigFlow(ConfigFlow, domain=DOMAIN):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Confirm the application the controller reports."""
-        application = detect_application(
-            self._probed.get("app_key"), self._probed.get("app_subtype")
-        )
-        assert application is not None
+        application = detect_application(self._reported)
+        assert application is not None and self._reported is not None
         if user_input is not None:
             return self._async_create(application.key)
         return self.async_show_form(
             step_id="detected",
             data_schema=vol.Schema({}),
-            description_placeholders={"application": application.name},
+            description_placeholders={"application": self._reported.title},
         )
 
     async def async_step_application(
@@ -229,6 +219,7 @@ class DanfossEcl310ConfigFlow(ConfigFlow, domain=DOMAIN):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Explain that the application has no profile and offer the closest one."""
+        assert self._reported is not None
         if user_input is not None:
             return self._async_create(user_input[CONF_APPLICATION])
         return self.async_show_form(
@@ -239,7 +230,7 @@ class DanfossEcl310ConfigFlow(ConfigFlow, domain=DOMAIN):
                 if not application.strict
             ),
             description_placeholders={
-                "reported": f"{self._probed['app_key']}.{self._probed['app_subtype']}",
+                "reported": self._reported.title,
                 "issue_url": ISSUE_URL,
             },
         )

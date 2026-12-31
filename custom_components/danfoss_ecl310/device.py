@@ -19,7 +19,13 @@ from typing import TYPE_CHECKING, Any
 
 from modbus_connection import ModbusError
 
-from .const import MAX_BLOCK_LENGTH
+from .const import (
+    APP_KEY_REGISTER,
+    APP_PREFIX_REGISTER,
+    APP_SUBTYPE_REGISTER,
+    APP_VERSION_REGISTER,
+    MAX_BLOCK_LENGTH,
+)
 
 if TYPE_CHECKING:
     from modbus_connection import ModbusUnit
@@ -43,6 +49,14 @@ class RegisterRef:
     #: with the high word first, as used by the energy meters.
     length: int = 1
 
+
+#: The application loaded on the controller, see ``reported_application``.
+APPLICATION_REFS = (
+    RegisterRef(key="app_prefix", address=APP_PREFIX_REGISTER, space=HOLDING),
+    RegisterRef(key="app_key", address=APP_KEY_REGISTER, space=HOLDING),
+    RegisterRef(key="app_subtype", address=APP_SUBTYPE_REGISTER, space=HOLDING),
+    RegisterRef(key="app_version", address=APP_VERSION_REGISTER, space=HOLDING),
+)
 
 #: "Serial high part" and "Serial low part" of the Danfoss communication
 #: description, parameters 36 and 37.

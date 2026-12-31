@@ -80,10 +80,13 @@ APPLICATION_P330_7: Final = "p330_7"
 APPLICATION_A230_1: Final = "a230_1"
 DEFAULT_APPLICATION: Final = APPLICATION_A247_1
 
-#: Holding registers that identify the application key loaded on the controller
-#: (``330`` for P330) and its subtype (``7`` for P330.7).
+#: Holding registers that identify the application loaded on the controller. For
+#: P330.7 V03 they hold ``80`` (the letter P in ASCII), ``330``, ``7`` and
+#: ``0x0300`` (the version is the high byte).
+APP_PREFIX_REGISTER: Final = 2059
 APP_KEY_REGISTER: Final = 2060
 APP_SUBTYPE_REGISTER: Final = 2061
+APP_VERSION_REGISTER: Final = 2062
 
 # Polling intervals, in seconds.
 DEFAULT_INTERVAL_STATUS: Final = 30

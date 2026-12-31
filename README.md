@@ -52,9 +52,13 @@ An entry created before the application became selectable carries no
 application value and is treated as A247.1, so existing installs need no migration and keep their
 entity IDs.
 
-Setup reads the application key (register 2060) and the subtype (register 2061) and suggests the
-matching profile. P330.7 and A230.1 are refused on a controller that reports different values. The
-application is fixed for the life of an entry, because the entities are created from its register
+Setup reads the application from the controller (registers 2059 to 2062: letter, number, subtype and
+version, for example P330.7 V03) and suggests the matching profile. The version is shown but not
+compared. P330.7 and A230.1 are accepted for their own application only. A247.1 can also be used for
+an application without a profile, but not for one that has its own. If another application is loaded
+later, a repair issue says so.
+
+The application is fixed for the life of an entry, because the entities are created from its register
 map: reconfigure changes the address only, and refuses a controller that runs another application.
 
 Application notes:
