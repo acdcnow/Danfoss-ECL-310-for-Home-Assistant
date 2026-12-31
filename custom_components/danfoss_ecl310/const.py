@@ -9,8 +9,10 @@ Sensor configuration keys
     Unique per config entry. Also the key the coordinator stores the value
     under, and the suffix of the entity's unique id.
 ``name``
-    Displayed name. The prefix (``Mode:``, ``Temp:``, ``Limit:``, ...) groups
-    the entities alphabetically.
+    English name. The prefix (``Mode:``, ``Temp:``, ``Limit:``, ...) groups
+    the entities alphabetically. The displayed name comes from the translation
+    files under the key ``entity.translation_key_for`` derives from this text,
+    and the entity id is built from it, so changing it changes both.
 ``addr``
     Modbus register address, as documented by Danfoss (not the 4xxxx/3xxxx
     reference notation).
@@ -29,9 +31,9 @@ Sensor configuration keys
 ``entity_category``
     ``EntityCategory.DIAGNOSTIC`` or ``EntityCategory.CONFIG``.
 ``trans_key``
-    Translation key used to map a 0/1/2 status code onto a localized string.
-    The value is exposed as ``str(int)`` so it matches the numbered
-    ``entity.<platform>.<trans_key>.state`` translations.
+    Marks a 0/1/2 status code and names the set of texts it is shown with. The
+    value is exposed as ``str(int)`` so it matches the numbered ``state``
+    translations of the entity, which sit next to its name.
 ``enabled_default``
     ``False`` to register the entity as disabled. Defaults to ``True``.
 ``value_fn``
@@ -153,7 +155,9 @@ GROUP_POLLING: Final = "polling"
 GROUP_CONFIGURATION: Final = "configuration"
 GROUP_DIAGNOSTICS: Final = "diagnostics"
 
-#: Display names of the child devices, in the order they are created.
+#: English names of the child devices, in the order they are created. The
+#: displayed name is translated (``device.<group>.name``); this one is part of the
+#: entity ids.
 GROUP_NAMES: Final[dict[str, str]] = {
     GROUP_CONTROLS: "Controls",
     GROUP_SENSORS: "Sensors",
@@ -682,6 +686,13 @@ def _schedule_time_entities(
                     config: dict[str, Any] = {
                         "key": _schedule_key(circuit, day, period, part),
                         "name": name,
+                        # One key for the three periods; the period number is a
+                        # placeholder of the translation.
+                        "translation_key": "_".join(
+                            word.lower().replace(" ", "_")
+                            for word in ("schedule", label, day_label, part)
+                            if word
+                        ),
                         "address": address,
                         "circuit": circuit,
                         "day": day,

@@ -27,6 +27,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from . import DanfossCoordinator, DanfossRuntimeData
 from .const import DOMAIN, GROUP_CONTROLS
 from .device import DanfossEcl310
+from .entity import DanfossEntity
 
 
 async def async_setup_entry(
@@ -48,10 +49,8 @@ async def async_setup_entry(
     )
 
 
-class DanfossSelect(CoordinatorEntity[DanfossCoordinator], SelectEntity):
+class DanfossSelect(DanfossEntity, CoordinatorEntity[DanfossCoordinator], SelectEntity):
     """A choice held in a holding register."""
-
-    _attr_has_entity_name = True
 
     def __init__(
         self,
@@ -62,7 +61,6 @@ class DanfossSelect(CoordinatorEntity[DanfossCoordinator], SelectEntity):
     ) -> None:
         """Describe the choice from its entry in the application profile."""
         super().__init__(coordinator)
-        runtime: DanfossRuntimeData = entry.runtime_data
 
         self._device = device
         self._address = config["address"]
@@ -73,12 +71,10 @@ class DanfossSelect(CoordinatorEntity[DanfossCoordinator], SelectEntity):
         self._codes: dict[int, str] = config["options"]
         self._by_option = {option: code for code, option in self._codes.items()}
 
-        self._attr_name = config["name"]
+        self._identify(
+            "select", entry, config.get("device_group", GROUP_CONTROLS), config["name"]
+        )
         self._attr_unique_id = f"{entry.entry_id}_select_{self._address}"
-        self._attr_device_info = runtime.device_info[
-            config.get("device_group", GROUP_CONTROLS)
-        ]
-        self._attr_translation_key = config["trans_key"]
         self._attr_options = list(self._codes.values())
         self._attr_icon = config.get("icon")
 
@@ -104,9 +100,7 @@ class DanfossSelect(CoordinatorEntity[DanfossCoordinator], SelectEntity):
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
                 translation_key="write_failed",
-                translation_placeholders={
-                    "name": self._attr_name or self.entity_id or "mode"
-                },
+                translation_placeholders={"name": self._label},
             ) from err
 
         # Show the new choice at once; the next poll confirms what the

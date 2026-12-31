@@ -58,9 +58,233 @@
       "message": "Ciblez un appareil dans l'appel de service ; cette intégration compte plusieurs régulateurs."
     }
   },
+  "device": {
+    "controls": {
+      "name": "Commandes"
+    },
+    "sensors": {
+      "name": "Capteurs"
+    },
+    "pumps": {
+      "name": "Pompes"
+    },
+    "meters": {
+      "name": "Compteurs"
+    },
+    "master": {
+      "name": "Circuit principal"
+    },
+    "circuit_1": {
+      "name": "Circuit de chauffage 1"
+    },
+    "circuit_2": {
+      "name": "Circuit de chauffage 2"
+    },
+    "dhw": {
+      "name": "Circuit ECS"
+    },
+    "schedule_heating": {
+      "name": "Programme chauffage"
+    },
+    "schedule_dhw": {
+      "name": "Programme ECS"
+    },
+    "schedule_circulation": {
+      "name": "Programme pompe de circulation P3"
+    },
+    "schedule_relay_p2": {
+      "name": "Programme relais P2"
+    },
+    "polling": {
+      "name": "Intervalles d'interrogation"
+    },
+    "configuration": {
+      "name": "Configuration"
+    },
+    "diagnostics": {
+      "name": "Diagnostic"
+    }
+  },
   "entity": {
+    "number": {
+      "curve_0_c": {
+        "name": "Courbe : 0 °C"
+      },
+      "curve_minus_15_c": {
+        "name": "Courbe : -15 °C"
+      },
+      "curve_minus_30_c": {
+        "name": "Courbe : -30 °C"
+      },
+      "curve_minus_5_c": {
+        "name": "Courbe : -5 °C"
+      },
+      "curve_plus_15_c": {
+        "name": "Courbe : +15 °C"
+      },
+      "curve_plus_5_c": {
+        "name": "Courbe : +5 °C"
+      },
+      "curve_slope": {
+        "name": "Courbe : pente"
+      },
+      "interval_settings": {
+        "name": "Intervalle : réglages"
+      },
+      "interval_status": {
+        "name": "Intervalle : état"
+      },
+      "interval_temperature": {
+        "name": "Intervalle : températures"
+      },
+      "set_adaptation_time": {
+        "name": "Réglage : temps d'adaptation"
+      },
+      "set_building_factor": {
+        "name": "Réglage : facteur du bâtiment"
+      },
+      "set_charge_difference": {
+        "name": "Réglage : différentiel de charge"
+      },
+      "set_circ_pump_frost_protection": {
+        "name": "Réglage : hors gel pompe de circulation"
+      },
+      "set_comfort": {
+        "name": "Réglage : température de confort"
+      },
+      "set_demand_offset_dhw": {
+        "name": "Réglage : décalage de demande (ECS)"
+      },
+      "set_demand_offset_heating": {
+        "name": "Réglage : décalage de demande (chauffage)"
+      },
+      "set_dhw_blocking_time": {
+        "name": "Réglage : temps de blocage ECS"
+      },
+      "set_dhw_circulation_delay": {
+        "name": "Réglage : temporisation circulation ECS"
+      },
+      "set_dhw_pump_start_temperature": {
+        "name": "Réglage : température de démarrage pompe ECS"
+      },
+      "set_dhw_valve_neutral_zone": {
+        "name": "Réglage : zone neutre vanne ECS (Nz)"
+      },
+      "set_dhw_valve_runtime": {
+        "name": "Réglage : temps de course vanne ECS"
+      },
+      "set_dhw_valve_tn": {
+        "name": "Réglage : temps d'intégration vanne ECS (Tn)"
+      },
+      "set_dhw_valve_xp": {
+        "name": "Réglage : bande proportionnelle vanne ECS (Xp)"
+      },
+      "set_disinfection_duration": {
+        "name": "Réglage : durée de désinfection"
+      },
+      "set_disinfection_start": {
+        "name": "Réglage : début de désinfection"
+      },
+      "set_disinfection_temperature": {
+        "name": "Réglage : température de désinfection"
+      },
+      "set_disinfection_weekdays": {
+        "name": "Réglage : jours de désinfection"
+      },
+      "set_frost_protection_heating": {
+        "name": "Réglage : hors gel (chauffage)"
+      },
+      "set_max_charge_temperature": {
+        "name": "Réglage : température de charge max."
+      },
+      "set_max_dhw_time": {
+        "name": "Réglage : temps max. de charge ECS"
+      },
+      "set_min_impulse_dhw": {
+        "name": "Réglage : impulsion min. (ECS)"
+      },
+      "set_min_impulse_heating": {
+        "name": "Réglage : impulsion min. (chauffage)"
+      },
+      "set_motor_protection_dhw": {
+        "name": "Réglage : protection moteur (ECS)"
+      },
+      "set_motor_protection_heating": {
+        "name": "Réglage : protection moteur (chauffage)"
+      },
+      "set_parallel_operation": {
+        "name": "Réglage : fonctionnement en parallèle"
+      },
+      "set_power_failure_duration": {
+        "name": "Réglage : durée de coupure de courant"
+      },
+      "set_pump_frost_protection": {
+        "name": "Réglage : hors gel pompe"
+      },
+      "set_pump_run_on": {
+        "name": "Réglage : post-circulation pompe"
+      },
+      "set_pump_start_temperature": {
+        "name": "Réglage : température de démarrage pompe"
+      },
+      "set_ramp_function": {
+        "name": "Réglage : fonction rampe"
+      },
+      "set_return_limit_delay": {
+        "name": "Réglage : temporisation limitation de retour"
+      },
+      "set_return_limit_lower_difference": {
+        "name": "Réglage : différentiel inférieur limitation de retour"
+      },
+      "set_return_limit_lowest_temperature": {
+        "name": "Réglage : température minimale limitation de retour"
+      },
+      "set_return_limit_upper_difference": {
+        "name": "Réglage : différentiel supérieur limitation de retour"
+      },
+      "set_return_temperature_dhw": {
+        "name": "Réglage : température de retour (ECS)"
+      },
+      "set_setback": {
+        "name": "Réglage : température réduite"
+      },
+      "set_start_difference": {
+        "name": "Réglage : différentiel de démarrage"
+      },
+      "set_stop_difference": {
+        "name": "Réglage : différentiel d'arrêt"
+      },
+      "set_summer_filter": {
+        "name": "Réglage : filtre été"
+      },
+      "set_summer_start_day": {
+        "name": "Réglage : jour de début été"
+      },
+      "set_summer_start_month": {
+        "name": "Réglage : mois de début été"
+      },
+      "set_target_comfort": {
+        "name": "Réglage : température de confort"
+      },
+      "set_target_setback": {
+        "name": "Réglage : température réduite"
+      },
+      "set_winter_cut_out": {
+        "name": "Réglage : arrêt hiver"
+      },
+      "set_winter_filter": {
+        "name": "Réglage : filtre hiver"
+      },
+      "set_winter_start_day": {
+        "name": "Réglage : jour de début hiver"
+      },
+      "set_winter_start_month": {
+        "name": "Réglage : mois de début hiver"
+      }
+    },
     "select": {
-      "operating_mode": {
+      "mode_operating_mode_select": {
+        "name": "Mode : mode de fonctionnement (sélection)",
         "state": {
           "schedule": "Programme",
           "comfort": "Confort",
@@ -70,7 +294,140 @@
       }
     },
     "sensor": {
-      "operating_mode": {
+      "curve_0_c": {
+        "name": "Courbe : 0 °C"
+      },
+      "curve_minus_15_c": {
+        "name": "Courbe : -15 °C"
+      },
+      "curve_minus_30_c": {
+        "name": "Courbe : -30 °C"
+      },
+      "curve_minus_5_c": {
+        "name": "Courbe : -5 °C"
+      },
+      "curve_plus_15_c": {
+        "name": "Courbe : +15 °C"
+      },
+      "curve_plus_5_c": {
+        "name": "Courbe : +5 °C"
+      },
+      "curve_slope": {
+        "name": "Courbe : pente"
+      },
+      "limit_flow_max": {
+        "name": "Limite : départ max."
+      },
+      "limit_flow_min": {
+        "name": "Limite : départ min."
+      },
+      "limit_frost_protection": {
+        "name": "Limite : hors gel"
+      },
+      "limit_max_outdoor": {
+        "name": "Limite : extérieur max."
+      },
+      "limit_min_outdoor": {
+        "name": "Limite : extérieur min."
+      },
+      "limit_return_curve_x1_outdoor": {
+        "name": "Limite : courbe de retour X1 (extérieur)"
+      },
+      "limit_return_curve_x2_outdoor": {
+        "name": "Limite : courbe de retour X2 (extérieur)"
+      },
+      "limit_return_curve_y1_return": {
+        "name": "Limite : courbe de retour Y1 (retour)"
+      },
+      "limit_return_curve_y2_return": {
+        "name": "Limite : courbe de retour Y2 (retour)"
+      },
+      "limit_return_influence_max": {
+        "name": "Limite : influence du retour max."
+      },
+      "limit_return_influence_max_dhw": {
+        "name": "Limite : influence du retour max. (ECS)"
+      },
+      "limit_return_influence_min": {
+        "name": "Limite : influence du retour min."
+      },
+      "limit_return_influence_min_dhw": {
+        "name": "Limite : influence du retour min. (ECS)"
+      },
+      "limit_return_temperature": {
+        "name": "Limite : température de retour"
+      },
+      "limit_room_influence_max": {
+        "name": "Limite : influence d'ambiance max."
+      },
+      "limit_room_influence_min": {
+        "name": "Limite : influence d'ambiance min."
+      },
+      "limit_summer_cutout": {
+        "name": "Limite : arrêt été"
+      },
+      "m1_movement": {
+        "name": "Mouvement M1",
+        "state": {
+          "opening": "Ouverture",
+          "closing": "Fermeture",
+          "stop": "Stop"
+        }
+      },
+      "m2_movement": {
+        "name": "Mouvement M2",
+        "state": {
+          "opening": "Ouverture",
+          "closing": "Fermeture",
+          "stop": "Stop"
+        }
+      },
+      "m3_movement": {
+        "name": "Mouvement M3",
+        "state": {
+          "opening": "Ouverture",
+          "closing": "Fermeture",
+          "stop": "Stop"
+        }
+      },
+      "meter_1_energy": {
+        "name": "Compteur 1 : énergie"
+      },
+      "meter_1_flow": {
+        "name": "Compteur 1 : débit"
+      },
+      "meter_1_power": {
+        "name": "Compteur 1 : puissance"
+      },
+      "meter_1_return_temperature": {
+        "name": "Compteur 1 : température de retour"
+      },
+      "meter_1_supply_temperature": {
+        "name": "Compteur 1 : température de départ"
+      },
+      "meter_1_volume": {
+        "name": "Compteur 1 : volume"
+      },
+      "meter_2_energy": {
+        "name": "Compteur 2 : énergie"
+      },
+      "meter_2_flow": {
+        "name": "Compteur 2 : débit"
+      },
+      "meter_2_power": {
+        "name": "Compteur 2 : puissance"
+      },
+      "meter_2_return_temperature": {
+        "name": "Compteur 2 : température de retour"
+      },
+      "meter_2_supply_temperature": {
+        "name": "Compteur 2 : température de départ"
+      },
+      "meter_2_volume": {
+        "name": "Compteur 2 : volume"
+      },
+      "mode_dhw": {
+        "name": "Mode : ECS",
         "state": {
           "0": "Veille",
           "1": "Programme",
@@ -80,41 +437,641 @@
           "5": "Manuel"
         }
       },
-      "circuit_state": {
-        "state": {
-          "0": "R?duit",
-          "1": "Pr?confort",
-          "2": "Confort",
-          "3": "Pr?r?duit"
-        }
-      },
-      "simple_on_off": {
+      "mode_dhw_priority": {
+        "name": "Mode : priorité ECS",
         "state": {
           "0": "Arrêt",
           "1": "Marche"
         }
       },
-      "movement_state": {
+      "mode_dhw_state": {
+        "name": "Mode : état ECS",
         "state": {
-          "opening": "Ouverture",
-          "closing": "Fermeture",
-          "stop": "Stop"
+          "0": "Réduit",
+          "1": "Préconfort",
+          "2": "Confort",
+          "3": "Préréduit"
         }
       },
-      "pump_mode": {
+      "mode_heating": {
+        "name": "Mode : chauffage",
+        "state": {
+          "0": "Veille",
+          "1": "Programme",
+          "2": "Confort",
+          "3": "Réduit",
+          "4": "Hors gel",
+          "5": "Manuel"
+        }
+      },
+      "mode_heating_state": {
+        "name": "Mode : état chauffage",
+        "state": {
+          "0": "Réduit",
+          "1": "Préconfort",
+          "2": "Confort",
+          "3": "Préréduit"
+        }
+      },
+      "mode_manual_pump_p1": {
+        "name": "Mode : pompe P1 manuelle",
         "state": {
           "0": "Auto",
           "1": "Marche Manuelle",
           "2": "Arrêt Manuel"
         }
       },
-      "valve_manual_mode": {
+      "mode_manual_pump_p2": {
+        "name": "Mode : pompe P2 manuelle",
+        "state": {
+          "0": "Auto",
+          "1": "Marche Manuelle",
+          "2": "Arrêt Manuel"
+        }
+      },
+      "mode_manual_pump_p3": {
+        "name": "Mode : pompe P3 manuelle",
+        "state": {
+          "0": "Auto",
+          "1": "Marche Manuelle",
+          "2": "Arrêt Manuel"
+        }
+      },
+      "mode_manual_relay_p2": {
+        "name": "Mode : relais P2 manuel",
+        "state": {
+          "0": "Auto",
+          "1": "Marche Manuelle",
+          "2": "Arrêt Manuel"
+        }
+      },
+      "mode_manual_valve_m1": {
+        "name": "Mode : vanne M1 manuelle",
         "state": {
           "0": "Auto",
           "1": "Stop",
           "2": "Fermeture",
           "3": "Ouverture"
         }
+      },
+      "mode_manual_valve_m2": {
+        "name": "Mode : vanne M2 manuelle",
+        "state": {
+          "0": "Auto",
+          "1": "Stop",
+          "2": "Fermeture",
+          "3": "Ouverture"
+        }
+      },
+      "mode_manual_valve_m3": {
+        "name": "Mode : vanne M3 manuelle",
+        "state": {
+          "0": "Auto",
+          "1": "Stop",
+          "2": "Fermeture",
+          "3": "Ouverture"
+        }
+      },
+      "mode_operating_mode": {
+        "name": "Mode : mode de fonctionnement",
+        "state": {
+          "0": "Veille",
+          "1": "Programme",
+          "2": "Confort",
+          "3": "Réduit",
+          "4": "Hors gel",
+          "5": "Manuel"
+        }
+      },
+      "mode_pump_p1": {
+        "name": "Mode : pompe P1",
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
+        }
+      },
+      "mode_pump_p2": {
+        "name": "Mode : pompe P2",
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
+        }
+      },
+      "mode_pump_p3": {
+        "name": "Mode : pompe P3",
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
+        }
+      },
+      "mode_relay_p2_schedule_2": {
+        "name": "Mode : relais P2 (programme 2)",
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
+        }
+      },
+      "mode_valve_m1_closing": {
+        "name": "Mode : fermeture vanne M1",
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
+        }
+      },
+      "mode_valve_m1_opening": {
+        "name": "Mode : ouverture vanne M1",
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
+        }
+      },
+      "mode_valve_m2_closing": {
+        "name": "Mode : fermeture vanne M2",
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
+        }
+      },
+      "mode_valve_m2_opening": {
+        "name": "Mode : ouverture vanne M2",
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
+        }
+      },
+      "mode_valve_m3_closing": {
+        "name": "Mode : fermeture vanne M3",
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
+        }
+      },
+      "mode_valve_m3_opening": {
+        "name": "Mode : ouverture vanne M3",
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
+        }
+      },
+      "schedule_circulation_pump_p3_friday": {
+        "name": "Programme : pompe de circulation P3 vendredi"
+      },
+      "schedule_circulation_pump_p3_monday": {
+        "name": "Programme : pompe de circulation P3 lundi"
+      },
+      "schedule_circulation_pump_p3_saturday": {
+        "name": "Programme : pompe de circulation P3 samedi"
+      },
+      "schedule_circulation_pump_p3_sunday": {
+        "name": "Programme : pompe de circulation P3 dimanche"
+      },
+      "schedule_circulation_pump_p3_thursday": {
+        "name": "Programme : pompe de circulation P3 jeudi"
+      },
+      "schedule_circulation_pump_p3_tuesday": {
+        "name": "Programme : pompe de circulation P3 mardi"
+      },
+      "schedule_circulation_pump_p3_wednesday": {
+        "name": "Programme : pompe de circulation P3 mercredi"
+      },
+      "schedule_dhw_friday": {
+        "name": "Programme : ECS vendredi"
+      },
+      "schedule_dhw_monday": {
+        "name": "Programme : ECS lundi"
+      },
+      "schedule_dhw_saturday": {
+        "name": "Programme : ECS samedi"
+      },
+      "schedule_dhw_sunday": {
+        "name": "Programme : ECS dimanche"
+      },
+      "schedule_dhw_thursday": {
+        "name": "Programme : ECS jeudi"
+      },
+      "schedule_dhw_tuesday": {
+        "name": "Programme : ECS mardi"
+      },
+      "schedule_dhw_wednesday": {
+        "name": "Programme : ECS mercredi"
+      },
+      "schedule_friday": {
+        "name": "Programme : vendredi"
+      },
+      "schedule_heating_friday": {
+        "name": "Programme : chauffage vendredi"
+      },
+      "schedule_heating_monday": {
+        "name": "Programme : chauffage lundi"
+      },
+      "schedule_heating_saturday": {
+        "name": "Programme : chauffage samedi"
+      },
+      "schedule_heating_sunday": {
+        "name": "Programme : chauffage dimanche"
+      },
+      "schedule_heating_thursday": {
+        "name": "Programme : chauffage jeudi"
+      },
+      "schedule_heating_tuesday": {
+        "name": "Programme : chauffage mardi"
+      },
+      "schedule_heating_wednesday": {
+        "name": "Programme : chauffage mercredi"
+      },
+      "schedule_monday": {
+        "name": "Programme : lundi"
+      },
+      "schedule_relay_p2_friday": {
+        "name": "Programme : relais P2 vendredi"
+      },
+      "schedule_relay_p2_monday": {
+        "name": "Programme : relais P2 lundi"
+      },
+      "schedule_relay_p2_saturday": {
+        "name": "Programme : relais P2 samedi"
+      },
+      "schedule_relay_p2_sunday": {
+        "name": "Programme : relais P2 dimanche"
+      },
+      "schedule_relay_p2_thursday": {
+        "name": "Programme : relais P2 jeudi"
+      },
+      "schedule_relay_p2_tuesday": {
+        "name": "Programme : relais P2 mardi"
+      },
+      "schedule_relay_p2_wednesday": {
+        "name": "Programme : relais P2 mercredi"
+      },
+      "schedule_saturday": {
+        "name": "Programme : samedi"
+      },
+      "schedule_sunday": {
+        "name": "Programme : dimanche"
+      },
+      "schedule_thursday": {
+        "name": "Programme : jeudi"
+      },
+      "schedule_tuesday": {
+        "name": "Programme : mardi"
+      },
+      "schedule_wednesday": {
+        "name": "Programme : mercredi"
+      },
+      "set_auto_saving": {
+        "name": "Réglage : réduction automatique"
+      },
+      "set_building_factor_read": {
+        "name": "Réglage : facteur du bâtiment (lu)"
+      },
+      "set_circ_pump_frost_protection_read": {
+        "name": "Réglage : hors gel pompe de circulation (lu)"
+      },
+      "set_comfort_read": {
+        "name": "Réglage : température de confort (lue)"
+      },
+      "set_comfort_target_read": {
+        "name": "Réglage : température de confort (lue)"
+      },
+      "set_demand_offset_dhw_read": {
+        "name": "Réglage : décalage de demande (ECS, lu)"
+      },
+      "set_dhw_normal_read": {
+        "name": "Réglage : température de confort ECS (lue)"
+      },
+      "set_dhw_setback_read": {
+        "name": "Réglage : température réduite ECS (lue)"
+      },
+      "set_heat_up_boost": {
+        "name": "Réglage : relance accélérée"
+      },
+      "set_pump_frost_protection_read": {
+        "name": "Réglage : hors gel pompe (lu)"
+      },
+      "set_pump_run_on_read": {
+        "name": "Réglage : post-circulation pompe (lue)"
+      },
+      "set_pump_start_temperature_read": {
+        "name": "Réglage : température de démarrage pompe (lue)"
+      },
+      "set_ramp_function_read": {
+        "name": "Réglage : fonction rampe (lue)"
+      },
+      "set_return_adaptation_time": {
+        "name": "Réglage : temps d'adaptation du retour"
+      },
+      "set_return_adaptation_time_dhw": {
+        "name": "Réglage : temps d'adaptation du retour (ECS)"
+      },
+      "set_setback_read": {
+        "name": "Réglage : température réduite (lue)"
+      },
+      "set_setback_target_read": {
+        "name": "Réglage : température réduite (lue)"
+      },
+      "set_valve_neutral_zone": {
+        "name": "Réglage : zone neutre vanne (Nz)"
+      },
+      "set_valve_runtime": {
+        "name": "Réglage : temps de course vanne"
+      },
+      "set_valve_tn": {
+        "name": "Réglage : temps d'intégration vanne (Tn)"
+      },
+      "set_valve_xp": {
+        "name": "Réglage : bande proportionnelle vanne (Xp)"
+      },
+      "system_application_key": {
+        "name": "Système : clé d'application"
+      },
+      "system_application_subtype": {
+        "name": "Système : sous-type d'application"
+      },
+      "system_application_version": {
+        "name": "Système : version d'application"
+      },
+      "system_firmware": {
+        "name": "Système : firmware"
+      },
+      "system_hardware_revision": {
+        "name": "Système : révision matérielle"
+      },
+      "system_modbus_address": {
+        "name": "Système : adresse Modbus"
+      },
+      "system_serial_number": {
+        "name": "Système : numéro de série"
+      },
+      "temp_dhw_flow_s4": {
+        "name": "Temp. : départ ECS (S4)"
+      },
+      "temp_dhw_return_s2": {
+        "name": "Temp. : retour ECS (S2)"
+      },
+      "temp_dhw_storage_upper_s6": {
+        "name": "Temp. : ballon ECS haut (S6)"
+      },
+      "temp_flow_s3": {
+        "name": "Temp. : départ (S3)"
+      },
+      "temp_flow_s4": {
+        "name": "Temp. : départ (S4)"
+      },
+      "temp_flow_s9": {
+        "name": "Temp. : départ (S9)"
+      },
+      "temp_flow_target": {
+        "name": "Temp. : consigne de départ"
+      },
+      "temp_flow_target_calc": {
+        "name": "Temp. : consigne de départ (calculée)"
+      },
+      "temp_heating_return_s5": {
+        "name": "Temp. : retour chauffage (S5)"
+      },
+      "temp_outdoor_acc": {
+        "name": "Temp. : extérieure (amortie)"
+      },
+      "temp_outdoor_s1": {
+        "name": "Temp. : extérieure (S1)"
+      },
+      "temp_reference_place": {
+        "name": "Temp. : lieu de référence"
+      },
+      "temp_return_limit_active": {
+        "name": "Temp. : limite de retour (active)"
+      },
+      "temp_return_s5": {
+        "name": "Temp. : retour (S5)"
+      },
+      "temp_return_s6": {
+        "name": "Temp. : retour (S6)"
+      },
+      "temp_return_s7": {
+        "name": "Temp. : retour (S7)"
+      },
+      "temp_room_eca_a": {
+        "name": "Temp. : ambiance (ECA A)"
+      },
+      "temp_room_s13": {
+        "name": "Temp. : ambiance (S13)"
+      },
+      "temp_room_s14": {
+        "name": "Temp. : ambiance (S14)"
+      },
+      "temp_room_s2": {
+        "name": "Temp. : ambiance (S2)"
+      },
+      "temp_supply_s4": {
+        "name": "Temp. : alimentation (S4)"
+      }
+    },
+    "switch": {
+      "switch_blocking_protection_p": {
+        "name": "Interrupteur : protection antigrippage pompe"
+      },
+      "switch_blocking_protection_v": {
+        "name": "Interrupteur : protection antigrippage vanne"
+      },
+      "switch_broadcast_setpoint_dhw": {
+        "name": "Interrupteur : envoyer la consigne (ECS)"
+      },
+      "switch_broadcast_setpoint_heating": {
+        "name": "Interrupteur : envoyer la consigne (chauffage)"
+      },
+      "switch_circulation_pump_control": {
+        "name": "Interrupteur : commande pompe de circulation"
+      },
+      "switch_circulation_temperature_control": {
+        "name": "Interrupteur : régulation température de circulation"
+      },
+      "switch_continue_application": {
+        "name": "Interrupteur : continuer l'application"
+      },
+      "switch_optimised_stop": {
+        "name": "Interrupteur : arrêt optimisé"
+      },
+      "switch_priority_return_limit": {
+        "name": "Interrupteur : priorité (limitation de retour)"
+      },
+      "switch_pump_demand_heating": {
+        "name": "Interrupteur : demande pompe (chauffage)"
+      },
+      "switch_pump_off_heating": {
+        "name": "Interrupteur : pompe arrêtée (chauffage)"
+      },
+      "switch_screed_drying": {
+        "name": "Interrupteur : séchage de chape"
+      }
+    },
+    "time": {
+      "schedule_circulation_pump_p3_friday_start": {
+        "name": "Programme : pompe de circulation P3 vendredi P{period} début"
+      },
+      "schedule_circulation_pump_p3_friday_stop": {
+        "name": "Programme : pompe de circulation P3 vendredi P{period} fin"
+      },
+      "schedule_circulation_pump_p3_monday_start": {
+        "name": "Programme : pompe de circulation P3 lundi P{period} début"
+      },
+      "schedule_circulation_pump_p3_monday_stop": {
+        "name": "Programme : pompe de circulation P3 lundi P{period} fin"
+      },
+      "schedule_circulation_pump_p3_saturday_start": {
+        "name": "Programme : pompe de circulation P3 samedi P{period} début"
+      },
+      "schedule_circulation_pump_p3_saturday_stop": {
+        "name": "Programme : pompe de circulation P3 samedi P{period} fin"
+      },
+      "schedule_circulation_pump_p3_sunday_start": {
+        "name": "Programme : pompe de circulation P3 dimanche P{period} début"
+      },
+      "schedule_circulation_pump_p3_sunday_stop": {
+        "name": "Programme : pompe de circulation P3 dimanche P{period} fin"
+      },
+      "schedule_circulation_pump_p3_thursday_start": {
+        "name": "Programme : pompe de circulation P3 jeudi P{period} début"
+      },
+      "schedule_circulation_pump_p3_thursday_stop": {
+        "name": "Programme : pompe de circulation P3 jeudi P{period} fin"
+      },
+      "schedule_circulation_pump_p3_tuesday_start": {
+        "name": "Programme : pompe de circulation P3 mardi P{period} début"
+      },
+      "schedule_circulation_pump_p3_tuesday_stop": {
+        "name": "Programme : pompe de circulation P3 mardi P{period} fin"
+      },
+      "schedule_circulation_pump_p3_wednesday_start": {
+        "name": "Programme : pompe de circulation P3 mercredi P{period} début"
+      },
+      "schedule_circulation_pump_p3_wednesday_stop": {
+        "name": "Programme : pompe de circulation P3 mercredi P{period} fin"
+      },
+      "schedule_dhw_friday_start": {
+        "name": "Programme : ECS vendredi P{period} début"
+      },
+      "schedule_dhw_friday_stop": {
+        "name": "Programme : ECS vendredi P{period} fin"
+      },
+      "schedule_dhw_monday_start": {
+        "name": "Programme : ECS lundi P{period} début"
+      },
+      "schedule_dhw_monday_stop": {
+        "name": "Programme : ECS lundi P{period} fin"
+      },
+      "schedule_dhw_saturday_start": {
+        "name": "Programme : ECS samedi P{period} début"
+      },
+      "schedule_dhw_saturday_stop": {
+        "name": "Programme : ECS samedi P{period} fin"
+      },
+      "schedule_dhw_sunday_start": {
+        "name": "Programme : ECS dimanche P{period} début"
+      },
+      "schedule_dhw_sunday_stop": {
+        "name": "Programme : ECS dimanche P{period} fin"
+      },
+      "schedule_dhw_thursday_start": {
+        "name": "Programme : ECS jeudi P{period} début"
+      },
+      "schedule_dhw_thursday_stop": {
+        "name": "Programme : ECS jeudi P{period} fin"
+      },
+      "schedule_dhw_tuesday_start": {
+        "name": "Programme : ECS mardi P{period} début"
+      },
+      "schedule_dhw_tuesday_stop": {
+        "name": "Programme : ECS mardi P{period} fin"
+      },
+      "schedule_dhw_wednesday_start": {
+        "name": "Programme : ECS mercredi P{period} début"
+      },
+      "schedule_dhw_wednesday_stop": {
+        "name": "Programme : ECS mercredi P{period} fin"
+      },
+      "schedule_friday_start": {
+        "name": "Programme : vendredi P{period} début"
+      },
+      "schedule_friday_stop": {
+        "name": "Programme : vendredi P{period} fin"
+      },
+      "schedule_heating_friday_start": {
+        "name": "Programme : chauffage vendredi P{period} début"
+      },
+      "schedule_heating_friday_stop": {
+        "name": "Programme : chauffage vendredi P{period} fin"
+      },
+      "schedule_heating_monday_start": {
+        "name": "Programme : chauffage lundi P{period} début"
+      },
+      "schedule_heating_monday_stop": {
+        "name": "Programme : chauffage lundi P{period} fin"
+      },
+      "schedule_heating_saturday_start": {
+        "name": "Programme : chauffage samedi P{period} début"
+      },
+      "schedule_heating_saturday_stop": {
+        "name": "Programme : chauffage samedi P{period} fin"
+      },
+      "schedule_heating_sunday_start": {
+        "name": "Programme : chauffage dimanche P{period} début"
+      },
+      "schedule_heating_sunday_stop": {
+        "name": "Programme : chauffage dimanche P{period} fin"
+      },
+      "schedule_heating_thursday_start": {
+        "name": "Programme : chauffage jeudi P{period} début"
+      },
+      "schedule_heating_thursday_stop": {
+        "name": "Programme : chauffage jeudi P{period} fin"
+      },
+      "schedule_heating_tuesday_start": {
+        "name": "Programme : chauffage mardi P{period} début"
+      },
+      "schedule_heating_tuesday_stop": {
+        "name": "Programme : chauffage mardi P{period} fin"
+      },
+      "schedule_heating_wednesday_start": {
+        "name": "Programme : chauffage mercredi P{period} début"
+      },
+      "schedule_heating_wednesday_stop": {
+        "name": "Programme : chauffage mercredi P{period} fin"
+      },
+      "schedule_monday_start": {
+        "name": "Programme : lundi P{period} début"
+      },
+      "schedule_monday_stop": {
+        "name": "Programme : lundi P{period} fin"
+      },
+      "schedule_saturday_start": {
+        "name": "Programme : samedi P{period} début"
+      },
+      "schedule_saturday_stop": {
+        "name": "Programme : samedi P{period} fin"
+      },
+      "schedule_sunday_start": {
+        "name": "Programme : dimanche P{period} début"
+      },
+      "schedule_sunday_stop": {
+        "name": "Programme : dimanche P{period} fin"
+      },
+      "schedule_thursday_start": {
+        "name": "Programme : jeudi P{period} début"
+      },
+      "schedule_thursday_stop": {
+        "name": "Programme : jeudi P{period} fin"
+      },
+      "schedule_tuesday_start": {
+        "name": "Programme : mardi P{period} début"
+      },
+      "schedule_tuesday_stop": {
+        "name": "Programme : mardi P{period} fin"
+      },
+      "schedule_wednesday_start": {
+        "name": "Programme : mercredi P{period} début"
+      },
+      "schedule_wednesday_stop": {
+        "name": "Programme : mercredi P{period} fin"
       }
     }
   },

@@ -26,6 +26,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from . import DanfossCoordinator, DanfossRuntimeData
 from .const import DOMAIN, GROUP_CONTROLS
 from .device import DanfossEcl310
+from .entity import DanfossEntity
 
 
 async def async_setup_entry(
@@ -47,10 +48,8 @@ async def async_setup_entry(
     )
 
 
-class DanfossSwitch(CoordinatorEntity[DanfossCoordinator], SwitchEntity):
+class DanfossSwitch(DanfossEntity, CoordinatorEntity[DanfossCoordinator], SwitchEntity):
     """An OFF/ON parameter held in a holding register."""
-
-    _attr_has_entity_name = True
 
     def __init__(
         self,
@@ -61,17 +60,15 @@ class DanfossSwitch(CoordinatorEntity[DanfossCoordinator], SwitchEntity):
     ) -> None:
         """Describe the switch from its entry in ``const.py``."""
         super().__init__(coordinator)
-        runtime: DanfossRuntimeData = entry.runtime_data
 
         self._device = device
         self._address = config["address"]
         self._data_key = config["key"]
 
-        self._attr_name = config["name"]
+        self._identify(
+            "switch", entry, config.get("device_group", GROUP_CONTROLS), config["name"]
+        )
         self._attr_unique_id = f"{entry.entry_id}_switch_{self._address}"
-        self._attr_device_info = runtime.device_info[
-            config.get("device_group", GROUP_CONTROLS)
-        ]
         self._attr_icon = config.get("icon")
 
     @property
@@ -98,9 +95,7 @@ class DanfossSwitch(CoordinatorEntity[DanfossCoordinator], SwitchEntity):
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
                 translation_key="write_failed",
-                translation_placeholders={
-                    "name": self._attr_name or self.entity_id or "switch"
-                },
+                translation_placeholders={"name": self._label},
             ) from err
 
         # Show the new state at once; the next poll confirms what the controller

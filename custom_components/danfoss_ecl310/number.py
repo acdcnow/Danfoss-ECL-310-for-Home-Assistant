@@ -23,6 +23,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from . import DanfossCoordinator, DanfossRuntimeData
 from .const import DOMAIN, GROUP_CONTROLS, GROUP_POLLING, INTERVAL_ENTITIES
 from .device import DanfossEcl310
+from .entity import DanfossEntity
 
 
 async def async_setup_entry(
@@ -50,10 +51,8 @@ async def async_setup_entry(
     async_add_entities(entities)
 
 
-class DanfossNumber(CoordinatorEntity[DanfossCoordinator], NumberEntity):
+class DanfossNumber(DanfossEntity, CoordinatorEntity[DanfossCoordinator], NumberEntity):
     """A setpoint held in a holding register."""
-
-    _attr_has_entity_name = True
 
     def __init__(
         self,
@@ -64,7 +63,6 @@ class DanfossNumber(CoordinatorEntity[DanfossCoordinator], NumberEntity):
     ) -> None:
         """Describe the setpoint from its entry in ``const.py``."""
         super().__init__(coordinator)
-        runtime: DanfossRuntimeData = entry.runtime_data
 
         self._device = device
         self._config = config
@@ -72,11 +70,10 @@ class DanfossNumber(CoordinatorEntity[DanfossCoordinator], NumberEntity):
         self._data_key = config["key"]
         self._scale = config.get("scale", 1)
 
-        self._attr_name = config["name"]
+        self._identify(
+            "number", entry, config.get("device_group", GROUP_CONTROLS), config["name"]
+        )
         self._attr_unique_id = f"{entry.entry_id}_number_{self._address}"
-        self._attr_device_info = runtime.device_info[
-            config.get("device_group", GROUP_CONTROLS)
-        ]
         self._attr_native_min_value = config["min"]
         self._attr_native_max_value = config["max"]
         self._attr_native_step = config["step"]
@@ -103,9 +100,7 @@ class DanfossNumber(CoordinatorEntity[DanfossCoordinator], NumberEntity):
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
                 translation_key="write_failed",
-                translation_placeholders={
-                    "name": self._attr_name or self.entity_id or "setpoint"
-                },
+                translation_placeholders={"name": self._label},
             ) from err
 
         # Show the new value immediately; the next poll confirms what the
@@ -115,10 +110,9 @@ class DanfossNumber(CoordinatorEntity[DanfossCoordinator], NumberEntity):
         self.coordinator.async_set_updated_data(data)
 
 
-class DanfossIntervalNumber(RestoreNumber):
+class DanfossIntervalNumber(DanfossEntity, RestoreNumber):
     """A virtual slider that tunes one coordinator's polling interval."""
 
-    _attr_has_entity_name = True
     _attr_native_unit_of_measurement = UnitOfTime.SECONDS
 
     def __init__(
@@ -128,18 +122,17 @@ class DanfossIntervalNumber(RestoreNumber):
         entry: ConfigEntry,
     ) -> None:
         """Describe the slider from its entry in ``const.py``."""
-        runtime: DanfossRuntimeData = entry.runtime_data
-
         self._coordinator = coordinator
         self._default_val = config["default"]
 
-        self._attr_name = config["name"]
-        if entity_id := config.get("entity_id"):
-            self.entity_id = entity_id
+        self._identify(
+            "number",
+            entry,
+            config.get("device_group", GROUP_POLLING),
+            config["name"],
+            entity_id=config.get("entity_id"),
+        )
         self._attr_unique_id = f"{entry.entry_id}_interval_{config['key']}"
-        self._attr_device_info = runtime.device_info[
-            config.get("device_group", GROUP_POLLING)
-        ]
         self._attr_native_min_value = config["min"]
         self._attr_native_max_value = config["max"]
         self._attr_native_step = config["step"]

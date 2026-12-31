@@ -19,6 +19,7 @@ from .const import (
     schedule_legacy_entity_id,
     schedule_period_keys,
 )
+from .entity import DanfossEntity
 from .weekly import describe
 
 
@@ -54,10 +55,8 @@ async def async_setup_entry(
     async_add_entities(entities)
 
 
-class DanfossSensor(CoordinatorEntity[DanfossCoordinator], SensorEntity):
+class DanfossSensor(DanfossEntity, CoordinatorEntity[DanfossCoordinator], SensorEntity):
     """A register-backed sensor."""
-
-    _attr_has_entity_name = True
 
     def __init__(
         self,
@@ -68,19 +67,16 @@ class DanfossSensor(CoordinatorEntity[DanfossCoordinator], SensorEntity):
     ) -> None:
         """Describe the sensor from its entry in ``const.py``."""
         super().__init__(coordinator)
-        runtime: DanfossRuntimeData = entry.runtime_data
 
         self._config = config
         self._key = config["key"]
 
-        self._attr_name = config["name"]
+        self._identify("sensor", entry, device_group, config["name"])
         self._attr_unique_id = f"{entry.entry_id}_{self._key}"
-        self._attr_device_info = runtime.device_info[device_group]
         self._attr_device_class = config.get("device_class")
         self._attr_state_class = config.get("state_class")
         self._attr_native_unit_of_measurement = config.get("unit")
         self._attr_icon = config.get("icon")
-        self._attr_translation_key = config.get("trans_key")
         self._attr_suggested_display_precision = config.get("precision")
         self._attr_entity_category = config.get("entity_category")
         self._attr_entity_registry_enabled_default = config.get(
@@ -94,7 +90,9 @@ class DanfossSensor(CoordinatorEntity[DanfossCoordinator], SensorEntity):
         return decode_sensor_value(self._config, raw)
 
 
-class DanfossScheduleSensor(CoordinatorEntity[DanfossCoordinator], SensorEntity):
+class DanfossScheduleSensor(
+    DanfossEntity, CoordinatorEntity[DanfossCoordinator], SensorEntity
+):
     """One weekday of a circuit's weekly program.
 
     The three comfort periods of a weekday share a sensor: six entities per day
@@ -102,7 +100,6 @@ class DanfossScheduleSensor(CoordinatorEntity[DanfossCoordinator], SensorEntity)
     dashboard wants to show anyway.
     """
 
-    _attr_has_entity_name = True
     _attr_icon = "mdi:calendar-clock"
 
     def __init__(
@@ -120,16 +117,16 @@ class DanfossScheduleSensor(CoordinatorEntity[DanfossCoordinator], SensorEntity)
         self._keys = schedule_period_keys(circuit, day)
 
         application = runtime.application
-        self._attr_name = schedule_entity_name(
-            "Schedule:", label, application.schedule_days[day]
-        )
-        if label:
+        name = schedule_entity_name("Schedule:", label, application.schedule_days[day])
+        self._identify(
+            "sensor",
+            entry,
+            application.schedule_groups.get(circuit, GROUP_CONFIGURATION),
+            name,
             # Keep the entity id the entity had on the Configuration device.
-            self.entity_id = schedule_legacy_entity_id("sensor", self._attr_name)
+            entity_id=schedule_legacy_entity_id("sensor", name) if label else None,
+        )
         self._attr_unique_id = f"{entry.entry_id}_sched_c{circuit}_d{day}"
-        self._attr_device_info = runtime.device_info[
-            application.schedule_groups.get(circuit, GROUP_CONFIGURATION)
-        ]
 
     def _periods(self) -> list[str] | None:
         """Return one entry per period, ``off`` where none is programmed."""
@@ -162,13 +159,13 @@ class DanfossScheduleSensor(CoordinatorEntity[DanfossCoordinator], SensorEntity)
         }
 
 
-class DanfossMovementSensor(CoordinatorEntity[DanfossCoordinator], SensorEntity):
+class DanfossMovementSensor(
+    DanfossEntity, CoordinatorEntity[DanfossCoordinator], SensorEntity
+):
     """Valve travel, derived from the opening and closing status registers."""
 
-    _attr_has_entity_name = True
     _attr_device_class = SensorDeviceClass.ENUM
     _attr_options = ["opening", "closing", "stop"]
-    _attr_translation_key = "movement_state"
 
     def __init__(
         self,
@@ -181,14 +178,12 @@ class DanfossMovementSensor(CoordinatorEntity[DanfossCoordinator], SensorEntity)
     ) -> None:
         """Set up the sensor from its two status registers."""
         super().__init__(coordinator)
-        runtime: DanfossRuntimeData = entry.runtime_data
 
         self._opening_key = opening_key
         self._closing_key = closing_key
 
-        self._attr_name = name
+        self._identify("sensor", entry, device_group, name)
         self._attr_unique_id = f"{entry.entry_id}_move_{opening_key}"
-        self._attr_device_info = runtime.device_info[device_group]
 
     @property
     def native_value(self) -> str:

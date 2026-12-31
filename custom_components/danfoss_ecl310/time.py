@@ -29,6 +29,7 @@ from .const import (
     schedule_register,
 )
 from .device import DanfossEcl310
+from .entity import DanfossEntity
 from .weekly import MIDNIGHT, canonical_period, to_hhmm, to_time
 
 
@@ -51,10 +52,10 @@ async def async_setup_entry(
     )
 
 
-class DanfossScheduleTime(CoordinatorEntity[DanfossCoordinator], TimeEntity):
+class DanfossScheduleTime(
+    DanfossEntity, CoordinatorEntity[DanfossCoordinator], TimeEntity
+):
     """One start or stop of a comfort period."""
-
-    _attr_has_entity_name = True
 
     def __init__(
         self,
@@ -65,7 +66,6 @@ class DanfossScheduleTime(CoordinatorEntity[DanfossCoordinator], TimeEntity):
     ) -> None:
         """Describe the cell from its entry in ``const.py``."""
         super().__init__(coordinator)
-        runtime: DanfossRuntimeData = entry.runtime_data
 
         self._device = device
         self._key = config["key"]
@@ -77,13 +77,16 @@ class DanfossScheduleTime(CoordinatorEntity[DanfossCoordinator], TimeEntity):
             config["circuit"], config["day"]
         )[config["period"] - 1]
 
-        self._attr_name = config["name"]
-        if entity_id := config.get("entity_id"):
-            self.entity_id = entity_id
+        self._identify(
+            "time",
+            entry,
+            config.get("device_group", GROUP_CONFIGURATION),
+            config["name"],
+            translation_key=config["translation_key"],
+            translation_placeholders={"period": str(config["period"])},
+            entity_id=config.get("entity_id"),
+        )
         self._attr_unique_id = f"{entry.entry_id}_time_{config['address']}"
-        self._attr_device_info = runtime.device_info[
-            config.get("device_group", GROUP_CONFIGURATION)
-        ]
 
     @property
     def native_value(self) -> dt_time | None:
@@ -138,7 +141,7 @@ class DanfossScheduleTime(CoordinatorEntity[DanfossCoordinator], TimeEntity):
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
                 translation_key="write_failed",
-                translation_placeholders={"name": self._attr_name or "period"},
+                translation_placeholders={"name": self._label},
             ) from err
 
         self.coordinator.async_set_updated_data({**current, **values})
