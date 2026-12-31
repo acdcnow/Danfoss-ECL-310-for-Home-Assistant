@@ -6,6 +6,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-31
+
+Adds the weekly program of the A247.1 DHW circulation pump P3.
+
+### Added
+
+- **A247.1 circulation pump P3 weekly program.** The controller's `Schedule circ. P` menu is exposed
+  as circuit 3 in the parameter block 3310 ff. (registers 3309-3374). A247.1 now creates seven
+  weekday sensors and 42 editable time entities for `Circulation Pump P3` on the **Configuration**
+  device, and `danfoss_ecl310.import_weekly_program` accepts `circuit: 3`. P330.7 and A230.1 keep
+  their two circuits.
+
+### Documentation
+
+- Updated the README, the bundled `dashboards/ecl310-weekly-program.yaml` and its notes for the
+  third circuit (126 editable time cells on A247.1).
+
 ## [1.5.1] - 2026-12-31
 
 Bug-fix release for issue #13, bundling the P330.7 weekly-program dashboard from PR #14.
