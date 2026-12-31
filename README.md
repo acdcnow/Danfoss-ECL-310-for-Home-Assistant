@@ -3,7 +3,7 @@
 <!-- ha-marketplace:exclude-start -->
 [![Open this repository in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=acdcnow&repository=Danfoss-ECL-310-for-Home-Assistant&category=integration)
 [![Maintainer](https://img.shields.io/badge/maintainer-acdcnow-blue)](https://github.com/acdcnow)
-[![Version](https://img.shields.io/badge/version-1.5.0-orange)]()
+[![Version](https://img.shields.io/badge/version-1.5.1-orange)]()
 <!-- ha-marketplace:exclude-end -->
 
 ![Danfoss ECL 310](custom_components/danfoss_ecl310/brand/logo.png)
@@ -43,7 +43,7 @@ unit is not part of the setup form.
 
 | Application | Circuits | Entities |
 | --- | --- | --- |
-| **A247.1** | One heating circuit and one DHW circuit | 69 register sensors, 14 weekly-program sensors, 3 valve movement sensors, 56 number entities, 12 switch entities, 84 weekly-program time entities, 3 polling interval entities |
+| **A247.1** | One heating circuit and one DHW circuit | 69 register sensors, 14 weekly-program sensors, 3 valve movement sensors, 53 number entities, 12 switch entities, 84 weekly-program time entities, 3 polling interval entities |
 | **P330.7** | A master circuit with two heating circuits, no DHW | 91 sensors, 14 weekly-program sensors, 3 valve movement sensors, 4 number entities, 2 select entities, 84 weekly-program time entities, 3 polling interval entities |
 | **A230.1** | One heating circuit, no DHW | 54 register sensors, 14 weekly-program sensors, 1 valve movement sensor, 9 number entities, 3 polling interval entities |
 
@@ -86,9 +86,12 @@ Application notes:
   controller's own display shows, the register counts tenths after all.
 - The A247.1 additions since 1.4.0-beta.2 (circuit states, return temperature limit, valve control
   loop, DHW charging settings) follow the parameter-minus-one rule and the setting ranges printed in
-  the appendix of the Danfoss application guide VI.LG.S6.03. The addresses themselves have not been
-  read back on a controller yet, so compare a value with the controller's own display before you
-  change anything these entities write.
+  the appendix of the Danfoss application guide VI.LG.S6.03. Feedback from a real A247.1 controller
+  (issue #13) confirmed that the return limit in force at register `11254` is in hundredths of a
+  degree and that the weekly program reads back correctly. The guide's Low Y / High Y parameters
+  (11609/11610) are A347-only and Flow T adapt time (12068) is A247.3/A347.2-only, so those three
+  entities were removed from the A247.1 profile in 1.5.1. Compare the other new values with the
+  controller's own display before changing them.
 
 ## Installation
 
@@ -165,7 +168,7 @@ Heating circuit:
 | Value | A247.1 | P330.7 |
 | --- | --- | --- |
 | Comfort and setback setpoints | Yes, 5-40 °C | Yes, 5-40 °C |
-| Heat curve slope, six points and the Y limits | Yes, Y limits 10-120 °C | Slope read-only |
+| Heat curve slope and six points | Yes | Slope read-only |
 | Pump frost protection and start temperature | Yes, -10 to 20 °C / 5-40 °C | Read-only |
 | Frost protection of the heating circuit | Yes, 5-40 °C | - |
 | Demand offset | Yes, OFF or 1-20 K | - |
@@ -263,7 +266,8 @@ live on that circuit's device, for example `time.heating_circuit_1_schedule_mond
 2. Open a cell, for example *Schedule: Heating Monday P1 Stop*, and enter a time.
 3. The value is written at once and the block is read back, so the field shows what the controller
    took. The Monday sensor turns from `off` into `06:00-20:00` in the same moment.
-4. Leave a period unused by giving its start and its stop the same time.
+4. Leave a period unused by giving its start and its stop the same non-midnight time, for example
+   `06:00` twice.
 
 #### Put the table on a dashboard
 
@@ -291,11 +295,14 @@ entities:
 
 #### What the controller means by a value
 
-- **Unused period.** A period is unused when its start and stop are the same, for example `06:00`
-  and `06:00`; the weekday sensor then reads `off`.
-- **Midnight.** `00:00` as a *stop* is 24:00, so `00:00`-`00:00` is a period that runs all day. A
-  period the controller cleared - it stores both boundaries as `2400` - starts at midnight as soon
-  as you give it an end, so there is no need to correct the start first.
+- **Unused period.** A period is unused when its start and stop are the same non-midnight time, for
+  example `06:00` and `06:00`; the weekday sensor then reads `off`. A period the controller cleared
+  is stored as `2400`/`2400` and also reads `off`.
+- **Midnight.** `00:00` as a *stop* means 24:00. Therefore `00:00`/`00:00` written from Home
+  Assistant is stored as `00:00`-`24:00`, not as an unused period: it runs all day. The day sensor
+  shows `00:00-24:00`, while the stop time entity shows `00:00`. A period the controller cleared -
+  it stores both boundaries as `2400` - starts at midnight as soon as you give it an end, so there
+  is no need to correct the start first.
 - **No overnight period.** A period cannot cross midnight, so a stop that comes before its start is
   refused with an error instead of being written for the controller to clamp. Split `22:00`-`06:00`
   into `22:00`-`00:00` and `00:00`-`06:00` on the day it ends.
@@ -574,26 +581,26 @@ Home Assistant version, the integration version and relevant debug logs.
 
 ## Release notes
 
-The current release is **1.5.0**, the full release of the 1.4.0 series and the first stable release
-since 1.3.4. It completes the A247.1 register map and adds the switch platform, makes the weekly
-program editable on A247.1 and on both heating circuits of P330.7, and adds the **A230.1** profile
-for a single weather-compensated heating circuit without DHW.
+The current release is **1.5.1**, a bug-fix release for issue #13 that also bundles the P330.7
+weekly-program dashboard from PR #14.
 
-- **Weekly program.** Seven day sensors per circuit show the programmed comfort periods as a time
-  range; 42 time entities per circuit make the three comfort periods editable cell by cell, and
-  `danfoss_ecl310.import_weekly_program` copies the timetable of a Home Assistant Schedule helper
-  into a circuit in one step. `dashboards/ecl310-weekly-program.yaml` lays the 84 cells out as a
-  table. Both heating circuits of P330.7 expose their weekly program as well, on the device of
-  their circuit.
-- **A230.1.** Room setpoints and the heat curve are writable; everything else, including the weekly
-  programs, is read-only. The weekly programs are shown by the day sensors only.
-- **Switch platform and register map.** Twelve A247.1 parameters the controller stores as OFF or ON
-  are switch entities, and the remaining settings of the Danfoss application guide - optimisation,
-  pump and actuator protection, the extended return temperature limit, heat curve limits, summer
-  and winter filters, DHW charging window and valve loop, summer/winter changeover and the
-  antibacterial function - are exposed.
+- **P330.7 weekly-program dashboard.** `dashboards/p330-7/ecl310-p330-7-weekly-program.yaml`
+  adds both heating circuits with a day overview, one card per weekday and the import buttons.
+- **A247.1 return limit scaling.** `Temp: Return Limit (Active)` (register `11254`) is now decoded
+  with the 0.01 scale, so raw `5000` reads as `50.0 °C`.
+- **Three unsupported A247.1 entities removed.** `Curve: Lower Y Value`, `Curve: Upper Y Value`
+  and `Set: DHW Adaptation Time` belong to other applications (A347.x and A247.3/A347.2) and never
+  answered on A247.1. They no longer cause failed reads or remain unknown; existing registry
+  entries are cleaned up on setup.
+- **Weekly-program documentation.** A same non-midnight start and stop leaves a period unused,
+  while `00:00`/`00:00` written from Home Assistant stores an all-day `00:00`-`24:00` period.
 
-Existing entity ids, unique ids and register addresses do not change. The complete history is in
+The previous release, **1.5.0**, was the full release of the 1.4.0 series and the first stable
+release since 1.3.4. It completed the A247.1 register map, added the switch platform, made the
+weekly program editable on A247.1 and on both heating circuits of P330.7, and added the **A230.1**
+profile for a single weather-compensated heating circuit without DHW.
+
+The remaining entities keep their entity ids and unique ids. The complete history is in
 [CHANGELOG.md](CHANGELOG.md); published releases are on the
 [releases page](https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant/releases).
 

@@ -6,11 +6,33 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-31
+
+Bug-fix release for issue #13, bundling the P330.7 weekly-program dashboard from PR #14.
+
 ### Added
 
 - **Dashboard for the P330.7 weekly program** (`dashboards/p330-7/ecl310-p330-7-weekly-program.yaml`):
   both heating circuits with a day overview, one card per weekday and the import buttons. The
   entity ids were checked against a P330.7 (98 entities).
+
+### Fixed
+
+- **A247.1 return limit scaling.** `Temp: Return Limit (Active)` (register `11254`) is now decoded
+  in hundredths of a degree (`scale: 0.01`), so raw `5000` shows as `50.0 °C` instead of `5000`
+  (issue #13, also reported for A230.1 in #12).
+- **Three non-A247.1 entities removed.** `Curve: Lower Y Value` (`conf_curve_y_low`, register
+  `11608`), `Curve: Upper Y Value` (`conf_curve_y_high`, register `11609`) and
+  `Set: DHW Adaptation Time` (`conf_dhw_adapt_time`, register `12067`) were exposed on A247.1 by
+  mistake: in the Danfoss A247/A347 guide, parameters 11609/11610 (Low Y/High Y) are A347.x only
+  and 12068 (Flow T adapt time) is A247.3/A347.2 only. They no longer cause failed register reads
+  or remain unknown; obsolete entity registry entries are removed on setup.
+
+### Documentation
+
+- Clarified the weekly-program rules in the README: a same start and stop leaves a period unused
+  only for a non-midnight time (e.g. `06:00`/`06:00`), while `00:00`/`00:00` written from Home
+  Assistant stores `00:00`-`24:00` and runs all day.
 
 ## [1.5.0] - 2026-12-28
 
