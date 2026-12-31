@@ -44,6 +44,17 @@ class RegisterRef:
     length: int = 1
 
 
+#: "Serial high part" and "Serial low part" of the Danfoss communication
+#: description, parameters 36 and 37.
+SERIAL_REF = RegisterRef(key="serial_number", address=35, space=HOLDING, length=2)
+
+
+def serial_unique_id(values: Mapping[str, int | None]) -> str | None:
+    """Return the serial number as the id of a controller, if it reported one."""
+    serial = values.get(SERIAL_REF.key)
+    return str(serial) if serial else None
+
+
 def decode_signed(word: int) -> int:
     """Decode a raw register as a two's-complement int16."""
     return word - 0x10000 if word > 0x7FFF else word

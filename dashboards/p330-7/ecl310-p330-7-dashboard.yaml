@@ -230,11 +230,11 @@ views:
             name: "Ventil M2"
             vertical: false
           - type: "tile"
-            entity: "sensor.ecl_1_heating_circuit_1_set_comfort_read"
+            entity: "number.ecl_1_heating_circuit_1_set_comfort"
             name: "Komfort"
             vertical: false
           - type: "tile"
-            entity: "sensor.ecl_1_heating_circuit_1_set_setback_read"
+            entity: "number.ecl_1_heating_circuit_1_set_setback"
             name: "Absenkung"
             vertical: false
           - type: "custom:plotly-graph"
@@ -384,11 +384,11 @@ views:
             name: "Ventil M3"
             vertical: false
           - type: "tile"
-            entity: "sensor.ecl_1_heating_circuit_2_set_comfort_read"
+            entity: "number.ecl_1_heating_circuit_2_set_comfort"
             name: "Komfort"
             vertical: false
           - type: "tile"
-            entity: "sensor.ecl_1_heating_circuit_2_set_setback_read"
+            entity: "number.ecl_1_heating_circuit_2_set_setback"
             name: "Absenkung"
             vertical: false
           - type: "custom:plotly-graph"

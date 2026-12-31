@@ -16,6 +16,7 @@ from modbus_connection import ModbusError
 
 from homeassistant.components.time import TimeEntity
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
@@ -56,6 +57,8 @@ class DanfossScheduleTime(
     DanfossEntity, CoordinatorEntity[DanfossCoordinator], TimeEntity
 ):
     """One start or stop of a comfort period."""
+
+    _attr_entity_category = EntityCategory.CONFIG
 
     def __init__(
         self,

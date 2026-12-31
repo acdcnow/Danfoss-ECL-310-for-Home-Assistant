@@ -375,14 +375,16 @@ SENSORS_SETTINGS: Final[list[dict[str, Any]]] = [
 
 # --- Writable setpoints and heat curve (number entities) ------------------------
 # ``scale`` converts between the value shown in Home Assistant and the raw
-# register value. ``min``/``max`` are in Home Assistant units.
+# register value. ``min``/``max`` are in Home Assistant units. A number is shown
+# as configuration unless it sets ``entity_category`` to ``None``, which the two
+# setpoints of everyday use do.
 NUMBER_ENTITIES: Final[list[dict[str, Any]]] = [
     # Registers 11179/11180 are the *room* temperature setpoints of the heating
     # circuit (ECL parameters 11180 and 11181), so the range stops at 40 °C: the
     # controller rejects anything above it, and a flow setpoint would not fit
     # these registers.
-    {"name": "Set: Target Comfort", "key": "conf_target_comfort", "address": 11179, "min": 5, "max": 40, "step": 0.5, "icon": "mdi:thermometer-check", "scale": 0.1, "unit": UnitOfTemperature.CELSIUS},
-    {"name": "Set: Target Setback", "key": "conf_target_setback", "address": 11180, "min": 5, "max": 40, "step": 0.5, "icon": "mdi:thermometer-low", "scale": 0.1, "unit": UnitOfTemperature.CELSIUS},
+    {"name": "Set: Target Comfort", "key": "conf_target_comfort", "address": 11179, "min": 5, "max": 40, "step": 0.5, "icon": "mdi:thermometer-check", "scale": 0.1, "unit": UnitOfTemperature.CELSIUS, "entity_category": None},
+    {"name": "Set: Target Setback", "key": "conf_target_setback", "address": 11180, "min": 5, "max": 40, "step": 0.5, "icon": "mdi:thermometer-low", "scale": 0.1, "unit": UnitOfTemperature.CELSIUS, "entity_category": None},
     # The slope is dimensionless: it must not be labelled with a unit.
     {"name": "Curve: Slope", "key": "heat_curve_slope", "address": 11174, "min": 0.1, "max": 2.5, "step": 0.1, "icon": "mdi:chart-line", "scale": 0.1, "unit": None},
 

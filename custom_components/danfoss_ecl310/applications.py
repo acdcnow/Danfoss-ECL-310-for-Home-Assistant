@@ -111,6 +111,13 @@ class Application:
             ("settings", self.sensors_settings, DEFAULT_INTERVAL_SETTINGS),
         )
 
+    @property
+    def writable_addresses(self) -> frozenset[int]:
+        """Registers a number or switch already shows and changes."""
+        return frozenset(
+            config["address"] for config in (*self.numbers, *self.switches)
+        )
+
 
 # --- A247.1 ---------------------------------------------------------------------
 # The original register map lives in ``const.py``.
@@ -529,7 +536,7 @@ _P330_7_SETTINGS: Final[list[dict[str, Any]]] = [
 #: the comfort (parameters 11180 / 12180) and the setback setpoint (11181 /
 #: 12181).
 _P330_7_NUMBERS: Final[list[dict[str, Any]]] = [
-    {"name": f"Set: {label}", "key": f"conf_c{circuit}_{kind}", "address": address, "min": 5, "max": 40, "step": 0.5, "icon": icon, "scale": 0.1, "unit": _CELSIUS, "device_group": group}
+    {"name": f"Set: {label}", "key": f"conf_c{circuit}_{kind}", "address": address, "min": 5, "max": 40, "step": 0.5, "icon": icon, "scale": 0.1, "unit": _CELSIUS, "device_group": group, "entity_category": None}
     for circuit, base, group in ((1, 11000, GROUP_CIRCUIT_1), (2, 12000, GROUP_CIRCUIT_2))
     for kind, label, offset, icon in (
         ("comfort", "Comfort", 179, "mdi:thermometer-check"),

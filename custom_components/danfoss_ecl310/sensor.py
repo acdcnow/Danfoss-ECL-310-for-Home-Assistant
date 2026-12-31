@@ -30,6 +30,7 @@ async def async_setup_entry(
 ) -> None:
     """Set up the sensors for one config entry."""
     runtime: DanfossRuntimeData = entry.runtime_data
+    writable = runtime.application.writable_addresses
 
     entities = [
         DanfossSensor(
@@ -37,6 +38,7 @@ async def async_setup_entry(
             config,
             entry,
             device_group_for_sensor(config),
+            duplicate=config["addr"] in writable,
         )
         for group, configs, _ in runtime.application.sensor_groups
         for config in configs
@@ -64,8 +66,14 @@ class DanfossSensor(DanfossEntity, CoordinatorEntity[DanfossCoordinator], Sensor
         config: dict[str, Any],
         entry: ConfigEntry,
         device_group: str,
+        *,
+        duplicate: bool = False,
     ) -> None:
-        """Describe the sensor from its entry in ``const.py``."""
+        """Describe the sensor from its entry in ``const.py``.
+
+        A ``duplicate`` repeats the value of a number or switch, so it is created
+        disabled. Home Assistant applies that to new entities only.
+        """
         super().__init__(coordinator)
 
         self._config = config
@@ -79,8 +87,8 @@ class DanfossSensor(DanfossEntity, CoordinatorEntity[DanfossCoordinator], Sensor
         self._attr_icon = config.get("icon")
         self._attr_suggested_display_precision = config.get("precision")
         self._attr_entity_category = config.get("entity_category")
-        self._attr_entity_registry_enabled_default = config.get(
-            "enabled_default", True
+        self._attr_entity_registry_enabled_default = (
+            config.get("enabled_default", True) and not duplicate
         )
 
     @property

@@ -31,7 +31,14 @@ from .const import (
     DEFAULT_UNIT_ID,
     DOMAIN,
 )
-from .device import HOLDING, INPUT, DanfossEcl310, RegisterRef
+from .device import (
+    HOLDING,
+    INPUT,
+    SERIAL_REF,
+    DanfossEcl310,
+    RegisterRef,
+    serial_unique_id,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -39,11 +46,13 @@ CONF_NAME: Final = "name"
 
 #: The operating mode of the heating circuit proves the controller answers on
 #: the given host and port. The application key and subtype identify the loaded
-#: application, so a wrong selection can be caught during setup.
+#: application, so a wrong selection can be caught during setup. The serial number
+#: recognises a controller whose address has changed.
 PROBE_REFS: Final[tuple[RegisterRef, ...]] = (
     RegisterRef(key="mode_heating", address=4200, space=INPUT),
     RegisterRef(key="app_key", address=APP_KEY_REGISTER, space=HOLDING),
     RegisterRef(key="app_subtype", address=APP_SUBTYPE_REGISTER, space=HOLDING),
+    SERIAL_REF,
 )
 
 
@@ -96,10 +105,11 @@ class DanfossEcl310ConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            # The host is the unique id, so two entries cannot point at the same
-            # controller and fight over it.
-            await self.async_set_unique_id(user_input[CONF_HOST])
-            self._abort_if_unique_id_configured()
+            address = {
+                CONF_HOST: user_input[CONF_HOST],
+                CONF_PORT: user_input[CONF_PORT],
+            }
+            self._async_abort_entries_match(address)
 
             try:
                 probed = await _async_probe(self.hass, user_input)
@@ -109,6 +119,12 @@ class DanfossEcl310ConfigFlow(ConfigFlow, domain=DOMAIN):
                 _LOGGER.exception("Unexpected error while probing the controller")
                 errors["base"] = "unknown"
             else:
+                # Two entries must not fight over one controller. If it is known
+                # already, its entry takes over the address it answers on now.
+                await self.async_set_unique_id(
+                    serial_unique_id(probed) or user_input[CONF_HOST]
+                )
+                self._abort_if_unique_id_configured(updates=address)
                 if _application_matches(user_input[CONF_APPLICATION], probed):
                     return self.async_create_entry(
                         title=user_input.get(CONF_NAME) or self._default_name(),
@@ -146,9 +162,15 @@ class DanfossEcl310ConfigFlow(ConfigFlow, domain=DOMAIN):
                 if _application_matches(
                     entry.data.get(CONF_APPLICATION, DEFAULT_APPLICATION), probed
                 ):
+                    unique_id = serial_unique_id(probed) or user_input[CONF_HOST]
+                    owner = self.hass.config_entries.async_entry_for_domain_unique_id(
+                        DOMAIN, unique_id
+                    )
+                    if owner is not None and owner.entry_id != entry.entry_id:
+                        return self.async_abort(reason="already_configured")
                     return self.async_update_reload_and_abort(
                         entry,
-                        unique_id=user_input[CONF_HOST],
+                        unique_id=unique_id,
                         data_updates=user_input,
                     )
                 errors["base"] = "application_mismatch"
