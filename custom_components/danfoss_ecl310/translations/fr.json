@@ -60,7 +60,7 @@
   },
   "entity": {
     "select": {
-      "operating_mode": {
+      "mode_operating_mode_select": {
         "state": {
           "schedule": "Programme",
           "comfort": "Confort",
@@ -70,7 +70,28 @@
       }
     },
     "sensor": {
-      "operating_mode": {
+      "m1_movement": {
+        "state": {
+          "opening": "Ouverture",
+          "closing": "Fermeture",
+          "stop": "Stop"
+        }
+      },
+      "m2_movement": {
+        "state": {
+          "opening": "Ouverture",
+          "closing": "Fermeture",
+          "stop": "Stop"
+        }
+      },
+      "m3_movement": {
+        "state": {
+          "opening": "Ouverture",
+          "closing": "Fermeture",
+          "stop": "Stop"
+        }
+      },
+      "mode_dhw": {
         "state": {
           "0": "Veille",
           "1": "Programme",
@@ -80,40 +101,158 @@
           "5": "Manuel"
         }
       },
-      "circuit_state": {
-        "state": {
-          "0": "R?duit",
-          "1": "Pr?confort",
-          "2": "Confort",
-          "3": "Pr?r?duit"
-        }
-      },
-      "simple_on_off": {
+      "mode_dhw_priority": {
         "state": {
           "0": "Arrêt",
           "1": "Marche"
         }
       },
-      "movement_state": {
+      "mode_dhw_state": {
         "state": {
-          "opening": "Ouverture",
-          "closing": "Fermeture",
-          "stop": "Stop"
+          "0": "Réduit",
+          "1": "Préconfort",
+          "2": "Confort",
+          "3": "Préréduit"
         }
       },
-      "pump_mode": {
+      "mode_heating": {
+        "state": {
+          "0": "Veille",
+          "1": "Programme",
+          "2": "Confort",
+          "3": "Réduit",
+          "4": "Hors gel",
+          "5": "Manuel"
+        }
+      },
+      "mode_heating_state": {
+        "state": {
+          "0": "Réduit",
+          "1": "Préconfort",
+          "2": "Confort",
+          "3": "Préréduit"
+        }
+      },
+      "mode_manual_pump_p1": {
         "state": {
           "0": "Auto",
           "1": "Marche Manuelle",
           "2": "Arrêt Manuel"
         }
       },
-      "valve_manual_mode": {
+      "mode_manual_pump_p2": {
+        "state": {
+          "0": "Auto",
+          "1": "Marche Manuelle",
+          "2": "Arrêt Manuel"
+        }
+      },
+      "mode_manual_pump_p3": {
+        "state": {
+          "0": "Auto",
+          "1": "Marche Manuelle",
+          "2": "Arrêt Manuel"
+        }
+      },
+      "mode_manual_relay_p2": {
+        "state": {
+          "0": "Auto",
+          "1": "Marche Manuelle",
+          "2": "Arrêt Manuel"
+        }
+      },
+      "mode_manual_valve_m1": {
         "state": {
           "0": "Auto",
           "1": "Stop",
           "2": "Fermeture",
           "3": "Ouverture"
+        }
+      },
+      "mode_manual_valve_m2": {
+        "state": {
+          "0": "Auto",
+          "1": "Stop",
+          "2": "Fermeture",
+          "3": "Ouverture"
+        }
+      },
+      "mode_manual_valve_m3": {
+        "state": {
+          "0": "Auto",
+          "1": "Stop",
+          "2": "Fermeture",
+          "3": "Ouverture"
+        }
+      },
+      "mode_operating_mode": {
+        "state": {
+          "0": "Veille",
+          "1": "Programme",
+          "2": "Confort",
+          "3": "Réduit",
+          "4": "Hors gel",
+          "5": "Manuel"
+        }
+      },
+      "mode_pump_p1": {
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
+        }
+      },
+      "mode_pump_p2": {
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
+        }
+      },
+      "mode_pump_p3": {
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
+        }
+      },
+      "mode_relay_p2_schedule_2": {
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
+        }
+      },
+      "mode_valve_m1_closing": {
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
+        }
+      },
+      "mode_valve_m1_opening": {
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
+        }
+      },
+      "mode_valve_m2_closing": {
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
+        }
+      },
+      "mode_valve_m2_opening": {
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
+        }
+      },
+      "mode_valve_m3_closing": {
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
+        }
+      },
+      "mode_valve_m3_opening": {
+        "state": {
+          "0": "Arrêt",
+          "1": "Marche"
         }
       }
     }

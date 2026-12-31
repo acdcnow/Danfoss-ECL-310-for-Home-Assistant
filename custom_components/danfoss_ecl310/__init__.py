@@ -38,7 +38,6 @@ from .const import (
     DEFAULT_INTERVAL_SCHEDULE,
     DEFAULT_UNIT_ID,
     DOMAIN,
-    GROUP_NAMES,
     GROUPS,
     MANUFACTURER,
     MODEL,
@@ -324,7 +323,7 @@ def _group_device_info(
         group: dr.ChildDeviceInfo(
             identifiers={(DOMAIN, f"{entry.entry_id}_{group}")},
             parent_device_id=controller_device_id,
-            name=GROUP_NAMES[group],
+            translation_key=group,
         )
         for group in GROUPS
     }

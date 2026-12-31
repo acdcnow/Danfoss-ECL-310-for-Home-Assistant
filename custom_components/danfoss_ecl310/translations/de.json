@@ -13,7 +13,7 @@
         "title": "Danfoss ECL 310 hinzufügen",
         "description": "Verbinde dich mit deinem Danfoss ECL 310 Controller via Modbus TCP.",
         "data": {
-          "host": "IP Adresse",
+          "host": "IP-Adresse",
           "port": "Port",
           "application": "Applikation",
           "name": "Name (z.B. ECL 1)"
@@ -23,7 +23,7 @@
         "title": "Danfoss ECL 310 aktualisieren",
         "description": "Ändere die Adresse, unter der der Regler erreichbar ist.",
         "data": {
-          "host": "IP Adresse",
+          "host": "IP-Adresse",
           "port": "Port"
         }
       }
@@ -58,9 +58,218 @@
       "message": "Wähle im Dienstaufruf ein Gerät; diese Integration hat mehr als einen Regler."
     }
   },
+  "device": {
+    "controls": {
+      "name": "Bedienung"
+    },
+    "sensors": {
+      "name": "Sensoren"
+    },
+    "pumps": {
+      "name": "Pumpen"
+    },
+    "meters": {
+      "name": "Zähler"
+    },
+    "master": {
+      "name": "Hauptkreis"
+    },
+    "circuit_1": {
+      "name": "Heizkreis 1"
+    },
+    "circuit_2": {
+      "name": "Heizkreis 2"
+    },
+    "dhw": {
+      "name": "Warmwasserkreis"
+    },
+    "configuration": {
+      "name": "Konfiguration"
+    },
+    "diagnostics": {
+      "name": "Diagnose"
+    }
+  },
   "entity": {
+    "number": {
+      "curve_0_c": {
+        "name": "Heizkurve: 0 °C"
+      },
+      "curve_minus_15_c": {
+        "name": "Heizkurve: -15 °C"
+      },
+      "curve_minus_30_c": {
+        "name": "Heizkurve: -30 °C"
+      },
+      "curve_minus_5_c": {
+        "name": "Heizkurve: -5 °C"
+      },
+      "curve_plus_15_c": {
+        "name": "Heizkurve: +15 °C"
+      },
+      "curve_plus_5_c": {
+        "name": "Heizkurve: +5 °C"
+      },
+      "curve_slope": {
+        "name": "Heizkurve: Steilheit"
+      },
+      "interval_settings": {
+        "name": "Intervall: Einstellungen"
+      },
+      "interval_status": {
+        "name": "Intervall: Status"
+      },
+      "interval_temperature": {
+        "name": "Intervall: Temperaturen"
+      },
+      "set_adaptation_time": {
+        "name": "Einstellung: Anpassungszeit"
+      },
+      "set_building_factor": {
+        "name": "Einstellung: Gebäudefaktor"
+      },
+      "set_charge_difference": {
+        "name": "Einstellung: Ladedifferenz"
+      },
+      "set_circ_pump_frost_protection": {
+        "name": "Einstellung: Zirkulationspumpe Frostschutz"
+      },
+      "set_comfort": {
+        "name": "Einstellung: Komforttemperatur"
+      },
+      "set_demand_offset_dhw": {
+        "name": "Einstellung: Bedarfserhöhung (Warmwasser)"
+      },
+      "set_demand_offset_heating": {
+        "name": "Einstellung: Bedarfserhöhung (Heizung)"
+      },
+      "set_dhw_blocking_time": {
+        "name": "Einstellung: Warmwasser Sperrzeit"
+      },
+      "set_dhw_circulation_delay": {
+        "name": "Einstellung: Warmwasser Zirkulation Verzögerung"
+      },
+      "set_dhw_pump_start_temperature": {
+        "name": "Einstellung: Warmwasser Pumpe Einschalttemperatur"
+      },
+      "set_dhw_valve_neutral_zone": {
+        "name": "Einstellung: Warmwasser Ventil Neutralzone (Nz)"
+      },
+      "set_dhw_valve_runtime": {
+        "name": "Einstellung: Warmwasser Ventil Laufzeit"
+      },
+      "set_dhw_valve_tn": {
+        "name": "Einstellung: Warmwasser Ventil Nachstellzeit (Tn)"
+      },
+      "set_dhw_valve_xp": {
+        "name": "Einstellung: Warmwasser Ventil Proportionalband (Xp)"
+      },
+      "set_disinfection_duration": {
+        "name": "Einstellung: Desinfektion Dauer"
+      },
+      "set_disinfection_start": {
+        "name": "Einstellung: Desinfektion Startzeit"
+      },
+      "set_disinfection_temperature": {
+        "name": "Einstellung: Desinfektion Temperatur"
+      },
+      "set_disinfection_weekdays": {
+        "name": "Einstellung: Desinfektion Wochentage"
+      },
+      "set_frost_protection_heating": {
+        "name": "Einstellung: Frostschutz (Heizung)"
+      },
+      "set_max_charge_temperature": {
+        "name": "Einstellung: Max. Ladetemperatur"
+      },
+      "set_max_dhw_time": {
+        "name": "Einstellung: Warmwasser max. Ladezeit"
+      },
+      "set_min_impulse_dhw": {
+        "name": "Einstellung: Min. Stellimpuls (Warmwasser)"
+      },
+      "set_min_impulse_heating": {
+        "name": "Einstellung: Min. Stellimpuls (Heizung)"
+      },
+      "set_motor_protection_dhw": {
+        "name": "Einstellung: Motorschutz (Warmwasser)"
+      },
+      "set_motor_protection_heating": {
+        "name": "Einstellung: Motorschutz (Heizung)"
+      },
+      "set_parallel_operation": {
+        "name": "Einstellung: Parallelbetrieb"
+      },
+      "set_power_failure_duration": {
+        "name": "Einstellung: Dauer Stromausfall"
+      },
+      "set_pump_frost_protection": {
+        "name": "Einstellung: Pumpe Frostschutz"
+      },
+      "set_pump_run_on": {
+        "name": "Einstellung: Pumpennachlauf"
+      },
+      "set_pump_start_temperature": {
+        "name": "Einstellung: Pumpe Einschalttemperatur"
+      },
+      "set_ramp_function": {
+        "name": "Einstellung: Rampenfunktion"
+      },
+      "set_return_limit_delay": {
+        "name": "Einstellung: Rücklaufbegrenzung Verzögerung"
+      },
+      "set_return_limit_lower_difference": {
+        "name": "Einstellung: Rücklaufbegrenzung untere Differenz"
+      },
+      "set_return_limit_lowest_temperature": {
+        "name": "Einstellung: Rücklaufbegrenzung tiefste Temperatur"
+      },
+      "set_return_limit_upper_difference": {
+        "name": "Einstellung: Rücklaufbegrenzung obere Differenz"
+      },
+      "set_return_temperature_dhw": {
+        "name": "Einstellung: Rücklauftemperatur (Warmwasser)"
+      },
+      "set_setback": {
+        "name": "Einstellung: Absenktemperatur"
+      },
+      "set_start_difference": {
+        "name": "Einstellung: Einschaltdifferenz"
+      },
+      "set_stop_difference": {
+        "name": "Einstellung: Ausschaltdifferenz"
+      },
+      "set_summer_filter": {
+        "name": "Einstellung: Sommerfilter"
+      },
+      "set_summer_start_day": {
+        "name": "Einstellung: Sommerbeginn Tag"
+      },
+      "set_summer_start_month": {
+        "name": "Einstellung: Sommerbeginn Monat"
+      },
+      "set_target_comfort": {
+        "name": "Einstellung: Komforttemperatur"
+      },
+      "set_target_setback": {
+        "name": "Einstellung: Absenktemperatur"
+      },
+      "set_winter_cut_out": {
+        "name": "Einstellung: Winter-Aus"
+      },
+      "set_winter_filter": {
+        "name": "Einstellung: Winterfilter"
+      },
+      "set_winter_start_day": {
+        "name": "Einstellung: Winterbeginn Tag"
+      },
+      "set_winter_start_month": {
+        "name": "Einstellung: Winterbeginn Monat"
+      }
+    },
     "select": {
-      "operating_mode": {
+      "mode_operating_mode_select": {
+        "name": "Modus: Betriebsart (Auswahl)",
         "state": {
           "schedule": "Zeitplan",
           "comfort": "Komfort",
@@ -70,7 +279,140 @@
       }
     },
     "sensor": {
-      "operating_mode": {
+      "curve_0_c": {
+        "name": "Heizkurve: 0 °C"
+      },
+      "curve_minus_15_c": {
+        "name": "Heizkurve: -15 °C"
+      },
+      "curve_minus_30_c": {
+        "name": "Heizkurve: -30 °C"
+      },
+      "curve_minus_5_c": {
+        "name": "Heizkurve: -5 °C"
+      },
+      "curve_plus_15_c": {
+        "name": "Heizkurve: +15 °C"
+      },
+      "curve_plus_5_c": {
+        "name": "Heizkurve: +5 °C"
+      },
+      "curve_slope": {
+        "name": "Heizkurve: Steilheit"
+      },
+      "limit_flow_max": {
+        "name": "Grenze: Vorlauf max."
+      },
+      "limit_flow_min": {
+        "name": "Grenze: Vorlauf min."
+      },
+      "limit_frost_protection": {
+        "name": "Grenze: Frostschutz"
+      },
+      "limit_max_outdoor": {
+        "name": "Grenze: Außentemperatur max."
+      },
+      "limit_min_outdoor": {
+        "name": "Grenze: Außentemperatur min."
+      },
+      "limit_return_curve_x1_outdoor": {
+        "name": "Grenze: Rücklaufkurve X1 (außen)"
+      },
+      "limit_return_curve_x2_outdoor": {
+        "name": "Grenze: Rücklaufkurve X2 (außen)"
+      },
+      "limit_return_curve_y1_return": {
+        "name": "Grenze: Rücklaufkurve Y1 (Rücklauf)"
+      },
+      "limit_return_curve_y2_return": {
+        "name": "Grenze: Rücklaufkurve Y2 (Rücklauf)"
+      },
+      "limit_return_influence_max": {
+        "name": "Grenze: Rücklaufeinfluss max."
+      },
+      "limit_return_influence_max_dhw": {
+        "name": "Grenze: Rücklaufeinfluss max. (Warmwasser)"
+      },
+      "limit_return_influence_min": {
+        "name": "Grenze: Rücklaufeinfluss min."
+      },
+      "limit_return_influence_min_dhw": {
+        "name": "Grenze: Rücklaufeinfluss min. (Warmwasser)"
+      },
+      "limit_return_temperature": {
+        "name": "Grenze: Rücklauftemperatur"
+      },
+      "limit_room_influence_max": {
+        "name": "Grenze: Raumeinfluss max."
+      },
+      "limit_room_influence_min": {
+        "name": "Grenze: Raumeinfluss min."
+      },
+      "limit_summer_cutout": {
+        "name": "Grenze: Sommer-Aus"
+      },
+      "m1_movement": {
+        "name": "M1 Bewegung",
+        "state": {
+          "opening": "Öffnet",
+          "closing": "Schließt",
+          "stop": "Stop"
+        }
+      },
+      "m2_movement": {
+        "name": "M2 Bewegung",
+        "state": {
+          "opening": "Öffnet",
+          "closing": "Schließt",
+          "stop": "Stop"
+        }
+      },
+      "m3_movement": {
+        "name": "M3 Bewegung",
+        "state": {
+          "opening": "Öffnet",
+          "closing": "Schließt",
+          "stop": "Stop"
+        }
+      },
+      "meter_1_energy": {
+        "name": "Zähler 1: Energie"
+      },
+      "meter_1_flow": {
+        "name": "Zähler 1: Durchfluss"
+      },
+      "meter_1_power": {
+        "name": "Zähler 1: Leistung"
+      },
+      "meter_1_return_temperature": {
+        "name": "Zähler 1: Rücklauftemperatur"
+      },
+      "meter_1_supply_temperature": {
+        "name": "Zähler 1: Vorlauftemperatur"
+      },
+      "meter_1_volume": {
+        "name": "Zähler 1: Volumen"
+      },
+      "meter_2_energy": {
+        "name": "Zähler 2: Energie"
+      },
+      "meter_2_flow": {
+        "name": "Zähler 2: Durchfluss"
+      },
+      "meter_2_power": {
+        "name": "Zähler 2: Leistung"
+      },
+      "meter_2_return_temperature": {
+        "name": "Zähler 2: Rücklauftemperatur"
+      },
+      "meter_2_supply_temperature": {
+        "name": "Zähler 2: Vorlauftemperatur"
+      },
+      "meter_2_volume": {
+        "name": "Zähler 2: Volumen"
+      },
+      "mode_dhw": {
+        "name": "Modus: Warmwasser",
         "state": {
           "0": "Standby",
           "1": "Zeitplan",
@@ -80,7 +422,15 @@
           "5": "Manuell"
         }
       },
-      "circuit_state": {
+      "mode_dhw_priority": {
+        "name": "Modus: Warmwasservorrang",
+        "state": {
+          "0": "Aus",
+          "1": "Ein"
+        }
+      },
+      "mode_dhw_state": {
+        "name": "Modus: Warmwasser Status",
         "state": {
           "0": "Absenkung",
           "1": "Vorkomfort",
@@ -88,33 +438,562 @@
           "3": "Vorabsenkung"
         }
       },
-      "simple_on_off": {
+      "mode_heating": {
+        "name": "Modus: Heizung",
         "state": {
-          "0": "Aus",
-          "1": "Ein"
+          "0": "Standby",
+          "1": "Zeitplan",
+          "2": "Komfort",
+          "3": "Absenkung",
+          "4": "Frostschutz",
+          "5": "Manuell"
         }
       },
-      "movement_state": {
+      "mode_heating_state": {
+        "name": "Modus: Heizung Status",
         "state": {
-          "opening": "Öffnet",
-          "closing": "Schließt",
-          "stop": "Stop"
+          "0": "Absenkung",
+          "1": "Vorkomfort",
+          "2": "Komfort",
+          "3": "Vorabsenkung"
         }
       },
-      "pump_mode": {
+      "mode_manual_pump_p1": {
+        "name": "Modus: Handbetrieb Pumpe P1",
         "state": {
           "0": "Auto",
           "1": "Manuell Ein",
           "2": "Manuell Aus"
         }
       },
-      "valve_manual_mode": {
+      "mode_manual_pump_p2": {
+        "name": "Modus: Handbetrieb Pumpe P2",
+        "state": {
+          "0": "Auto",
+          "1": "Manuell Ein",
+          "2": "Manuell Aus"
+        }
+      },
+      "mode_manual_pump_p3": {
+        "name": "Modus: Handbetrieb Pumpe P3",
+        "state": {
+          "0": "Auto",
+          "1": "Manuell Ein",
+          "2": "Manuell Aus"
+        }
+      },
+      "mode_manual_relay_p2": {
+        "name": "Modus: Handbetrieb Relais P2",
+        "state": {
+          "0": "Auto",
+          "1": "Manuell Ein",
+          "2": "Manuell Aus"
+        }
+      },
+      "mode_manual_valve_m1": {
+        "name": "Modus: Handbetrieb Ventil M1",
         "state": {
           "0": "Auto",
           "1": "Stop",
           "2": "Schließen",
           "3": "Öffnen"
         }
+      },
+      "mode_manual_valve_m2": {
+        "name": "Modus: Handbetrieb Ventil M2",
+        "state": {
+          "0": "Auto",
+          "1": "Stop",
+          "2": "Schließen",
+          "3": "Öffnen"
+        }
+      },
+      "mode_manual_valve_m3": {
+        "name": "Modus: Handbetrieb Ventil M3",
+        "state": {
+          "0": "Auto",
+          "1": "Stop",
+          "2": "Schließen",
+          "3": "Öffnen"
+        }
+      },
+      "mode_operating_mode": {
+        "name": "Modus: Betriebsart",
+        "state": {
+          "0": "Standby",
+          "1": "Zeitplan",
+          "2": "Komfort",
+          "3": "Absenkung",
+          "4": "Frostschutz",
+          "5": "Manuell"
+        }
+      },
+      "mode_pump_p1": {
+        "name": "Modus: Pumpe P1",
+        "state": {
+          "0": "Aus",
+          "1": "Ein"
+        }
+      },
+      "mode_pump_p2": {
+        "name": "Modus: Pumpe P2",
+        "state": {
+          "0": "Aus",
+          "1": "Ein"
+        }
+      },
+      "mode_pump_p3": {
+        "name": "Modus: Pumpe P3",
+        "state": {
+          "0": "Aus",
+          "1": "Ein"
+        }
+      },
+      "mode_relay_p2_schedule_2": {
+        "name": "Modus: Relais P2 (Zeitplan 2)",
+        "state": {
+          "0": "Aus",
+          "1": "Ein"
+        }
+      },
+      "mode_valve_m1_closing": {
+        "name": "Modus: Ventil M1 schließt",
+        "state": {
+          "0": "Aus",
+          "1": "Ein"
+        }
+      },
+      "mode_valve_m1_opening": {
+        "name": "Modus: Ventil M1 öffnet",
+        "state": {
+          "0": "Aus",
+          "1": "Ein"
+        }
+      },
+      "mode_valve_m2_closing": {
+        "name": "Modus: Ventil M2 schließt",
+        "state": {
+          "0": "Aus",
+          "1": "Ein"
+        }
+      },
+      "mode_valve_m2_opening": {
+        "name": "Modus: Ventil M2 öffnet",
+        "state": {
+          "0": "Aus",
+          "1": "Ein"
+        }
+      },
+      "mode_valve_m3_closing": {
+        "name": "Modus: Ventil M3 schließt",
+        "state": {
+          "0": "Aus",
+          "1": "Ein"
+        }
+      },
+      "mode_valve_m3_opening": {
+        "name": "Modus: Ventil M3 öffnet",
+        "state": {
+          "0": "Aus",
+          "1": "Ein"
+        }
+      },
+      "schedule_dhw_friday": {
+        "name": "Zeitplan: Warmwasser Freitag"
+      },
+      "schedule_dhw_monday": {
+        "name": "Zeitplan: Warmwasser Montag"
+      },
+      "schedule_dhw_saturday": {
+        "name": "Zeitplan: Warmwasser Samstag"
+      },
+      "schedule_dhw_sunday": {
+        "name": "Zeitplan: Warmwasser Sonntag"
+      },
+      "schedule_dhw_thursday": {
+        "name": "Zeitplan: Warmwasser Donnerstag"
+      },
+      "schedule_dhw_tuesday": {
+        "name": "Zeitplan: Warmwasser Dienstag"
+      },
+      "schedule_dhw_wednesday": {
+        "name": "Zeitplan: Warmwasser Mittwoch"
+      },
+      "schedule_friday": {
+        "name": "Zeitplan: Freitag"
+      },
+      "schedule_heating_friday": {
+        "name": "Zeitplan: Heizung Freitag"
+      },
+      "schedule_heating_monday": {
+        "name": "Zeitplan: Heizung Montag"
+      },
+      "schedule_heating_saturday": {
+        "name": "Zeitplan: Heizung Samstag"
+      },
+      "schedule_heating_sunday": {
+        "name": "Zeitplan: Heizung Sonntag"
+      },
+      "schedule_heating_thursday": {
+        "name": "Zeitplan: Heizung Donnerstag"
+      },
+      "schedule_heating_tuesday": {
+        "name": "Zeitplan: Heizung Dienstag"
+      },
+      "schedule_heating_wednesday": {
+        "name": "Zeitplan: Heizung Mittwoch"
+      },
+      "schedule_monday": {
+        "name": "Zeitplan: Montag"
+      },
+      "schedule_relay_p2_friday": {
+        "name": "Zeitplan: Relais P2 Freitag"
+      },
+      "schedule_relay_p2_monday": {
+        "name": "Zeitplan: Relais P2 Montag"
+      },
+      "schedule_relay_p2_saturday": {
+        "name": "Zeitplan: Relais P2 Samstag"
+      },
+      "schedule_relay_p2_sunday": {
+        "name": "Zeitplan: Relais P2 Sonntag"
+      },
+      "schedule_relay_p2_thursday": {
+        "name": "Zeitplan: Relais P2 Donnerstag"
+      },
+      "schedule_relay_p2_tuesday": {
+        "name": "Zeitplan: Relais P2 Dienstag"
+      },
+      "schedule_relay_p2_wednesday": {
+        "name": "Zeitplan: Relais P2 Mittwoch"
+      },
+      "schedule_saturday": {
+        "name": "Zeitplan: Samstag"
+      },
+      "schedule_sunday": {
+        "name": "Zeitplan: Sonntag"
+      },
+      "schedule_thursday": {
+        "name": "Zeitplan: Donnerstag"
+      },
+      "schedule_tuesday": {
+        "name": "Zeitplan: Dienstag"
+      },
+      "schedule_wednesday": {
+        "name": "Zeitplan: Mittwoch"
+      },
+      "set_auto_saving": {
+        "name": "Einstellung: Sparautomatik"
+      },
+      "set_building_factor_read": {
+        "name": "Einstellung: Gebäudefaktor (gelesen)"
+      },
+      "set_circ_pump_frost_protection_read": {
+        "name": "Einstellung: Zirkulationspumpe Frostschutz (gelesen)"
+      },
+      "set_comfort_read": {
+        "name": "Einstellung: Komforttemperatur (gelesen)"
+      },
+      "set_comfort_target_read": {
+        "name": "Einstellung: Komforttemperatur (gelesen)"
+      },
+      "set_demand_offset_dhw_read": {
+        "name": "Einstellung: Bedarfserhöhung (Warmwasser, gelesen)"
+      },
+      "set_dhw_normal_read": {
+        "name": "Einstellung: Warmwasser Komforttemperatur (gelesen)"
+      },
+      "set_dhw_setback_read": {
+        "name": "Einstellung: Warmwasser Absenktemperatur (gelesen)"
+      },
+      "set_heat_up_boost": {
+        "name": "Einstellung: Schnellaufheizung"
+      },
+      "set_pump_frost_protection_read": {
+        "name": "Einstellung: Pumpe Frostschutz (gelesen)"
+      },
+      "set_pump_run_on_read": {
+        "name": "Einstellung: Pumpennachlauf (gelesen)"
+      },
+      "set_pump_start_temperature_read": {
+        "name": "Einstellung: Pumpe Einschalttemperatur (gelesen)"
+      },
+      "set_ramp_function_read": {
+        "name": "Einstellung: Rampenfunktion (gelesen)"
+      },
+      "set_return_adaptation_time": {
+        "name": "Einstellung: Rücklauf Anpassungszeit"
+      },
+      "set_return_adaptation_time_dhw": {
+        "name": "Einstellung: Rücklauf Anpassungszeit (Warmwasser)"
+      },
+      "set_setback_read": {
+        "name": "Einstellung: Absenktemperatur (gelesen)"
+      },
+      "set_setback_target_read": {
+        "name": "Einstellung: Absenktemperatur (gelesen)"
+      },
+      "set_valve_neutral_zone": {
+        "name": "Einstellung: Ventil Neutralzone (Nz)"
+      },
+      "set_valve_runtime": {
+        "name": "Einstellung: Ventil Laufzeit"
+      },
+      "set_valve_tn": {
+        "name": "Einstellung: Ventil Nachstellzeit (Tn)"
+      },
+      "set_valve_xp": {
+        "name": "Einstellung: Ventil Proportionalband (Xp)"
+      },
+      "system_application_key": {
+        "name": "System: Applikationsschlüssel"
+      },
+      "system_application_subtype": {
+        "name": "System: Applikationsuntertyp"
+      },
+      "system_application_version": {
+        "name": "System: Applikationsversion"
+      },
+      "system_firmware": {
+        "name": "System: Firmware"
+      },
+      "system_hardware_revision": {
+        "name": "System: Hardware-Revision"
+      },
+      "system_modbus_address": {
+        "name": "System: Modbus-Adresse"
+      },
+      "system_serial_number": {
+        "name": "System: Seriennummer"
+      },
+      "temp_dhw_flow_s4": {
+        "name": "Temp.: Warmwasser Vorlauf (S4)"
+      },
+      "temp_dhw_return_s2": {
+        "name": "Temp.: Warmwasser Rücklauf (S2)"
+      },
+      "temp_dhw_storage_upper_s6": {
+        "name": "Temp.: Warmwasserspeicher oben (S6)"
+      },
+      "temp_flow_s3": {
+        "name": "Temp.: Vorlauf (S3)"
+      },
+      "temp_flow_s4": {
+        "name": "Temp.: Vorlauf (S4)"
+      },
+      "temp_flow_s9": {
+        "name": "Temp.: Vorlauf (S9)"
+      },
+      "temp_flow_target": {
+        "name": "Temp.: Vorlauf Soll"
+      },
+      "temp_flow_target_calc": {
+        "name": "Temp.: Vorlauf Soll (berechnet)"
+      },
+      "temp_heating_return_s5": {
+        "name": "Temp.: Heizung Rücklauf (S5)"
+      },
+      "temp_outdoor_acc": {
+        "name": "Temp.: Außen (gedämpft)"
+      },
+      "temp_outdoor_s1": {
+        "name": "Temp.: Außen (S1)"
+      },
+      "temp_reference_place": {
+        "name": "Temp.: Referenzort"
+      },
+      "temp_return_limit_active": {
+        "name": "Temp.: Rücklaufgrenze (aktiv)"
+      },
+      "temp_return_s5": {
+        "name": "Temp.: Rücklauf (S5)"
+      },
+      "temp_return_s6": {
+        "name": "Temp.: Rücklauf (S6)"
+      },
+      "temp_return_s7": {
+        "name": "Temp.: Rücklauf (S7)"
+      },
+      "temp_room_eca_a": {
+        "name": "Temp.: Raum (ECA A)"
+      },
+      "temp_room_s13": {
+        "name": "Temp.: Raum (S13)"
+      },
+      "temp_room_s14": {
+        "name": "Temp.: Raum (S14)"
+      },
+      "temp_room_s2": {
+        "name": "Temp.: Raum (S2)"
+      },
+      "temp_supply_s4": {
+        "name": "Temp.: Zulauf (S4)"
+      }
+    },
+    "switch": {
+      "switch_blocking_protection_p": {
+        "name": "Schalter: Blockierschutz Pumpe"
+      },
+      "switch_blocking_protection_v": {
+        "name": "Schalter: Blockierschutz Ventil"
+      },
+      "switch_broadcast_setpoint_dhw": {
+        "name": "Schalter: Sollwert senden (Warmwasser)"
+      },
+      "switch_broadcast_setpoint_heating": {
+        "name": "Schalter: Sollwert senden (Heizung)"
+      },
+      "switch_circulation_pump_control": {
+        "name": "Schalter: Zirkulationspumpe Regelung"
+      },
+      "switch_circulation_temperature_control": {
+        "name": "Schalter: Zirkulationstemperatur Regelung"
+      },
+      "switch_continue_application": {
+        "name": "Schalter: Applikation fortsetzen"
+      },
+      "switch_optimised_stop": {
+        "name": "Schalter: Optimiertes Ausschalten"
+      },
+      "switch_priority_return_limit": {
+        "name": "Schalter: Vorrang (Rücklaufbegrenzung)"
+      },
+      "switch_pump_demand_heating": {
+        "name": "Schalter: Pumpenanforderung (Heizung)"
+      },
+      "switch_pump_off_heating": {
+        "name": "Schalter: Pumpe aus (Heizung)"
+      },
+      "switch_screed_drying": {
+        "name": "Schalter: Estrichtrocknung"
+      }
+    },
+    "time": {
+      "schedule_dhw_friday_start": {
+        "name": "Zeitplan: Warmwasser Freitag P{period} Start"
+      },
+      "schedule_dhw_friday_stop": {
+        "name": "Zeitplan: Warmwasser Freitag P{period} Ende"
+      },
+      "schedule_dhw_monday_start": {
+        "name": "Zeitplan: Warmwasser Montag P{period} Start"
+      },
+      "schedule_dhw_monday_stop": {
+        "name": "Zeitplan: Warmwasser Montag P{period} Ende"
+      },
+      "schedule_dhw_saturday_start": {
+        "name": "Zeitplan: Warmwasser Samstag P{period} Start"
+      },
+      "schedule_dhw_saturday_stop": {
+        "name": "Zeitplan: Warmwasser Samstag P{period} Ende"
+      },
+      "schedule_dhw_sunday_start": {
+        "name": "Zeitplan: Warmwasser Sonntag P{period} Start"
+      },
+      "schedule_dhw_sunday_stop": {
+        "name": "Zeitplan: Warmwasser Sonntag P{period} Ende"
+      },
+      "schedule_dhw_thursday_start": {
+        "name": "Zeitplan: Warmwasser Donnerstag P{period} Start"
+      },
+      "schedule_dhw_thursday_stop": {
+        "name": "Zeitplan: Warmwasser Donnerstag P{period} Ende"
+      },
+      "schedule_dhw_tuesday_start": {
+        "name": "Zeitplan: Warmwasser Dienstag P{period} Start"
+      },
+      "schedule_dhw_tuesday_stop": {
+        "name": "Zeitplan: Warmwasser Dienstag P{period} Ende"
+      },
+      "schedule_dhw_wednesday_start": {
+        "name": "Zeitplan: Warmwasser Mittwoch P{period} Start"
+      },
+      "schedule_dhw_wednesday_stop": {
+        "name": "Zeitplan: Warmwasser Mittwoch P{period} Ende"
+      },
+      "schedule_friday_start": {
+        "name": "Zeitplan: Freitag P{period} Start"
+      },
+      "schedule_friday_stop": {
+        "name": "Zeitplan: Freitag P{period} Ende"
+      },
+      "schedule_heating_friday_start": {
+        "name": "Zeitplan: Heizung Freitag P{period} Start"
+      },
+      "schedule_heating_friday_stop": {
+        "name": "Zeitplan: Heizung Freitag P{period} Ende"
+      },
+      "schedule_heating_monday_start": {
+        "name": "Zeitplan: Heizung Montag P{period} Start"
+      },
+      "schedule_heating_monday_stop": {
+        "name": "Zeitplan: Heizung Montag P{period} Ende"
+      },
+      "schedule_heating_saturday_start": {
+        "name": "Zeitplan: Heizung Samstag P{period} Start"
+      },
+      "schedule_heating_saturday_stop": {
+        "name": "Zeitplan: Heizung Samstag P{period} Ende"
+      },
+      "schedule_heating_sunday_start": {
+        "name": "Zeitplan: Heizung Sonntag P{period} Start"
+      },
+      "schedule_heating_sunday_stop": {
+        "name": "Zeitplan: Heizung Sonntag P{period} Ende"
+      },
+      "schedule_heating_thursday_start": {
+        "name": "Zeitplan: Heizung Donnerstag P{period} Start"
+      },
+      "schedule_heating_thursday_stop": {
+        "name": "Zeitplan: Heizung Donnerstag P{period} Ende"
+      },
+      "schedule_heating_tuesday_start": {
+        "name": "Zeitplan: Heizung Dienstag P{period} Start"
+      },
+      "schedule_heating_tuesday_stop": {
+        "name": "Zeitplan: Heizung Dienstag P{period} Ende"
+      },
+      "schedule_heating_wednesday_start": {
+        "name": "Zeitplan: Heizung Mittwoch P{period} Start"
+      },
+      "schedule_heating_wednesday_stop": {
+        "name": "Zeitplan: Heizung Mittwoch P{period} Ende"
+      },
+      "schedule_monday_start": {
+        "name": "Zeitplan: Montag P{period} Start"
+      },
+      "schedule_monday_stop": {
+        "name": "Zeitplan: Montag P{period} Ende"
+      },
+      "schedule_saturday_start": {
+        "name": "Zeitplan: Samstag P{period} Start"
+      },
+      "schedule_saturday_stop": {
+        "name": "Zeitplan: Samstag P{period} Ende"
+      },
+      "schedule_sunday_start": {
+        "name": "Zeitplan: Sonntag P{period} Start"
+      },
+      "schedule_sunday_stop": {
+        "name": "Zeitplan: Sonntag P{period} Ende"
+      },
+      "schedule_thursday_start": {
+        "name": "Zeitplan: Donnerstag P{period} Start"
+      },
+      "schedule_thursday_stop": {
+        "name": "Zeitplan: Donnerstag P{period} Ende"
+      },
+      "schedule_tuesday_start": {
+        "name": "Zeitplan: Dienstag P{period} Start"
+      },
+      "schedule_tuesday_stop": {
+        "name": "Zeitplan: Dienstag P{period} Ende"
+      },
+      "schedule_wednesday_start": {
+        "name": "Zeitplan: Mittwoch P{period} Start"
+      },
+      "schedule_wednesday_stop": {
+        "name": "Zeitplan: Mittwoch P{period} Ende"
       }
     }
   },
@@ -129,7 +1008,7 @@
         },
         "circuit": {
           "name": "Kreis",
-          "description": "1 schreibt in die Heizung, 2 in die Warmwasserbereitung."
+          "description": "Nummer des Kreises: 1 ist die Heizung oder Heizkreis 1, 2 das Warmwasser oder bei der P330.7 Heizkreis 2."
         },
         "dry_run": {
           "name": "Probelauf",

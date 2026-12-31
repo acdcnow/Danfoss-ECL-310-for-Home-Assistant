@@ -475,7 +475,7 @@ change to the entity code:
 ```python
 {
     "key": "unique_internal_key",   # Must be unique; part of the entity's unique ID
-    "name": "Displayed Name",
+    "name": "Limit: Flow Max",      # English name; also names the entity ID
     "addr": 11200,                  # Modbus register address
     "type": "input",                # "input" or "holding"
     "signed": True,                 # Only for values that can be negative
@@ -490,7 +490,13 @@ Only registers that can genuinely hold a negative number should set `signed`. Te
 counters, status codes, serial numbers and firmware revisions do not, and marking one of them as
 signed turns a serial number of 50000 into -15536.
 
-Status registers can use a `trans_key` to show text instead of a number:
+The displayed name comes from the translation files. The key is derived from the English name -
+`Limit: Flow Max` becomes `limit_flow_max` - so a new entity also needs an entry under
+`entity.<platform>` in `strings.json`, `translations/en.json` and `translations/de.json`.
+`tests/test_translations.py` reports a missing one.
+
+Status registers can use a `trans_key` to show text instead of a number. The texts go into the
+`state` block next to the name:
 
 | Key | Values |
 | --- | --- |
@@ -550,8 +556,19 @@ logger:
 
 ## Translations
 
-The integration is available in English (default), German, Spanish, French and Italian. The language
-follows the Home Assistant user profile.
+The integration is available in English (default), German, Spanish, French and Italian. The names of
+the entities and devices are translated into German; the other languages show the English names.
+
+Dialogs, states and messages follow the language of the Home Assistant user profile. The names of
+entities and devices follow the language of the Home Assistant system (*Settings > System > General*).
+
+**Entity IDs stay English in every language**, so the dashboards in this repository and the examples
+on this page work regardless of the language. An existing installation keeps the entity IDs it has,
+and a name you gave an entity or a device yourself is never replaced.
+
+To translate the names into another language, copy the `name` lines from
+`translations/en.json` into the file of that language, next to the `state` texts that are already
+there.
 
 ## Project layout
 
@@ -559,6 +576,7 @@ follows the Home Assistant user profile.
 | --- | --- |
 | `__init__.py` | Entry setup, the four coordinators, the controller and its child devices |
 | `device.py` | Register model, block planning, decoding and writes; no Home Assistant imports |
+| `entity.py` | Shared entity base: translated name, English entity ID, device |
 | `const.py` | The A247.1 register map, entity descriptions and polling intervals |
 | `applications.py` | Application profiles (A247.1, P330.7, A230.1) and the P330.7 and A230.1 register maps |
 | `sensor.py` | Sensor, valve movement and weekly program entities |

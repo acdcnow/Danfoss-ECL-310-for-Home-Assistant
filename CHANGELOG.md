@@ -6,6 +6,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- **German names for entities and devices.** On a Home Assistant system set to German, the entities
+  and the devices of all three applications now have German names, for example *Grenze: Vorlauf max.*
+  on *Heizkreis 1*. The other languages keep showing the English names until they are translated.
+  Entity ids stay English in every language: existing entities keep the id they have, and new ones
+  are named after the English text, so the dashboards in this repository keep matching.
+
+### Changed
+
+- The names moved from the code into the translation files. Every entity with a status text has its
+  own translation entry now, holding its name and its states.
+
+### Fixed
+
+- The service `import_weekly_program` described circuit 2 as DHW only; on P330.7 it is heating
+  circuit 2. Corrected in English and German.
+- Three French state texts had lost their accents (`R?duit`, `Pr?confort`, `Pr?r?duit`).
+
 ## [1.5.1] - 2026-12-31
 
 Bug-fix release for issue #13, bundling the P330.7 weekly-program dashboard from PR #14.

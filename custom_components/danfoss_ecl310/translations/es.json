@@ -60,7 +60,7 @@
   },
   "entity": {
     "select": {
-      "operating_mode": {
+      "mode_operating_mode_select": {
         "state": {
           "schedule": "Programa",
           "comfort": "Confort",
@@ -70,7 +70,28 @@
       }
     },
     "sensor": {
-      "operating_mode": {
+      "m1_movement": {
+        "state": {
+          "opening": "Abriendo",
+          "closing": "Cerrando",
+          "stop": "Stop"
+        }
+      },
+      "m2_movement": {
+        "state": {
+          "opening": "Abriendo",
+          "closing": "Cerrando",
+          "stop": "Stop"
+        }
+      },
+      "m3_movement": {
+        "state": {
+          "opening": "Abriendo",
+          "closing": "Cerrando",
+          "stop": "Stop"
+        }
+      },
+      "mode_dhw": {
         "state": {
           "0": "Espera",
           "1": "Programa",
@@ -80,7 +101,13 @@
           "5": "Manual"
         }
       },
-      "circuit_state": {
+      "mode_dhw_priority": {
+        "state": {
+          "0": "Apagado",
+          "1": "Encendido"
+        }
+      },
+      "mode_dhw_state": {
         "state": {
           "0": "Reducido",
           "1": "Preconfort",
@@ -88,32 +115,144 @@
           "3": "Prerreducido"
         }
       },
-      "simple_on_off": {
+      "mode_heating": {
         "state": {
-          "0": "Apagado",
-          "1": "Encendido"
+          "0": "Espera",
+          "1": "Programa",
+          "2": "Confort",
+          "3": "Reducido",
+          "4": "Protección contra heladas",
+          "5": "Manual"
         }
       },
-      "movement_state": {
+      "mode_heating_state": {
         "state": {
-          "opening": "Abriendo",
-          "closing": "Cerrando",
-          "stop": "Stop"
+          "0": "Reducido",
+          "1": "Preconfort",
+          "2": "Confort",
+          "3": "Prerreducido"
         }
       },
-      "pump_mode": {
+      "mode_manual_pump_p1": {
         "state": {
           "0": "Auto",
           "1": "Encendido Manual",
           "2": "Apagado Manual"
         }
       },
-      "valve_manual_mode": {
+      "mode_manual_pump_p2": {
+        "state": {
+          "0": "Auto",
+          "1": "Encendido Manual",
+          "2": "Apagado Manual"
+        }
+      },
+      "mode_manual_pump_p3": {
+        "state": {
+          "0": "Auto",
+          "1": "Encendido Manual",
+          "2": "Apagado Manual"
+        }
+      },
+      "mode_manual_relay_p2": {
+        "state": {
+          "0": "Auto",
+          "1": "Encendido Manual",
+          "2": "Apagado Manual"
+        }
+      },
+      "mode_manual_valve_m1": {
         "state": {
           "0": "Auto",
           "1": "Stop",
           "2": "Cerrando",
           "3": "Abriendo"
+        }
+      },
+      "mode_manual_valve_m2": {
+        "state": {
+          "0": "Auto",
+          "1": "Stop",
+          "2": "Cerrando",
+          "3": "Abriendo"
+        }
+      },
+      "mode_manual_valve_m3": {
+        "state": {
+          "0": "Auto",
+          "1": "Stop",
+          "2": "Cerrando",
+          "3": "Abriendo"
+        }
+      },
+      "mode_operating_mode": {
+        "state": {
+          "0": "Espera",
+          "1": "Programa",
+          "2": "Confort",
+          "3": "Reducido",
+          "4": "Protección contra heladas",
+          "5": "Manual"
+        }
+      },
+      "mode_pump_p1": {
+        "state": {
+          "0": "Apagado",
+          "1": "Encendido"
+        }
+      },
+      "mode_pump_p2": {
+        "state": {
+          "0": "Apagado",
+          "1": "Encendido"
+        }
+      },
+      "mode_pump_p3": {
+        "state": {
+          "0": "Apagado",
+          "1": "Encendido"
+        }
+      },
+      "mode_relay_p2_schedule_2": {
+        "state": {
+          "0": "Apagado",
+          "1": "Encendido"
+        }
+      },
+      "mode_valve_m1_closing": {
+        "state": {
+          "0": "Apagado",
+          "1": "Encendido"
+        }
+      },
+      "mode_valve_m1_opening": {
+        "state": {
+          "0": "Apagado",
+          "1": "Encendido"
+        }
+      },
+      "mode_valve_m2_closing": {
+        "state": {
+          "0": "Apagado",
+          "1": "Encendido"
+        }
+      },
+      "mode_valve_m2_opening": {
+        "state": {
+          "0": "Apagado",
+          "1": "Encendido"
+        }
+      },
+      "mode_valve_m3_closing": {
+        "state": {
+          "0": "Apagado",
+          "1": "Encendido"
+        }
+      },
+      "mode_valve_m3_opening": {
+        "state": {
+          "0": "Apagado",
+          "1": "Encendido"
         }
       }
     }

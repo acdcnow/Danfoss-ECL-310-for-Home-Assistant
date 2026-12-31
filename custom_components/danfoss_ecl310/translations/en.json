@@ -58,9 +58,218 @@
       "message": "Address the controller with a device in the service call; this integration has more than one."
     }
   },
+  "device": {
+    "controls": {
+      "name": "Controls"
+    },
+    "sensors": {
+      "name": "Sensors"
+    },
+    "pumps": {
+      "name": "Pumps"
+    },
+    "meters": {
+      "name": "Meters"
+    },
+    "master": {
+      "name": "Master Circuit"
+    },
+    "circuit_1": {
+      "name": "Heating Circuit 1"
+    },
+    "circuit_2": {
+      "name": "Heating Circuit 2"
+    },
+    "dhw": {
+      "name": "DHW Circuit"
+    },
+    "configuration": {
+      "name": "Configuration"
+    },
+    "diagnostics": {
+      "name": "Diagnostics"
+    }
+  },
   "entity": {
+    "number": {
+      "curve_0_c": {
+        "name": "Curve: 0°C"
+      },
+      "curve_minus_15_c": {
+        "name": "Curve: -15°C"
+      },
+      "curve_minus_30_c": {
+        "name": "Curve: -30°C"
+      },
+      "curve_minus_5_c": {
+        "name": "Curve: -5°C"
+      },
+      "curve_plus_15_c": {
+        "name": "Curve: +15°C"
+      },
+      "curve_plus_5_c": {
+        "name": "Curve: +5°C"
+      },
+      "curve_slope": {
+        "name": "Curve: Slope"
+      },
+      "interval_settings": {
+        "name": "Interval: Settings"
+      },
+      "interval_status": {
+        "name": "Interval: Status"
+      },
+      "interval_temperature": {
+        "name": "Interval: Temperature"
+      },
+      "set_adaptation_time": {
+        "name": "Set: Adaptation Time"
+      },
+      "set_building_factor": {
+        "name": "Set: Building Factor"
+      },
+      "set_charge_difference": {
+        "name": "Set: Charge Difference"
+      },
+      "set_circ_pump_frost_protection": {
+        "name": "Set: Circ Pump Frost Protection"
+      },
+      "set_comfort": {
+        "name": "Set: Comfort"
+      },
+      "set_demand_offset_dhw": {
+        "name": "Set: Demand Offset (DHW)"
+      },
+      "set_demand_offset_heating": {
+        "name": "Set: Demand Offset (Heating)"
+      },
+      "set_dhw_blocking_time": {
+        "name": "Set: DHW Blocking Time"
+      },
+      "set_dhw_circulation_delay": {
+        "name": "Set: DHW Circulation Delay"
+      },
+      "set_dhw_pump_start_temperature": {
+        "name": "Set: DHW Pump Start Temperature"
+      },
+      "set_dhw_valve_neutral_zone": {
+        "name": "Set: DHW Valve Neutral Zone"
+      },
+      "set_dhw_valve_runtime": {
+        "name": "Set: DHW Valve Runtime"
+      },
+      "set_dhw_valve_tn": {
+        "name": "Set: DHW Valve Tn"
+      },
+      "set_dhw_valve_xp": {
+        "name": "Set: DHW Valve Xp"
+      },
+      "set_disinfection_duration": {
+        "name": "Set: Disinfection Duration"
+      },
+      "set_disinfection_start": {
+        "name": "Set: Disinfection Start"
+      },
+      "set_disinfection_temperature": {
+        "name": "Set: Disinfection Temperature"
+      },
+      "set_disinfection_weekdays": {
+        "name": "Set: Disinfection Weekdays"
+      },
+      "set_frost_protection_heating": {
+        "name": "Set: Frost Protection (Heating)"
+      },
+      "set_max_charge_temperature": {
+        "name": "Set: Max Charge Temperature"
+      },
+      "set_max_dhw_time": {
+        "name": "Set: Max. DHW Time"
+      },
+      "set_min_impulse_dhw": {
+        "name": "Set: Min. Impulse (DHW)"
+      },
+      "set_min_impulse_heating": {
+        "name": "Set: Min. Impulse (Heating)"
+      },
+      "set_motor_protection_dhw": {
+        "name": "Set: Motor Protection (DHW)"
+      },
+      "set_motor_protection_heating": {
+        "name": "Set: Motor Protection (Heating)"
+      },
+      "set_parallel_operation": {
+        "name": "Set: Parallel Operation"
+      },
+      "set_power_failure_duration": {
+        "name": "Set: Power Failure Duration"
+      },
+      "set_pump_frost_protection": {
+        "name": "Set: Pump Frost Protection"
+      },
+      "set_pump_run_on": {
+        "name": "Set: Pump Run-on"
+      },
+      "set_pump_start_temperature": {
+        "name": "Set: Pump Start Temperature"
+      },
+      "set_ramp_function": {
+        "name": "Set: Ramp Function"
+      },
+      "set_return_limit_delay": {
+        "name": "Set: Return Limit Delay"
+      },
+      "set_return_limit_lower_difference": {
+        "name": "Set: Return Limit Lower Difference"
+      },
+      "set_return_limit_lowest_temperature": {
+        "name": "Set: Return Limit Lowest Temperature"
+      },
+      "set_return_limit_upper_difference": {
+        "name": "Set: Return Limit Upper Difference"
+      },
+      "set_return_temperature_dhw": {
+        "name": "Set: Return Temperature (DHW)"
+      },
+      "set_setback": {
+        "name": "Set: Setback"
+      },
+      "set_start_difference": {
+        "name": "Set: Start Difference"
+      },
+      "set_stop_difference": {
+        "name": "Set: Stop Difference"
+      },
+      "set_summer_filter": {
+        "name": "Set: Summer Filter"
+      },
+      "set_summer_start_day": {
+        "name": "Set: Summer Start Day"
+      },
+      "set_summer_start_month": {
+        "name": "Set: Summer Start Month"
+      },
+      "set_target_comfort": {
+        "name": "Set: Target Comfort"
+      },
+      "set_target_setback": {
+        "name": "Set: Target Setback"
+      },
+      "set_winter_cut_out": {
+        "name": "Set: Winter Cut-out"
+      },
+      "set_winter_filter": {
+        "name": "Set: Winter Filter"
+      },
+      "set_winter_start_day": {
+        "name": "Set: Winter Start Day"
+      },
+      "set_winter_start_month": {
+        "name": "Set: Winter Start Month"
+      }
+    },
     "select": {
-      "operating_mode": {
+      "mode_operating_mode_select": {
+        "name": "Mode: Operating Mode (Select)",
         "state": {
           "schedule": "Schedule",
           "comfort": "Comfort",
@@ -70,7 +279,140 @@
       }
     },
     "sensor": {
-      "operating_mode": {
+      "curve_0_c": {
+        "name": "Curve: 0°C"
+      },
+      "curve_minus_15_c": {
+        "name": "Curve: Minus 15°C"
+      },
+      "curve_minus_30_c": {
+        "name": "Curve: Minus 30°C"
+      },
+      "curve_minus_5_c": {
+        "name": "Curve: Minus 5°C"
+      },
+      "curve_plus_15_c": {
+        "name": "Curve: Plus 15°C"
+      },
+      "curve_plus_5_c": {
+        "name": "Curve: Plus 5°C"
+      },
+      "curve_slope": {
+        "name": "Curve: Slope"
+      },
+      "limit_flow_max": {
+        "name": "Limit: Flow Max"
+      },
+      "limit_flow_min": {
+        "name": "Limit: Flow Min"
+      },
+      "limit_frost_protection": {
+        "name": "Limit: Frost Protection"
+      },
+      "limit_max_outdoor": {
+        "name": "Limit: Max Outdoor"
+      },
+      "limit_min_outdoor": {
+        "name": "Limit: Min Outdoor"
+      },
+      "limit_return_curve_x1_outdoor": {
+        "name": "Limit: Return Curve X1 (Outdoor)"
+      },
+      "limit_return_curve_x2_outdoor": {
+        "name": "Limit: Return Curve X2 (Outdoor)"
+      },
+      "limit_return_curve_y1_return": {
+        "name": "Limit: Return Curve Y1 (Return)"
+      },
+      "limit_return_curve_y2_return": {
+        "name": "Limit: Return Curve Y2 (Return)"
+      },
+      "limit_return_influence_max": {
+        "name": "Limit: Return Influence Max"
+      },
+      "limit_return_influence_max_dhw": {
+        "name": "Limit: Return Influence Max (DHW)"
+      },
+      "limit_return_influence_min": {
+        "name": "Limit: Return Influence Min"
+      },
+      "limit_return_influence_min_dhw": {
+        "name": "Limit: Return Influence Min (DHW)"
+      },
+      "limit_return_temperature": {
+        "name": "Limit: Return Temperature"
+      },
+      "limit_room_influence_max": {
+        "name": "Limit: Room Influence Max"
+      },
+      "limit_room_influence_min": {
+        "name": "Limit: Room Influence Min"
+      },
+      "limit_summer_cutout": {
+        "name": "Limit: Summer Cutout"
+      },
+      "m1_movement": {
+        "name": "M1 Movement",
+        "state": {
+          "opening": "Opening",
+          "closing": "Closing",
+          "stop": "Stop"
+        }
+      },
+      "m2_movement": {
+        "name": "M2 Movement",
+        "state": {
+          "opening": "Opening",
+          "closing": "Closing",
+          "stop": "Stop"
+        }
+      },
+      "m3_movement": {
+        "name": "M3 Movement",
+        "state": {
+          "opening": "Opening",
+          "closing": "Closing",
+          "stop": "Stop"
+        }
+      },
+      "meter_1_energy": {
+        "name": "Meter 1: Energy"
+      },
+      "meter_1_flow": {
+        "name": "Meter 1: Flow"
+      },
+      "meter_1_power": {
+        "name": "Meter 1: Power"
+      },
+      "meter_1_return_temperature": {
+        "name": "Meter 1: Return Temperature"
+      },
+      "meter_1_supply_temperature": {
+        "name": "Meter 1: Supply Temperature"
+      },
+      "meter_1_volume": {
+        "name": "Meter 1: Volume"
+      },
+      "meter_2_energy": {
+        "name": "Meter 2: Energy"
+      },
+      "meter_2_flow": {
+        "name": "Meter 2: Flow"
+      },
+      "meter_2_power": {
+        "name": "Meter 2: Power"
+      },
+      "meter_2_return_temperature": {
+        "name": "Meter 2: Return Temperature"
+      },
+      "meter_2_supply_temperature": {
+        "name": "Meter 2: Supply Temperature"
+      },
+      "meter_2_volume": {
+        "name": "Meter 2: Volume"
+      },
+      "mode_dhw": {
+        "name": "Mode: DHW",
         "state": {
           "0": "Standby",
           "1": "Schedule",
@@ -80,7 +422,15 @@
           "5": "Manual"
         }
       },
-      "circuit_state": {
+      "mode_dhw_priority": {
+        "name": "Mode: DHW Priority",
+        "state": {
+          "0": "Off",
+          "1": "On"
+        }
+      },
+      "mode_dhw_state": {
+        "name": "Mode: DHW State",
         "state": {
           "0": "Setback",
           "1": "Pre-comfort",
@@ -88,33 +438,562 @@
           "3": "Pre-setback"
         }
       },
-      "simple_on_off": {
+      "mode_heating": {
+        "name": "Mode: Heating",
         "state": {
-          "0": "Off",
-          "1": "On"
+          "0": "Standby",
+          "1": "Schedule",
+          "2": "Comfort",
+          "3": "Setback",
+          "4": "Frost Protection",
+          "5": "Manual"
         }
       },
-      "movement_state": {
+      "mode_heating_state": {
+        "name": "Mode: Heating State",
         "state": {
-          "opening": "Opening",
-          "closing": "Closing",
-          "stop": "Stop"
+          "0": "Setback",
+          "1": "Pre-comfort",
+          "2": "Comfort",
+          "3": "Pre-setback"
         }
       },
-      "pump_mode": {
+      "mode_manual_pump_p1": {
+        "name": "Mode: Manual Pump P1",
         "state": {
           "0": "Auto",
           "1": "Manual On",
           "2": "Manual Off"
         }
       },
-      "valve_manual_mode": {
+      "mode_manual_pump_p2": {
+        "name": "Mode: Manual Pump P2",
+        "state": {
+          "0": "Auto",
+          "1": "Manual On",
+          "2": "Manual Off"
+        }
+      },
+      "mode_manual_pump_p3": {
+        "name": "Mode: Manual Pump P3",
+        "state": {
+          "0": "Auto",
+          "1": "Manual On",
+          "2": "Manual Off"
+        }
+      },
+      "mode_manual_relay_p2": {
+        "name": "Mode: Manual Relay P2",
+        "state": {
+          "0": "Auto",
+          "1": "Manual On",
+          "2": "Manual Off"
+        }
+      },
+      "mode_manual_valve_m1": {
+        "name": "Mode: Manual Valve M1",
         "state": {
           "0": "Auto",
           "1": "Stop",
           "2": "Closing",
           "3": "Opening"
         }
+      },
+      "mode_manual_valve_m2": {
+        "name": "Mode: Manual Valve M2",
+        "state": {
+          "0": "Auto",
+          "1": "Stop",
+          "2": "Closing",
+          "3": "Opening"
+        }
+      },
+      "mode_manual_valve_m3": {
+        "name": "Mode: Manual Valve M3",
+        "state": {
+          "0": "Auto",
+          "1": "Stop",
+          "2": "Closing",
+          "3": "Opening"
+        }
+      },
+      "mode_operating_mode": {
+        "name": "Mode: Operating Mode",
+        "state": {
+          "0": "Standby",
+          "1": "Schedule",
+          "2": "Comfort",
+          "3": "Setback",
+          "4": "Frost Protection",
+          "5": "Manual"
+        }
+      },
+      "mode_pump_p1": {
+        "name": "Mode: Pump P1",
+        "state": {
+          "0": "Off",
+          "1": "On"
+        }
+      },
+      "mode_pump_p2": {
+        "name": "Mode: Pump P2",
+        "state": {
+          "0": "Off",
+          "1": "On"
+        }
+      },
+      "mode_pump_p3": {
+        "name": "Mode: Pump P3",
+        "state": {
+          "0": "Off",
+          "1": "On"
+        }
+      },
+      "mode_relay_p2_schedule_2": {
+        "name": "Mode: Relay P2 (Schedule 2)",
+        "state": {
+          "0": "Off",
+          "1": "On"
+        }
+      },
+      "mode_valve_m1_closing": {
+        "name": "Mode: Valve M1 Closing",
+        "state": {
+          "0": "Off",
+          "1": "On"
+        }
+      },
+      "mode_valve_m1_opening": {
+        "name": "Mode: Valve M1 Opening",
+        "state": {
+          "0": "Off",
+          "1": "On"
+        }
+      },
+      "mode_valve_m2_closing": {
+        "name": "Mode: Valve M2 Closing",
+        "state": {
+          "0": "Off",
+          "1": "On"
+        }
+      },
+      "mode_valve_m2_opening": {
+        "name": "Mode: Valve M2 Opening",
+        "state": {
+          "0": "Off",
+          "1": "On"
+        }
+      },
+      "mode_valve_m3_closing": {
+        "name": "Mode: Valve M3 Closing",
+        "state": {
+          "0": "Off",
+          "1": "On"
+        }
+      },
+      "mode_valve_m3_opening": {
+        "name": "Mode: Valve M3 Opening",
+        "state": {
+          "0": "Off",
+          "1": "On"
+        }
+      },
+      "schedule_dhw_friday": {
+        "name": "Schedule: DHW Friday"
+      },
+      "schedule_dhw_monday": {
+        "name": "Schedule: DHW Monday"
+      },
+      "schedule_dhw_saturday": {
+        "name": "Schedule: DHW Saturday"
+      },
+      "schedule_dhw_sunday": {
+        "name": "Schedule: DHW Sunday"
+      },
+      "schedule_dhw_thursday": {
+        "name": "Schedule: DHW Thursday"
+      },
+      "schedule_dhw_tuesday": {
+        "name": "Schedule: DHW Tuesday"
+      },
+      "schedule_dhw_wednesday": {
+        "name": "Schedule: DHW Wednesday"
+      },
+      "schedule_friday": {
+        "name": "Schedule: Friday"
+      },
+      "schedule_heating_friday": {
+        "name": "Schedule: Heating Friday"
+      },
+      "schedule_heating_monday": {
+        "name": "Schedule: Heating Monday"
+      },
+      "schedule_heating_saturday": {
+        "name": "Schedule: Heating Saturday"
+      },
+      "schedule_heating_sunday": {
+        "name": "Schedule: Heating Sunday"
+      },
+      "schedule_heating_thursday": {
+        "name": "Schedule: Heating Thursday"
+      },
+      "schedule_heating_tuesday": {
+        "name": "Schedule: Heating Tuesday"
+      },
+      "schedule_heating_wednesday": {
+        "name": "Schedule: Heating Wednesday"
+      },
+      "schedule_monday": {
+        "name": "Schedule: Monday"
+      },
+      "schedule_relay_p2_friday": {
+        "name": "Schedule: Relay P2 Friday"
+      },
+      "schedule_relay_p2_monday": {
+        "name": "Schedule: Relay P2 Monday"
+      },
+      "schedule_relay_p2_saturday": {
+        "name": "Schedule: Relay P2 Saturday"
+      },
+      "schedule_relay_p2_sunday": {
+        "name": "Schedule: Relay P2 Sunday"
+      },
+      "schedule_relay_p2_thursday": {
+        "name": "Schedule: Relay P2 Thursday"
+      },
+      "schedule_relay_p2_tuesday": {
+        "name": "Schedule: Relay P2 Tuesday"
+      },
+      "schedule_relay_p2_wednesday": {
+        "name": "Schedule: Relay P2 Wednesday"
+      },
+      "schedule_saturday": {
+        "name": "Schedule: Saturday"
+      },
+      "schedule_sunday": {
+        "name": "Schedule: Sunday"
+      },
+      "schedule_thursday": {
+        "name": "Schedule: Thursday"
+      },
+      "schedule_tuesday": {
+        "name": "Schedule: Tuesday"
+      },
+      "schedule_wednesday": {
+        "name": "Schedule: Wednesday"
+      },
+      "set_auto_saving": {
+        "name": "Set: Auto Saving"
+      },
+      "set_building_factor_read": {
+        "name": "Set: Building Factor (Read)"
+      },
+      "set_circ_pump_frost_protection_read": {
+        "name": "Set: Circ Pump Frost Protection (Read)"
+      },
+      "set_comfort_read": {
+        "name": "Set: Comfort (Read)"
+      },
+      "set_comfort_target_read": {
+        "name": "Set: Comfort Target (Read)"
+      },
+      "set_demand_offset_dhw_read": {
+        "name": "Set: Demand Offset (DHW, Read)"
+      },
+      "set_dhw_normal_read": {
+        "name": "Set: DHW Normal (Read)"
+      },
+      "set_dhw_setback_read": {
+        "name": "Set: DHW Setback (Read)"
+      },
+      "set_heat_up_boost": {
+        "name": "Set: Heat Up Boost"
+      },
+      "set_pump_frost_protection_read": {
+        "name": "Set: Pump Frost Protection (Read)"
+      },
+      "set_pump_run_on_read": {
+        "name": "Set: Pump Run-on (Read)"
+      },
+      "set_pump_start_temperature_read": {
+        "name": "Set: Pump Start Temperature (Read)"
+      },
+      "set_ramp_function_read": {
+        "name": "Set: Ramp Function (Read)"
+      },
+      "set_return_adaptation_time": {
+        "name": "Set: Return Adaptation Time"
+      },
+      "set_return_adaptation_time_dhw": {
+        "name": "Set: Return Adaptation Time (DHW)"
+      },
+      "set_setback_read": {
+        "name": "Set: Setback (Read)"
+      },
+      "set_setback_target_read": {
+        "name": "Set: Setback Target (Read)"
+      },
+      "set_valve_neutral_zone": {
+        "name": "Set: Valve Neutral Zone"
+      },
+      "set_valve_runtime": {
+        "name": "Set: Valve Runtime"
+      },
+      "set_valve_tn": {
+        "name": "Set: Valve Tn"
+      },
+      "set_valve_xp": {
+        "name": "Set: Valve Xp"
+      },
+      "system_application_key": {
+        "name": "System: Application Key"
+      },
+      "system_application_subtype": {
+        "name": "System: Application Subtype"
+      },
+      "system_application_version": {
+        "name": "System: Application Version"
+      },
+      "system_firmware": {
+        "name": "System: Firmware"
+      },
+      "system_hardware_revision": {
+        "name": "System: Hardware Revision"
+      },
+      "system_modbus_address": {
+        "name": "System: Modbus Address"
+      },
+      "system_serial_number": {
+        "name": "System: Serial Number"
+      },
+      "temp_dhw_flow_s4": {
+        "name": "Temp: DHW Flow (S4)"
+      },
+      "temp_dhw_return_s2": {
+        "name": "Temp: DHW Return (S2)"
+      },
+      "temp_dhw_storage_upper_s6": {
+        "name": "Temp: DHW Storage Upper (S6)"
+      },
+      "temp_flow_s3": {
+        "name": "Temp: Flow (S3)"
+      },
+      "temp_flow_s4": {
+        "name": "Temp: Flow (S4)"
+      },
+      "temp_flow_s9": {
+        "name": "Temp: Flow (S9)"
+      },
+      "temp_flow_target": {
+        "name": "Temp: Flow Target"
+      },
+      "temp_flow_target_calc": {
+        "name": "Temp: Flow Target (Calc)"
+      },
+      "temp_heating_return_s5": {
+        "name": "Temp: Heating Return (S5)"
+      },
+      "temp_outdoor_acc": {
+        "name": "Temp: Outdoor (Acc.)"
+      },
+      "temp_outdoor_s1": {
+        "name": "Temp: Outdoor (S1)"
+      },
+      "temp_reference_place": {
+        "name": "Temp: Reference Place"
+      },
+      "temp_return_limit_active": {
+        "name": "Temp: Return Limit (Active)"
+      },
+      "temp_return_s5": {
+        "name": "Temp: Return (S5)"
+      },
+      "temp_return_s6": {
+        "name": "Temp: Return (S6)"
+      },
+      "temp_return_s7": {
+        "name": "Temp: Return (S7)"
+      },
+      "temp_room_eca_a": {
+        "name": "Temp: Room (ECA A)"
+      },
+      "temp_room_s13": {
+        "name": "Temp: Room (S13)"
+      },
+      "temp_room_s14": {
+        "name": "Temp: Room (S14)"
+      },
+      "temp_room_s2": {
+        "name": "Temp: Room (S2)"
+      },
+      "temp_supply_s4": {
+        "name": "Temp: Supply (S4)"
+      }
+    },
+    "switch": {
+      "switch_blocking_protection_p": {
+        "name": "Switch: Blocking Protection P"
+      },
+      "switch_blocking_protection_v": {
+        "name": "Switch: Blocking Protection V"
+      },
+      "switch_broadcast_setpoint_dhw": {
+        "name": "Switch: Broadcast Setpoint (DHW)"
+      },
+      "switch_broadcast_setpoint_heating": {
+        "name": "Switch: Broadcast Setpoint (Heating)"
+      },
+      "switch_circulation_pump_control": {
+        "name": "Switch: Circulation Pump Control"
+      },
+      "switch_circulation_temperature_control": {
+        "name": "Switch: Circulation Temperature Control"
+      },
+      "switch_continue_application": {
+        "name": "Switch: Continue Application"
+      },
+      "switch_optimised_stop": {
+        "name": "Switch: Optimised Stop"
+      },
+      "switch_priority_return_limit": {
+        "name": "Switch: Priority (Return Limit)"
+      },
+      "switch_pump_demand_heating": {
+        "name": "Switch: Pump Demand (Heating)"
+      },
+      "switch_pump_off_heating": {
+        "name": "Switch: Pump Off (Heating)"
+      },
+      "switch_screed_drying": {
+        "name": "Switch: Screed Drying"
+      }
+    },
+    "time": {
+      "schedule_dhw_friday_start": {
+        "name": "Schedule: DHW Friday P{period} Start"
+      },
+      "schedule_dhw_friday_stop": {
+        "name": "Schedule: DHW Friday P{period} Stop"
+      },
+      "schedule_dhw_monday_start": {
+        "name": "Schedule: DHW Monday P{period} Start"
+      },
+      "schedule_dhw_monday_stop": {
+        "name": "Schedule: DHW Monday P{period} Stop"
+      },
+      "schedule_dhw_saturday_start": {
+        "name": "Schedule: DHW Saturday P{period} Start"
+      },
+      "schedule_dhw_saturday_stop": {
+        "name": "Schedule: DHW Saturday P{period} Stop"
+      },
+      "schedule_dhw_sunday_start": {
+        "name": "Schedule: DHW Sunday P{period} Start"
+      },
+      "schedule_dhw_sunday_stop": {
+        "name": "Schedule: DHW Sunday P{period} Stop"
+      },
+      "schedule_dhw_thursday_start": {
+        "name": "Schedule: DHW Thursday P{period} Start"
+      },
+      "schedule_dhw_thursday_stop": {
+        "name": "Schedule: DHW Thursday P{period} Stop"
+      },
+      "schedule_dhw_tuesday_start": {
+        "name": "Schedule: DHW Tuesday P{period} Start"
+      },
+      "schedule_dhw_tuesday_stop": {
+        "name": "Schedule: DHW Tuesday P{period} Stop"
+      },
+      "schedule_dhw_wednesday_start": {
+        "name": "Schedule: DHW Wednesday P{period} Start"
+      },
+      "schedule_dhw_wednesday_stop": {
+        "name": "Schedule: DHW Wednesday P{period} Stop"
+      },
+      "schedule_friday_start": {
+        "name": "Schedule: Friday P{period} Start"
+      },
+      "schedule_friday_stop": {
+        "name": "Schedule: Friday P{period} Stop"
+      },
+      "schedule_heating_friday_start": {
+        "name": "Schedule: Heating Friday P{period} Start"
+      },
+      "schedule_heating_friday_stop": {
+        "name": "Schedule: Heating Friday P{period} Stop"
+      },
+      "schedule_heating_monday_start": {
+        "name": "Schedule: Heating Monday P{period} Start"
+      },
+      "schedule_heating_monday_stop": {
+        "name": "Schedule: Heating Monday P{period} Stop"
+      },
+      "schedule_heating_saturday_start": {
+        "name": "Schedule: Heating Saturday P{period} Start"
+      },
+      "schedule_heating_saturday_stop": {
+        "name": "Schedule: Heating Saturday P{period} Stop"
+      },
+      "schedule_heating_sunday_start": {
+        "name": "Schedule: Heating Sunday P{period} Start"
+      },
+      "schedule_heating_sunday_stop": {
+        "name": "Schedule: Heating Sunday P{period} Stop"
+      },
+      "schedule_heating_thursday_start": {
+        "name": "Schedule: Heating Thursday P{period} Start"
+      },
+      "schedule_heating_thursday_stop": {
+        "name": "Schedule: Heating Thursday P{period} Stop"
+      },
+      "schedule_heating_tuesday_start": {
+        "name": "Schedule: Heating Tuesday P{period} Start"
+      },
+      "schedule_heating_tuesday_stop": {
+        "name": "Schedule: Heating Tuesday P{period} Stop"
+      },
+      "schedule_heating_wednesday_start": {
+        "name": "Schedule: Heating Wednesday P{period} Start"
+      },
+      "schedule_heating_wednesday_stop": {
+        "name": "Schedule: Heating Wednesday P{period} Stop"
+      },
+      "schedule_monday_start": {
+        "name": "Schedule: Monday P{period} Start"
+      },
+      "schedule_monday_stop": {
+        "name": "Schedule: Monday P{period} Stop"
+      },
+      "schedule_saturday_start": {
+        "name": "Schedule: Saturday P{period} Start"
+      },
+      "schedule_saturday_stop": {
+        "name": "Schedule: Saturday P{period} Stop"
+      },
+      "schedule_sunday_start": {
+        "name": "Schedule: Sunday P{period} Start"
+      },
+      "schedule_sunday_stop": {
+        "name": "Schedule: Sunday P{period} Stop"
+      },
+      "schedule_thursday_start": {
+        "name": "Schedule: Thursday P{period} Start"
+      },
+      "schedule_thursday_stop": {
+        "name": "Schedule: Thursday P{period} Stop"
+      },
+      "schedule_tuesday_start": {
+        "name": "Schedule: Tuesday P{period} Start"
+      },
+      "schedule_tuesday_stop": {
+        "name": "Schedule: Tuesday P{period} Stop"
+      },
+      "schedule_wednesday_start": {
+        "name": "Schedule: Wednesday P{period} Start"
+      },
+      "schedule_wednesday_stop": {
+        "name": "Schedule: Wednesday P{period} Stop"
       }
     }
   },
@@ -129,7 +1008,7 @@
         },
         "circuit": {
           "name": "Circuit",
-          "description": "1 copies into heating, 2 into DHW."
+          "description": "Number of the circuit: 1 is heating or heating circuit 1, 2 is DHW or, on P330.7, heating circuit 2."
         },
         "dry_run": {
           "name": "Dry run",
