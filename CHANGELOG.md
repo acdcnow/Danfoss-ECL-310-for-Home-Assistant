@@ -13,11 +13,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   language, for example *Grenze: Vorlauf max.* on *Heizkreis 1* in German.
   Entity ids stay English in every language: existing entities keep the id they have, and new ones
   are named after the English text, so the dashboards in this repository keep matching.
+- **Diagnostics download.** It lists the raw value of every register the integration reads. The IP
+  address, the name and the serial number are left out.
+- **Tests run on GitHub** for every push and pull request.
 
 ### Changed
 
 - The names moved from the code into the translation files. Every entity with a status text has its
   own translation entry now, holding its name and its states.
+- **Settings are listed under Configuration.** This covers the numbers except comfort and setback,
+  the switches and the weekly-program times, also on existing installations. Entity ids do not
+  change. An action that targets a whole device or area no longer includes these entities; name them
+  directly instead.
+- **Sensors that repeat a number are disabled on new installations**, for example `Set: Comfort
+  (Read)`. Existing installations keep them. The P330.7 dashboard shows the numbers instead.
 
 ### Fixed
 

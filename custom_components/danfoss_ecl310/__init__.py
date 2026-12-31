@@ -148,7 +148,8 @@ class DanfossCoordinator(DataUpdateCoordinator[dict[str, int | None]]):
             update_interval=timedelta(seconds=interval),
         )
         self.device = device
-        self._refs = tuple(refs)
+        #: The registers this group reads.
+        self.refs = tuple(refs)
 
     async def _async_update_data(self) -> dict[str, int | None]:
         """Read every register in this group.
@@ -161,7 +162,7 @@ class DanfossCoordinator(DataUpdateCoordinator[dict[str, int | None]]):
         is automatic, so the entry must not be reloaded.
         """
         try:
-            return await self.device.async_read_group(self._refs)
+            return await self.device.async_read_group(self.refs)
         except ModbusError as err:
             raise UpdateFailedUnreachable(
                 translation_domain=DOMAIN,

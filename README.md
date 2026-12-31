@@ -429,6 +429,12 @@ so related values are not all on one page.
 
 Disabling the controller disables its child devices with it.
 
+The room setpoints for comfort and setback and the operating mode are the controls of a device. All
+other numbers, the switches and the weekly-program times are listed under **Configuration** on the
+device page. A sensor that only repeats a number, such as `Set: Comfort (Read)`, is disabled on a new
+installation. Existing installations keep the
+sensors they have.
+
 Entity IDs and unique IDs are stored the first time an entity is registered, so existing installs
 keep exactly the IDs they have. On a fresh install the device name becomes part of newly generated
 entity IDs, for example `number.controls_set_target_comfort`, because Home Assistant prefixes the
@@ -557,6 +563,10 @@ logger:
     pymodbus: debug
 ```
 
+To report a problem, attach the diagnostics file: **Settings** > **Devices & Services** > **Danfoss
+ECL 310**, then **Download diagnostics** in the menu of the entry. It lists the raw value of every
+register the integration reads. The IP address, the name and the serial number are left out.
+
 - **Failed to connect during setup:** check the IP address and that port 502 is reachable. Make sure
   no other Modbus client holds the controller's single available session.
 - **Entities unavailable:** the controller did not answer a poll, usually because it is busy or
@@ -608,6 +618,7 @@ texts. A name that is missing in a language is shown in English.
 | `number.py` | Writable setpoints and the polling interval entities |
 | `switch.py` | Writable OFF/ON parameters |
 | `time.py` | The weekly program as editable start and stop cells |
+| `diagnostics.py` | The diagnostics download with the raw register values |
 | `weekly.py` | HHMM conversion and the unused-period rules |
 | `select.py` | Writable operating mode (P330.7) |
 | `services.py` | `import_weekly_program`: copies a schedule helper into a circuit |
@@ -619,8 +630,8 @@ texts. A name that is missing in a language is shown in English.
 ## Support
 
 Report bugs and feature requests on the
-[issue tracker](https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant/issues). Include your
-Home Assistant version, the integration version and relevant debug logs.
+[issue tracker](https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant/issues). Include the
+diagnostics file, or your Home Assistant and integration version, and relevant debug logs.
 
 ## Release notes
 
