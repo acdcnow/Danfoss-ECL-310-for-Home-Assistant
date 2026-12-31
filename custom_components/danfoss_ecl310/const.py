@@ -90,6 +90,37 @@ DEFAULT_INTERVAL_SETTINGS: Final = 600
 #: Ceiling for a single block read, below the protocol limit of 125 registers.
 MAX_BLOCK_LENGTH: Final = 100
 
+#: Raw value an unconnected temperature input reports. The controller's own
+#: display shows ``--`` for the 192.00 °C marker.
+NO_SENSOR_RAW: Final = 19200
+
+
+def decode_sensor_value(config: Mapping[str, Any], raw: int | None) -> Any:
+    """Decode one raw register for a sensor.
+
+    Unconnected temperature inputs report 192.00 °C. That is the controller's
+    "no sensor" marker, not a reading, so it becomes ``None`` (unknown in Home
+    Assistant) just like the ``--`` on the controller's display.
+    """
+    if raw is None:
+        return None
+    if (
+        config.get("device_class") == SensorDeviceClass.TEMPERATURE
+        and raw == NO_SENSOR_RAW
+    ):
+        return None
+    if (value_fn := config.get("value_fn")) is not None:
+        return value_fn(raw)
+    scale = config.get("scale", 1)
+    value: int | float = raw * scale if scale != 1 else raw
+    if config.get("trans_key") is not None:
+        # The state translations are keyed by the plain status code
+        # ("0", "1", ...), so an integral float must not become "0.0".
+        if isinstance(value, float) and value.is_integer():
+            value = int(value)
+        return str(value)
+    return value
+
 
 # --- Entity grouping ------------------------------------------------------------
 # The entities are spread over several devices: one for the controller itself and

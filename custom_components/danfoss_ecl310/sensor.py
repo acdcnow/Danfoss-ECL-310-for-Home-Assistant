@@ -13,6 +13,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from . import DanfossCoordinator, DanfossRuntimeData
 from .const import (
     GROUP_CONFIGURATION,
+    decode_sensor_value,
     device_group_for_sensor,
     schedule_entity_name,
     schedule_period_keys,
@@ -70,7 +71,6 @@ class DanfossSensor(CoordinatorEntity[DanfossCoordinator], SensorEntity):
 
         self._config = config
         self._key = config["key"]
-        self._scale = config.get("scale", 1)
 
         self._attr_name = config["name"]
         self._attr_unique_id = f"{entry.entry_id}_{self._key}"
@@ -90,22 +90,7 @@ class DanfossSensor(CoordinatorEntity[DanfossCoordinator], SensorEntity):
     def native_value(self) -> Any:
         """Return the register value, scaled and decoded."""
         raw = self.coordinator.data.get(self._key)
-        if raw is None:
-            return None
-
-        if (value_fn := self._config.get("value_fn")) is not None:
-            return value_fn(raw)
-
-        value: int | float = raw * self._scale if self._scale != 1 else raw
-
-        if self._attr_translation_key is not None:
-            # The state translations are keyed by the plain status code
-            # ("0", "1", ...), so an integral float must not become "0.0".
-            if isinstance(value, float) and value.is_integer():
-                value = int(value)
-            return str(value)
-
-        return value
+        return decode_sensor_value(self._config, raw)
 
 
 class DanfossScheduleSensor(CoordinatorEntity[DanfossCoordinator], SensorEntity):
