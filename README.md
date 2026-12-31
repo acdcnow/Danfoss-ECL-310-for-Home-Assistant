@@ -127,7 +127,8 @@ The Marketplace is part of Home Assistant 2026.11 and newer.
 The connection is verified before the entry is created, so a wrong address is reported as
 *Failed to connect* instead of creating a broken device. To point an existing entry at a new address,
 use **Reconfigure** on the integration's menu. Several controllers can be added; each appears as its
-own device.
+own device. A controller is recognised by its serial number, so adding a known one again under a new
+address updates its entry instead of creating a second one.
 
 ## Entities
 

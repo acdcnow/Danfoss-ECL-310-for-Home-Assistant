@@ -43,7 +43,14 @@ from .const import (
     MODEL,
     schedule_registers,
 )
-from .device import HOLDING, DanfossEcl310, RegisterRef, build_register_refs
+from .device import (
+    HOLDING,
+    SERIAL_REF,
+    DanfossEcl310,
+    RegisterRef,
+    build_register_refs,
+    serial_unique_id,
+)
 from .services import async_setup_services
 
 _LOGGER = logging.getLogger(__name__)
@@ -111,6 +118,28 @@ def _async_remove_obsolete_entities(
     for entity_entry in er.async_entries_for_config_entry(registry, entry.entry_id):
         if entity_entry.unique_id in obsolete:
             registry.async_remove(entity_entry.entity_id)
+
+
+async def _async_identify_by_serial(
+    hass: HomeAssistant, entry: ConfigEntry, device: DanfossEcl310
+) -> None:
+    """Replace the address as the unique id of an entry with the serial number.
+
+    Entities and devices are tied to the entry id, so they are not affected. The
+    entry keeps the address as its id if the controller does not report a serial
+    number or if another entry already uses it.
+    """
+    if entry.unique_id != entry.data[CONF_HOST]:
+        return
+    try:
+        unique_id = serial_unique_id(await device.async_read_group([SERIAL_REF]))
+    except ModbusError:
+        return
+    if unique_id is None or hass.config_entries.async_entry_for_domain_unique_id(
+        DOMAIN, unique_id
+    ):
+        return
+    hass.config_entries.async_update_entry(entry, unique_id=unique_id)
 
 
 def _schedule_refs(application: Application) -> list[RegisterRef]:
@@ -224,6 +253,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: DanfossConfigEntry) -> N
         # Home Assistant retries setup instead of creating dead entities.
         await coordinator.async_config_entry_first_refresh()
         coordinators[name] = coordinator
+
+    await _async_identify_by_serial(hass, entry, device)
 
     settings = coordinators["settings"]
 

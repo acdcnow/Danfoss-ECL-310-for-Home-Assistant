@@ -25,6 +25,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   the switches and the weekly-program times, also on existing installations. Entity ids do not
   change. An action that targets a whole device or area no longer includes these entities; name them
   directly instead.
+- **A controller is recognised by its serial number** instead of its IP address. Adding a known
+  controller again under a new address updates the address of its entry. Existing entries switch
+  over on the next start; entities, ids and history are not affected.
 - **Sensors that repeat a number are disabled on new installations**, for example `Set: Comfort
   (Read)`. Existing installations keep them. The P330.7 dashboard shows the numbers instead.
 
