@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- **Alarm indicator.** A binary sensor on the Diagnostics device shows whether the controller reports
+  an alarm, for all three applications. Its `active_alarms` attribute lists the alarm numbers. What a
+  number means depends on the application and is shown on the controller. Alarms are only read, not
+  cleared.
+
 ## [1.8.1] - 2027-01-01
 
 Makes setup find the controller's application and report connection problems more clearly.

@@ -44,9 +44,9 @@ unit is not part of the setup form.
 
 | Application | Circuits | Entities |
 | --- | --- | --- |
-| **A247.1** | One heating circuit, one DHW circuit and the DHW circulation pump P3 | 69 register sensors, 21 weekly-program sensors, 3 valve movement sensors, 53 number entities, 12 switch entities, 126 weekly-program time entities, 3 polling interval entities |
-| **P330.7** | A master circuit with two heating circuits, no DHW | 91 sensors, 14 weekly-program sensors, 3 valve movement sensors, 4 number entities, 2 select entities, 84 weekly-program time entities, 3 polling interval entities |
-| **A230.1** | One heating circuit, no DHW | 54 register sensors, 14 weekly-program sensors, 1 valve movement sensor, 9 number entities, 3 polling interval entities |
+| **A247.1** | One heating circuit, one DHW circuit and the DHW circulation pump P3 | 69 register sensors, 21 weekly-program sensors, 3 valve movement sensors, 53 number entities, 12 switch entities, 126 weekly-program time entities, 3 polling interval entities, 1 alarm indicator |
+| **P330.7** | A master circuit with two heating circuits, no DHW | 91 sensors, 14 weekly-program sensors, 3 valve movement sensors, 4 number entities, 2 select entities, 84 weekly-program time entities, 3 polling interval entities, 1 alarm indicator |
+| **A230.1** | One heating circuit, no DHW | 54 register sensors, 14 weekly-program sensors, 1 valve movement sensor, 9 number entities, 3 polling interval entities, 1 alarm indicator |
 
 An entry created before the application became selectable carries no
 application value and is treated as A247.1, so existing installs need no migration and keep their
@@ -171,6 +171,10 @@ address updates its entry instead of creating a second one.
   [Editing the weekly program](#editing-the-weekly-program). Reading the schedule needs the
   controller to answer a register block described below; if it does not, only these entities stay
   unavailable.
+- **Alarm.** One binary sensor shows whether the controller reports an alarm. Its `active_alarms`
+  attribute lists the numbers of the active alarms (1 to 32). What a number means depends on the
+  application; the controller's alarm menu shows it. The controller only raises alarms for what it is
+  set to monitor. The integration reads alarms and never clears them.
 - **System information.** Serial number, firmware, hardware revision, Modbus address and application
   key. P330.7 also reads the application subtype and version, and the serial number as a full 32-bit
   value.
@@ -436,7 +440,7 @@ so related values are not all on one page.
 | **Relay P2 Schedule** (A230.1) | The read-only day sensors of the Relay P2 weekly program |
 | **Polling Intervals** | The three polling interval sliders (status, temperature, settings) |
 | **Configuration** | The controller-wide switches (broadcast setpoint, continue application, screed drying) and the power failure duration |
-| **Diagnostics** | Limits, setpoint read-backs and system information |
+| **Diagnostics** | The alarm indicator, limits, setpoint read-backs and system information |
 
 Disabling the controller disables its child devices with it.
 
@@ -464,13 +468,15 @@ Three coordinators poll the controller at adjustable intervals and each poll bat
 registers into one Modbus request, up to 100 registers per block. A fourth, fixed-interval
 coordinator reads the weekly program: it lives in a register block Danfoss describes in the menus
 but not in the parameter list, so it is polled on its own and a controller that does not answer it
-cannot affect any other entity.
+cannot affect any other entity. A fifth one reads the two alarm registers, separately for the same
+reason.
 
 | Coordinator | Default interval | Content |
 | --- | --- | --- |
 | Status | 30 s | Modes, pumps, valves and the setpoints that are tuned against the flow temperature |
 | Temperature | 60 s | Sensor readings and temperature limits |
 | Settings | 600 s | Static configuration, system information and the rarely changed settings |
+| Alarms | 60 s | The alarm status, parameters 1024 and 1025 |
 | Schedule | 900 s | The weekly program of A247.1 and P330.7, when the controller answers it |
 
 The intervals can be changed at runtime through the `Interval: Status`, `Interval: Temperature` and
@@ -620,12 +626,13 @@ texts. A name that is missing in a language is shown in English.
 
 | File | Responsibility |
 | --- | --- |
-| `__init__.py` | Entry setup, the four coordinators, the controller and its child devices |
+| `__init__.py` | Entry setup, the five coordinators, the controller and its child devices |
 | `device.py` | Register model, block planning, decoding and writes; no Home Assistant imports |
 | `entity.py` | Shared entity base: translated name, English entity ID, device |
 | `const.py` | The A247.1 register map, entity descriptions and polling intervals |
 | `applications.py` | Application profiles (A247.1, P330.7, A230.1) and the P330.7 and A230.1 register maps |
 | `sensor.py` | Sensor, valve movement and weekly program entities |
+| `binary_sensor.py` | The alarm indicator |
 | `number.py` | Writable setpoints and the polling interval entities |
 | `switch.py` | Writable OFF/ON parameters |
 | `time.py` | The weekly program as editable start and stop cells |

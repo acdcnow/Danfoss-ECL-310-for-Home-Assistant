@@ -147,6 +147,16 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "alarm": {
+        "name": "Allarme",
+        "state_attributes": {
+          "active_alarms": {
+            "name": "Numeri degli allarmi attivi"
+          }
+        }
+      }
+    },
     "number": {
       "curve_0_c": {
         "name": "Curva: 0 °C"

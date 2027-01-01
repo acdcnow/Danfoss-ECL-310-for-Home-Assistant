@@ -40,6 +40,9 @@ def _diagnostics(schedule: Any = None) -> dict[str, Any]:
                 [RegisterRef("system_serial_number", 10, "holding", length=2)],
                 {"system_serial_number": 123456789},
             ),
+            alarms=_group(
+                [RegisterRef("alarms_1_16", 1024, "holding")], {"alarms_1_16": 0}
+            ),
             schedule=schedule,
         ),
     )
@@ -58,6 +61,7 @@ def test_diagnostics_list_raw_register_values() -> None:
             {"address": 4200, "space": "input", "key": "mode_circuit_1", "raw": 1},
         ],
     }
+    assert result["groups"]["alarms"]["registers"][0]["raw"] == 0
     assert "schedule" not in result["groups"]
 
 
