@@ -100,7 +100,27 @@ def test_no_translation_without_an_entity() -> None:
 
 
 def test_strings_and_english_translation_are_the_same() -> None:
-    assert _load("strings.json") == _load("translations/en.json")
+    strings = _load("strings.json")
+
+    def resolve(value: Any) -> Any:
+        """Replace a reference to another text, which only strings.json may use."""
+        if isinstance(value, dict):
+            return {key: resolve(item) for key, item in value.items()}
+        prefix = "[%key:component::danfoss_ecl310::"
+        if not value.startswith(prefix):
+            return value
+        target = strings
+        for key in value.removeprefix(prefix).removesuffix("%]").split("::"):
+            target = target[key]
+        return target
+
+    assert resolve(strings) == _load("translations/en.json")
+
+
+def test_translations_contain_no_references() -> None:
+    """Home Assistant shows the texts of a custom integration as they are."""
+    for path in (PACKAGE_DIR / "translations").glob("*.json"):
+        assert "[%key:" not in path.read_text(encoding="utf-8"), path.name
 
 
 def test_device_names_match_the_definitions() -> None:
