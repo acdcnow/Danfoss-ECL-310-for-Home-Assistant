@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.8.1] - 2027-01-01
+
+Makes setup find the controller's application and report connection problems more clearly.
+
 ### Added
 
 - **Setup finds the application by itself.** It reads the application from the controller and asks
