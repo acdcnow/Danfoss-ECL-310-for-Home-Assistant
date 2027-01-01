@@ -4,9 +4,12 @@
       "already_configured": "El dispositivo ya está configurado"
     },
     "error": {
-      "cannot_connect": "Fallo de conexión",
+      "cannot_connect": "No hay conexión con esta dirección. Compruebe la dirección IP y el puerto, y que el controlador esté en la red.",
       "application_mismatch": "El controlador usa una aplicación distinta de la seleccionada",
-      "unknown": "Error inesperado"
+      "unknown": "Error inesperado",
+      "timeout": "No hubo respuesta a tiempo. Compruebe la dirección IP. Si es correcta, es posible que otro programa esté usando la conexión Modbus del controlador.",
+      "no_ecl": "El dispositivo respondió, pero no como un ECL 310. Compruebe que la dirección IP sea la del controlador.",
+      "device_in_use": "Home Assistant ya usa este dispositivo con otros ajustes de Modbus. Elimine primero su entrada de la configuración de Modbus."
     },
     "step": {
       "user": {
@@ -15,8 +18,36 @@
         "data": {
           "host": "Dirección IP",
           "port": "Puerto",
-          "application": "Aplicación",
           "name": "Nombre (ej. ECL 1)"
+        },
+        "data_description": {
+          "host": "Se muestra en el controlador en Menú > System > Ethernet. Asigne al controlador una dirección fija en el router para que no cambie.",
+          "port": "El controlador usa el 502. Cámbielo solo si su red redirige otro puerto.",
+          "name": "Nombre del dispositivo y comienzo de los ID de entidad. Los paneles incluidos esperan el nombre indicado en sus instrucciones."
+        }
+      },
+      "detected": {
+        "title": "Aplicación {application} detectada",
+        "description": "El controlador ejecuta la aplicación {application}. Al enviar se crean sus entidades."
+      },
+      "application": {
+        "title": "Seleccionar la aplicación",
+        "description": "El controlador respondió, pero no indicó su aplicación. Seleccione la que muestra en la pantalla. No se puede cambiar después.",
+        "data": {
+          "application": "Aplicación"
+        },
+        "data_description": {
+          "application": "El controlador muestra el nombre de su aplicación en la pantalla, por ejemplo A247.1."
+        }
+      },
+      "unsupported": {
+        "title": "La aplicación {reported} aún no es compatible",
+        "description": "El controlador indica la aplicación {reported}, para la que no hay perfil. Puede continuar con el perfil más parecido. Algunos valores faltarán o serán incorrectos, así que no cambie ajustes desde Home Assistant.\n\nPara que la aplicación sea compatible, abra una [incidencia]({issue_url}) y adjunte el archivo de diagnóstico de la integración.",
+        "data": {
+          "application": "Aplicación"
+        },
+        "data_description": {
+          "application": "El controlador muestra el nombre de su aplicación en la pantalla, por ejemplo A247.1."
         }
       },
       "reconfigure": {
@@ -25,6 +56,10 @@
         "data": {
           "host": "Dirección IP",
           "port": "Puerto"
+        },
+        "data_description": {
+          "host": "Se muestra en el controlador en Menú > System > Ethernet. Asigne al controlador una dirección fija en el router para que no cambie.",
+          "port": "El controlador usa el 502. Cámbielo solo si su red redirige otro puerto."
         }
       }
     }
@@ -56,6 +91,12 @@
     },
     "controller_required": {
       "message": "Indica un dispositivo en la llamada al servicio; esta integración tiene más de un controlador."
+    }
+  },
+  "issues": {
+    "application_mismatch": {
+      "title": "{name} está configurado para otra aplicación",
+      "description": "El controlador indica la aplicación {reported}, pero {name} está configurado para {selected}. Los valores pueden ser incorrectos y un cambio puede afectar a otro ajuste del controlador.\n\nNo cambie ajustes de {name} desde Home Assistant. Si la aplicación se cambió a propósito, elimine la entrada {name} y vuelva a añadir el controlador."
     }
   },
   "device": {

@@ -4,9 +4,12 @@
       "already_configured": "Gerät ist bereits konfiguriert"
     },
     "error": {
-      "cannot_connect": "Verbindung fehlgeschlagen",
+      "cannot_connect": "Keine Verbindung zu dieser Adresse. Prüfe IP-Adresse und Port und ob der Regler im Netzwerk ist.",
       "application_mismatch": "Der Regler verwendet eine andere Applikation als die ausgewählte",
-      "unknown": "Unerwarteter Fehler"
+      "unknown": "Unerwarteter Fehler",
+      "timeout": "Keine rechtzeitige Antwort. Prüfe die IP-Adresse. Stimmt sie, belegt vielleicht ein anderes Programm die Modbus-Verbindung des Reglers.",
+      "no_ecl": "Das Gerät hat geantwortet, aber nicht wie ein ECL 310. Prüfe, ob die IP-Adresse zum Regler gehört.",
+      "device_in_use": "Home Assistant nutzt dieses Gerät bereits mit anderen Modbus-Einstellungen. Entferne zuerst den Eintrag aus der Modbus-Konfiguration."
     },
     "step": {
       "user": {
@@ -15,8 +18,36 @@
         "data": {
           "host": "IP-Adresse",
           "port": "Port",
-          "application": "Applikation",
           "name": "Name (z.B. ECL 1)"
+        },
+        "data_description": {
+          "host": "Steht am Regler unter Menü > System > Ethernet. Gib dem Regler im Router eine feste Adresse, damit sie sich nicht ändert.",
+          "port": "Der Regler nutzt 502. Nur ändern, wenn dein Netzwerk einen anderen Port weiterleitet.",
+          "name": "Name des Geräts und Anfang der Entitäts-IDs. Die mitgelieferten Dashboards erwarten den Namen aus ihrer Anleitung."
+        }
+      },
+      "detected": {
+        "title": "Applikation {application} erkannt",
+        "description": "Auf dem Regler läuft die Applikation {application}. Mit dem Absenden werden die passenden Entitäten angelegt."
+      },
+      "application": {
+        "title": "Applikation auswählen",
+        "description": "Der Regler hat geantwortet, aber seine Applikation nicht gemeldet. Wähle die, die er im Display anzeigt. Sie lässt sich später nicht ändern.",
+        "data": {
+          "application": "Applikation"
+        },
+        "data_description": {
+          "application": "Der Regler zeigt den Namen seiner Applikation im Display, zum Beispiel A247.1."
+        }
+      },
+      "unsupported": {
+        "title": "Applikation {reported} wird noch nicht unterstützt",
+        "description": "Der Regler meldet die Applikation {reported}, dafür gibt es noch kein Profil. Du kannst mit dem ähnlichsten Profil weitermachen. Einige Werte fehlen dann oder sind falsch, ändere deshalb keine Einstellungen über Home Assistant.\n\nDamit die Applikation unterstützt wird, erstelle ein [Issue]({issue_url}) und hänge die Diagnosedatei der Integration an.",
+        "data": {
+          "application": "Applikation"
+        },
+        "data_description": {
+          "application": "Der Regler zeigt den Namen seiner Applikation im Display, zum Beispiel A247.1."
         }
       },
       "reconfigure": {
@@ -25,6 +56,10 @@
         "data": {
           "host": "IP-Adresse",
           "port": "Port"
+        },
+        "data_description": {
+          "host": "Steht am Regler unter Menü > System > Ethernet. Gib dem Regler im Router eine feste Adresse, damit sie sich nicht ändert.",
+          "port": "Der Regler nutzt 502. Nur ändern, wenn dein Netzwerk einen anderen Port weiterleitet."
         }
       }
     }
@@ -56,6 +91,12 @@
     },
     "controller_required": {
       "message": "Wähle im Dienstaufruf ein Gerät; diese Integration hat mehr als einen Regler."
+    }
+  },
+  "issues": {
+    "application_mismatch": {
+      "title": "{name} ist für eine andere Applikation eingerichtet",
+      "description": "Der Regler meldet die Applikation {reported}, {name} ist aber für {selected} eingerichtet. Werte können falsch sein, und eine Änderung kann am Regler eine andere Einstellung treffen.\n\nÄndere über Home Assistant keine Einstellungen von {name}. Wurde die Applikation absichtlich gewechselt, lösche den Eintrag {name} und füge den Regler neu hinzu."
     }
   },
   "device": {

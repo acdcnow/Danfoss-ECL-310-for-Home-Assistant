@@ -16,6 +16,7 @@ they are part of the unique ids of existing installs.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any, Final
 
@@ -84,10 +85,13 @@ class Application:
     schedule_times: list[dict[str, Any]] = field(default_factory=list)
     movement_sensors: tuple[tuple[str, str, str, str], ...] = MOVEMENT_SENSORS
     #: Value of register 2060 / 2061 the controller reports for this
-    #: application. ``None`` means "do not check", which keeps the behaviour of
-    #: the original A247.1 setup untouched.
+    #: application. ``None`` means unknown. The letter is taken from the name, and
+    #: the version is not compared.
     expected_app_key: int | None = None
     expected_subtype: int | None = None
+    #: Whether a controller that reports other values is refused. A247.1 is also
+    #: used for related applications that have no profile of their own.
+    strict: bool = True
     #: Writable choices, one select entity each (see ``select.py``). Empty by default,
     #: so a profile without any keeps exactly the entities it had.
     selects: tuple[dict[str, Any], ...] = ()
@@ -124,6 +128,11 @@ class Application:
 APPLICATION_A247_1_PROFILE: Final = Application(
     key=APPLICATION_A247_1,
     name="A247.1",
+    # Taken from the naming of the applications, not read from a controller. Only
+    # the suggestion during setup relies on it.
+    expected_app_key=247,
+    expected_subtype=1,
+    strict=False,
     sensors_status=SENSORS_STATUS,
     sensors_temperature=SENSORS_TEMPERATURE,
     sensors_settings=SENSORS_SETTINGS,
@@ -716,3 +725,67 @@ APPLICATIONS: Final[dict[str, Application]] = {
         APPLICATION_A230_1_PROFILE,
     )
 }
+
+
+@dataclass(frozen=True)
+class ReportedApplication:
+    """The application a controller says it runs."""
+
+    number: int
+    subtype: int
+    #: ``None`` if the controller did not report a letter or a version.
+    prefix: str | None = None
+    version: int | None = None
+
+    @property
+    def title(self) -> str:
+        """The application as the controller displays it, e.g. ``P330.7 V03``."""
+        name = f"{self.prefix or ''}{self.number}.{self.subtype}"
+        return name if self.version is None else f"{name} V{self.version:02d}"
+
+
+def reported_application(
+    values: Mapping[str, int | None],
+) -> ReportedApplication | None:
+    """Decode the registers of ``APPLICATION_REFS``.
+
+    Returns ``None`` without a number and a subtype: a register that did not
+    answer proves nothing.
+    """
+    number, subtype = values.get("app_key"), values.get("app_subtype")
+    if not number or subtype is None:
+        return None
+    prefix, version = values.get("app_prefix"), values.get("app_version")
+    return ReportedApplication(
+        number=number,
+        subtype=subtype,
+        prefix=chr(prefix) if prefix and ord("A") <= prefix <= ord("Z") else None,
+        version=version >> 8 if version else None,
+    )
+
+
+def detect_application(reported: ReportedApplication | None) -> Application | None:
+    """Return the profile of the application a controller reports."""
+    if reported is None:
+        return None
+    for application in APPLICATIONS.values():
+        if (application.expected_app_key, application.expected_subtype) == (
+            reported.number,
+            reported.subtype,
+        ) and reported.prefix in (None, application.name[0]):
+            return application
+    return None
+
+
+def application_fits(
+    application: Application, reported: ReportedApplication | None
+) -> bool:
+    """Return whether a profile can be used with the reported application.
+
+    A strict profile fits its own application only. The others also stand in for
+    an application that has no profile, but not for one that has its own.
+    """
+    if reported is None:
+        return True
+    detected = detect_application(reported)
+    return detected is application or (detected is None and not application.strict)

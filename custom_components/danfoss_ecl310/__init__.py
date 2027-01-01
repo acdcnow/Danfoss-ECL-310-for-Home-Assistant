@@ -21,7 +21,11 @@ from homeassistant.components.modbus import async_get_unit
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_PORT, Platform
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import device_registry as dr, entity_registry as er
+from homeassistant.helpers import (
+    device_registry as dr,
+    entity_registry as er,
+    issue_registry as ir,
+)
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
@@ -30,7 +34,12 @@ try:  # Home Assistant 2026.12 and newer
 except ImportError:  # Home Assistant 2026.11 has no unreachable variant
     UpdateFailedUnreachable = UpdateFailed
 
-from .applications import APPLICATIONS, Application
+from .applications import (
+    APPLICATIONS,
+    Application,
+    application_fits,
+    reported_application,
+)
 from .const import (
     APPLICATION_A247_1,
     CONF_APPLICATION,
@@ -44,6 +53,7 @@ from .const import (
     schedule_registers,
 )
 from .device import (
+    APPLICATION_REFS,
     HOLDING,
     SERIAL_REF,
     DanfossEcl310,
@@ -140,6 +150,44 @@ async def _async_identify_by_serial(
     ):
         return
     hass.config_entries.async_update_entry(entry, unique_id=unique_id)
+
+
+def _application_issue_id(entry: ConfigEntry) -> str:
+    """Return the id of the repair issue about the application of an entry."""
+    return f"application_mismatch_{entry.entry_id}"
+
+
+async def _async_check_application(
+    hass: HomeAssistant,
+    entry: ConfigEntry,
+    device: DanfossEcl310,
+    application: Application,
+) -> None:
+    """Raise a repair issue if the controller runs another application.
+
+    That happens when another application key is loaded later. The entry stays as
+    it is, because its entities belong to the application it was set up for.
+    """
+    try:
+        reported = reported_application(await device.async_read_group(APPLICATION_REFS))
+    except ModbusError:
+        return
+    if reported is None or application_fits(application, reported):
+        ir.async_delete_issue(hass, DOMAIN, _application_issue_id(entry))
+        return
+    ir.async_create_issue(
+        hass,
+        DOMAIN,
+        _application_issue_id(entry),
+        is_fixable=False,
+        severity=ir.IssueSeverity.WARNING,
+        translation_key="application_mismatch",
+        translation_placeholders={
+            "name": entry.title,
+            "selected": application.name,
+            "reported": reported.title,
+        },
+    )
 
 
 def _schedule_refs(application: Application) -> list[RegisterRef]:
@@ -255,6 +303,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: DanfossConfigEntry) -> N
         coordinators[name] = coordinator
 
     await _async_identify_by_serial(hass, entry, device)
+    await _async_check_application(hass, entry, device, application)
 
     settings = coordinators["settings"]
 
@@ -305,6 +354,11 @@ async def async_unload_entry(hass: HomeAssistant, entry: DanfossConfigEntry) -> 
     ``ConfigEntryError`` instead of the caller having to check a ``False``.
     """
     await hass.config_entries.async_unload_platforms_or_raise(entry, PLATFORMS)
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Remove the repair issue of an entry together with the entry."""
+    ir.async_delete_issue(hass, DOMAIN, _application_issue_id(entry))
 
 
 def _controller_device_info(

@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- **Setup finds the application by itself.** It reads the application from the controller and asks
+  for it only if the controller does not report one. An application without a profile is named, with
+  a link to request it. The name includes the letter and the version, for example P330.7 V03.
+- **Warning about a wrong application.** A repair issue appears if the controller runs another
+  application than the one the entry was set up for. Nothing is changed automatically.
+- **Help texts and clearer errors during setup.** Each field is explained, and a failed connection
+  says whether there was no connection, no answer in time or an answer from another device.
+
 ## [1.8.0] - 2026-12-31
 
 Adds translated entity and device names, a diagnostics download and controller recognition by serial
