@@ -12,6 +12,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   an alarm, for all three applications. Its `active_alarms` attribute lists the alarm numbers. What a
   number means depends on the application and is shown on the controller. Alarms are only read, not
   cleared.
+- **Validation on GitHub.** hassfest and the HACS action run for every push and pull request and once
+  a day. Both are required for the Marketplace catalog.
+
+### Changed
+
+- The form of `import_weekly_program` offers the controller as a field instead of a target, as
+  hassfest requires. Existing calls with `target: device_id` keep working.
 
 ## [1.8.1] - 2027-01-01
 

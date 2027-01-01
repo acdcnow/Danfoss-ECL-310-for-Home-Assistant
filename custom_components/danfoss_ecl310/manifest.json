@@ -1,23 +1,27 @@
 {
   "domain": "danfoss_ecl310",
   "name": "Danfoss ECL 310",
-  "version": "1.8.1",
-  "categories": ["climate.thermostats_heating"],
-  "connectivity": ["modbus"],
-  "documentation": "https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant",
-  "issue_tracker": "https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant/issues",
+  "categories": [
+    "climate.thermostats_heating"
+  ],
   "codeowners": [
     "@acdcnow"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "modbus"
   ],
   "dependencies": [
     "modbus"
   ],
-  "config_flow": true,
+  "documentation": "https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant",
   "integration_type": "hub",
   "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/acdcnow/Danfoss-ECL-310-for-Home-Assistant/issues",
   "loggers": [
     "modbus_connection",
     "pymodbus",
     "tmodbus"
-  ]
+  ],
+  "version": "1.8.1"
 }

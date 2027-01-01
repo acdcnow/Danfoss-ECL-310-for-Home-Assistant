@@ -1,0 +1,30 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    # This also checks the description, the topics and the issues of the GitHub
+    # repository the code comes from, which a fork usually does not have.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (!github.event.repository.fork && !github.event.pull_request.head.repo.fork)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration
