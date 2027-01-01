@@ -14,11 +14,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   cleared.
 - **Validation on GitHub.** hassfest and the HACS action run for every push and pull request and once
   a day. Both are required for the Marketplace catalog.
+- **Tests against a simulated controller.** They set the integration up inside Home Assistant and cover
+  setup, outages, writing, the alarm indicator and the weekly program.
 
 ### Changed
 
 - The form of `import_weekly_program` offers the controller as a field instead of a target, as
   hassfest requires. Existing calls with `target: device_id` keep working.
+
+### Fixed
+
+- Changing the address of a controller ended with the untranslated text `reconfigure_successful`.
 
 ## [1.8.1] - 2027-01-01
 

@@ -1,7 +1,8 @@
 {
   "config": {
     "abort": {
-      "already_configured": "El dispositivo ya está configurado"
+      "already_configured": "El dispositivo ya está configurado",
+      "reconfigure_successful": "La dirección se ha cambiado"
     },
     "error": {
       "cannot_connect": "No hay conexión con esta dirección. Compruebe la dirección IP y el puerto, y que el controlador esté en la red.",
