@@ -1121,6 +1121,10 @@
       "name": "Importa programma settimanale",
       "description": "Copia l'orario di uno scheduler in un circuito del regolatore.",
       "fields": {
+        "device_id": {
+          "name": "Regolatore",
+          "description": "Il regolatore in cui scrivere. Necessario se ne è configurato più di uno."
+        },
         "source": {
           "name": "Scheduler",
           "description": "L'entità di pianificazione il cui orario viene scritto."

@@ -1121,6 +1121,10 @@
       "name": "Importar programa semanal",
       "description": "Copia el horario de un ayudante de horario en un circuito del controlador.",
       "fields": {
+        "device_id": {
+          "name": "Controlador",
+          "description": "El controlador en el que se escribe. Necesario si hay más de uno configurado."
+        },
         "source": {
           "name": "Ayudante de horario",
           "description": "La entidad de horario cuyo horario se escribe."

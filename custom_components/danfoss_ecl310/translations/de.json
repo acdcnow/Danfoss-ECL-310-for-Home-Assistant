@@ -1121,6 +1121,10 @@
       "name": "Wochenprogramm importieren",
       "description": "Kopiert den Zeitplan eines Zeitplan-Helfers in einen Kreis des Reglers.",
       "fields": {
+        "device_id": {
+          "name": "Regler",
+          "description": "Der Regler, in den geschrieben wird. Nötig, wenn mehrere eingerichtet sind."
+        },
         "source": {
           "name": "Zeitplan-Helfer",
           "description": "Die Zeitplan-Entität, deren Zeitplan geschrieben wird."
