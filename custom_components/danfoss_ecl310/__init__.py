@@ -22,6 +22,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_PORT, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import (
+    config_validation as cv,
     device_registry as dr,
     entity_registry as er,
     issue_registry as ir,
@@ -66,6 +67,9 @@ from .device import (
 from .services import async_setup_services
 
 _LOGGER = logging.getLogger(__name__)
+
+#: The integration is set up in the UI only.
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 PLATFORMS: Final[list[Platform]] = [
     Platform.BINARY_SENSOR,

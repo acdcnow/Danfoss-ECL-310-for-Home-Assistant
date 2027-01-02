@@ -1,7 +1,8 @@
 {
   "config": {
     "abort": {
-      "already_configured": "L'appareil est déjà configuré"
+      "already_configured": "L'appareil est déjà configuré",
+      "reconfigure_successful": "L'adresse a été modifiée"
     },
     "error": {
       "cannot_connect": "Aucune connexion à cette adresse. Vérifiez l'adresse IP et le port, et que le régulateur est sur le réseau.",

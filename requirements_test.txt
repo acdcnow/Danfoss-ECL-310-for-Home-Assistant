@@ -1,3 +1,4 @@
-homeassistant
-modbus-connection
-pytest
+# The Modbus libraries have to match Home Assistant, which lists them in
+# homeassistant/components/modbus/manifest.json. The workflow reads them there.
+pytest-homeassistant
+pytest-github-actions-annotate-failures

@@ -18,5 +18,9 @@ jobs:
           python-version: "3.14"
       - name: Install Home Assistant and pytest
         run: pip install -r requirements_test.txt
+      - name: Install the Modbus libraries Home Assistant uses
+        run: |
+          manifest=$(python -c "import homeassistant; print(homeassistant.__path__[0])")/components/modbus/manifest.json
+          jq -r '.requirements[]' "$manifest" | xargs pip install
       - name: Run the tests
         run: python -m pytest tests
