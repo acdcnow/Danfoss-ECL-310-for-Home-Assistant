@@ -3,7 +3,7 @@
 <!-- ha-marketplace:exclude-start -->
 [![Open this repository in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=acdcnow&repository=Danfoss-ECL-310-for-Home-Assistant&category=integration)
 [![Maintainer](https://img.shields.io/badge/maintainer-acdcnow-blue)](https://github.com/acdcnow)
-[![Version](https://img.shields.io/badge/version-1.8.1-orange)]()
+[![Version](https://img.shields.io/badge/version-1.8.2-orange)]()
 <!-- ha-marketplace:exclude-end -->
 
 ![Danfoss ECL 310](custom_components/danfoss_ecl310/brand/logo.png)
@@ -653,22 +653,28 @@ diagnostics file, or your Home Assistant and integration version, and relevant d
 
 ## Release notes
 
-The current release is **1.8.1**, which makes setup find the controller's application and reports
-connection problems more clearly.
+The current release is **1.8.2**, which adds an alarm indicator, the validation checks for the
+Marketplace catalog and tests against a simulated controller.
 
-- **Setup finds the application by itself.** It reads the application from the controller
-  (registers 2059 to 2062, for example `P330.7 V03`) and suggests the matching profile, asking for
-  it only if the controller does not report one. An application without a profile is named, with a
-  link to request one; A247.1 is offered as the closest profile with a warning that some values
-  will be missing or wrong.
-- **Warning about a wrong application.** A repair issue appears if the controller runs another
-  application than the one the entry was set up for. Nothing is changed automatically.
-- **Help texts and clearer errors during setup.** Each field is explained, and a failed connection
-  says whether there was no connection, no answer in time or an answer from another device. An
-  address nobody answers on is reported after one timeout.
+- **Alarm indicator.** A binary sensor on the Diagnostics device shows whether the controller
+  reports an alarm, for all three applications. Its `active_alarms` attribute lists the alarm
+  numbers; what a number means depends on the application and is shown on the controller. Alarms
+  are only read, never cleared.
+- **Validation on GitHub.** hassfest and the HACS action run for every push and pull request and
+  once a day, the two checks the Marketplace catalog requires.
+- **Tests against a simulated controller.** They set the integration up inside Home Assistant and
+  cover setup, outages, writing, the alarm indicator and the weekly program.
+- **Controller as a field in the service form.** `import_weekly_program` offers the controller as a
+  field instead of a target, as hassfest requires; calls with `target: device_id` keep working.
+- **Address change confirmed.** Changing the address of a controller ended with the untranslated
+  text `reconfigure_successful`; the text is now translated in all five languages.
 
-The previous release, **1.8.0**, added translated entity and device names, a diagnostics download,
-controller recognition by serial number and the GitHub test workflow. **1.7.0** split the overloaded
+The previous release, **1.8.1**, makes setup find the controller's application and reports
+connection problems more clearly: setup reads the application from the controller (registers 2059
+to 2062, for example `P330.7 V03`), asks for it only if the controller does not report one, names
+an application without a profile, warns about a wrong application and explains connection errors.
+**1.8.0** added translated entity and device names, a diagnostics download, controller recognition
+by serial number and the GitHub test workflow. **1.7.0** split the overloaded
 Configuration device into topic devices without renaming or renumbering any entity: the weekly
 programs moved to **Heating Schedule**, **DHW Schedule** and **Circulation Pump P3 Schedule**, the
 polling sliders to **Polling Intervals**, and the A230.1 day sensors to their own schedule devices.
