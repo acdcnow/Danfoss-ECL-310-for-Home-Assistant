@@ -44,6 +44,7 @@ from .const import (
     APPLICATION_A247_1,
     CONF_APPLICATION,
     DEFAULT_APPLICATION,
+    DEFAULT_INTERVAL_ALARMS,
     DEFAULT_INTERVAL_SCHEDULE,
     DEFAULT_UNIT_ID,
     DOMAIN,
@@ -53,6 +54,7 @@ from .const import (
     schedule_registers,
 )
 from .device import (
+    ALARM_REFS,
     APPLICATION_REFS,
     HOLDING,
     SERIAL_REF,
@@ -66,6 +68,7 @@ from .services import async_setup_services
 _LOGGER = logging.getLogger(__name__)
 
 PLATFORMS: Final[list[Platform]] = [
+    Platform.BINARY_SENSOR,
     Platform.NUMBER,
     Platform.SELECT,
     Platform.SENSOR,
@@ -260,6 +263,8 @@ class DanfossRuntimeData:
     status: DanfossCoordinator
     temperature: DanfossCoordinator
     settings: DanfossCoordinator
+    #: The alarms the controller reports.
+    alarms: DanfossCoordinator
     #: The weekly program, polled slowly. ``None`` for an application that does
     #: not expose one.
     schedule: DanfossCoordinator | None = None
@@ -307,6 +312,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: DanfossConfigEntry) -> N
 
     settings = coordinators["settings"]
 
+    # A group of its own with a plain refresh, so a controller that does not
+    # answer the alarm registers leaves only the alarm indicator unavailable.
+    alarms = DanfossCoordinator(
+        hass, entry, device, list(ALARM_REFS), "alarms", DEFAULT_INTERVAL_ALARMS
+    )
+    await alarms.async_refresh()
+
     schedule: DanfossCoordinator | None = None
     if application.schedules:
         # A plain refresh rather than ``async_config_entry_first_refresh``: the
@@ -339,6 +351,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: DanfossConfigEntry) -> N
         status=coordinators["status"],
         temperature=coordinators["temperature"],
         settings=settings,
+        alarms=alarms,
         schedule=schedule,
     )
 

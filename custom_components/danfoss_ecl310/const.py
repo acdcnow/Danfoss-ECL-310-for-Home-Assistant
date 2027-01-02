@@ -88,10 +88,19 @@ APP_KEY_REGISTER: Final = 2060
 APP_SUBTYPE_REGISTER: Final = 2061
 APP_VERSION_REGISTER: Final = 2062
 
+#: Registers that sum up the alarms, one bit per alarm (parameters 1024 and 1025 of
+#: the Danfoss communication description). The higher alarm numbers come first.
+ALARMS_17_32_REGISTER: Final = 1023
+ALARMS_1_16_REGISTER: Final = 1024
+
+#: English name of the alarm indicator.
+ALARM_NAME: Final = "Alarm"
+
 # Polling intervals, in seconds.
 DEFAULT_INTERVAL_STATUS: Final = 30
 DEFAULT_INTERVAL_TEMPERATURE: Final = 60
 DEFAULT_INTERVAL_SETTINGS: Final = 600
+DEFAULT_INTERVAL_ALARMS: Final = 60
 
 #: Ceiling for a single block read, below the protocol limit of 125 registers.
 MAX_BLOCK_LENGTH: Final = 100

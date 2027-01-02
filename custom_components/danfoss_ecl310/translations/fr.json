@@ -147,6 +147,16 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "alarm": {
+        "name": "Alarme",
+        "state_attributes": {
+          "active_alarms": {
+            "name": "Numéros des alarmes actives"
+          }
+        }
+      }
+    },
     "number": {
       "curve_0_c": {
         "name": "Courbe : 0 °C"
@@ -1121,6 +1131,10 @@
       "name": "Importer le programme hebdomadaire",
       "description": "Copie le planning d'un planificateur dans un circuit du régulateur.",
       "fields": {
+        "device_id": {
+          "name": "Régulateur",
+          "description": "Le régulateur dans lequel écrire. Nécessaire s'il y en a plusieurs de configurés."
+        },
         "source": {
           "name": "Planificateur",
           "description": "L'entité de planification dont le planning est écrit."

@@ -8,6 +8,7 @@ from typing import Any
 
 from danfoss_ecl310.applications import APPLICATIONS
 from danfoss_ecl310.const import (
+    ALARM_NAME,
     GROUP_NAMES,
     INTERVAL_ENTITIES,
     schedule_entity_name,
@@ -26,6 +27,7 @@ def _load(path: str) -> dict[str, Any]:
 
 def _entities() -> Iterator[tuple[str, str, str, dict[str, str], bool]]:
     """Yield platform, English name, translation key, placeholders, has states."""
+    yield "binary_sensor", ALARM_NAME, translation_key_for(ALARM_NAME), {}, False
     for application in APPLICATIONS.values():
         for _group, configs, _interval in application.sensor_groups:
             for config in configs:

@@ -20,6 +20,8 @@ from typing import TYPE_CHECKING, Any
 from modbus_connection import ModbusError
 
 from .const import (
+    ALARMS_1_16_REGISTER,
+    ALARMS_17_32_REGISTER,
     APP_KEY_REGISTER,
     APP_PREFIX_REGISTER,
     APP_SUBTYPE_REGISTER,
@@ -61,6 +63,24 @@ APPLICATION_REFS = (
 #: "Serial high part" and "Serial low part" of the Danfoss communication
 #: description, parameters 36 and 37.
 SERIAL_REF = RegisterRef(key="serial_number", address=35, space=HOLDING, length=2)
+
+#: The alarms of the controller, see ``active_alarms``.
+ALARM_REFS = (
+    RegisterRef(key="alarms_1_16", address=ALARMS_1_16_REGISTER, space=HOLDING),
+    RegisterRef(key="alarms_17_32", address=ALARMS_17_32_REGISTER, space=HOLDING),
+)
+
+
+def active_alarms(values: Mapping[str, int | None]) -> list[int] | None:
+    """Return the numbers of the active alarms, or ``None`` if they are not known.
+
+    Bit 0 of the first register is alarm 1, bit 0 of the second one alarm 17.
+    """
+    low, high = (values.get(ref.key) for ref in ALARM_REFS)
+    if low is None or high is None:
+        return None
+    bits = high << 16 | low
+    return [number for number in range(1, 33) if bits >> (number - 1) & 1]
 
 
 def serial_unique_id(values: Mapping[str, int | None]) -> str | None:

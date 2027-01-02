@@ -35,6 +35,7 @@ async def async_get_config_entry_diagnostics(
         "status": runtime.status,
         "temperature": runtime.temperature,
         "settings": runtime.settings,
+        "alarms": runtime.alarms,
     }
     if runtime.schedule is not None:
         groups["schedule"] = runtime.schedule

@@ -147,6 +147,16 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "alarm": {
+        "name": "Alarm",
+        "state_attributes": {
+          "active_alarms": {
+            "name": "Active alarm numbers"
+          }
+        }
+      }
+    },
     "number": {
       "curve_0_c": {
         "name": "Curve: 0°C"
@@ -1121,6 +1131,10 @@
       "name": "Import weekly program",
       "description": "Copy the timetable of a schedule helper into a circuit of the controller.",
       "fields": {
+        "device_id": {
+          "name": "Controller",
+          "description": "The controller to write to. Needed if more than one is set up."
+        },
         "source": {
           "name": "Schedule helper",
           "description": "The schedule entity whose timetable is written."

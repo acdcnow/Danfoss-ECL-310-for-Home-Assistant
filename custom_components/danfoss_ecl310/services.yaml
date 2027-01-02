@@ -1,8 +1,10 @@
 import_weekly_program:
-  target:
-    device:
-      integration: danfoss_ecl310
   fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: danfoss_ecl310
     source:
       required: true
       selector:
